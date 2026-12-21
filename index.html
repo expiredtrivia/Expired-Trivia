@@ -150,6 +150,14 @@
     .safe-modal { padding-bottom: max(14px, env(safe-area-inset-bottom)); }
     .microwave-spin { animation: microwaveSpin 0.4s linear infinite; }
     @keyframes microwaveSpin { 0% { transform: scale(var(--mw-s, 1)) rotate(-3deg); } 50% { transform: scale(calc(var(--mw-s, 1) * 1.04)) rotate(3deg); } 100% { transform: scale(var(--mw-s, 1)) rotate(-3deg); } }
+    @keyframes crateRattle { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 20% { transform: translate(-5px, -2px) rotate(-4deg); } 40% { transform: translate(5px, -4px) rotate(4deg); } 60% { transform: translate(-4px, 0) rotate(-3deg); } 80% { transform: translate(4px, -2px) rotate(3deg); } }
+    @keyframes cratePopOpen { 0% { transform: scale(1); filter: brightness(1); } 45% { transform: scale(1.22); filter: brightness(2.2); } 100% { transform: scale(0.92); opacity: 0.25; } }
+    @keyframes burstRing { 0% { transform: scale(0.2); opacity: 0.95; } 100% { transform: scale(2.4); opacity: 0; } }
+    @keyframes stampIn { 0% { transform: scale(1.35) rotate(-4deg); opacity: 0; } 70% { transform: scale(0.96) rotate(1deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    .crate-rattle { animation: crateRattle 0.42s ease-in-out infinite; will-change: transform; }
+    .crate-pop-open { animation: cratePopOpen 0.45s ease-out forwards; will-change: transform, opacity; }
+    .burst-ring { animation: burstRing 0.55s ease-out forwards; will-change: transform, opacity; pointer-events: none; }
+    .stamp-in { animation: stampIn 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) forwards; }
 
     .scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
     .scroll-thin::-webkit-scrollbar-thumb { background: #6c648e; border: 2px solid #181526; }
@@ -183,7 +191,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v14</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v19</div>
       </div>
     </button>
 
@@ -471,9 +479,9 @@
       <!-- 4 Mini-Game Selector Cards -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <button type="button" data-arcade-tab="dumpster" class="arcade-tab-btn pixel-btn bg-emerald-400 text-[#13111c] font-silk text-[10px] font-bold py-2.5">🗑 DUMPSTER</button>
-        <button type="button" data-arcade-tab="claw" class="arcade-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold py-2.5">🪝 FREEZER CLAW</button>
+        <button type="button" data-arcade-tab="claw" class="arcade-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold py-2.5">🏷 EXPIRY CHECK</button>
         <button type="button" data-arcade-tab="microwave" class="arcade-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold py-2.5">♨ MICROWAVE</button>
-        <button type="button" data-arcade-tab="plinko" class="arcade-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold py-2.5">🥛 PLINKO</button>
+        <button type="button" data-arcade-tab="plinko" class="arcade-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold py-2.5">🧀 MOLD DODGE</button>
       </div>
 
       <!-- TAB 1: DUMPSTER DIVE LAUNCHER -->
@@ -482,89 +490,158 @@
         <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
           Full 4-act animated pixel cutscene starring your equipped avatar! Scavenge for Credits and rare skins with <strong>rarity-scaled flashes, glitch jolts, and relic portals</strong>. Pull a skin rarer than 2× and get your <strong>wager refunded</strong>!
         </p>
-        <button id="arcadeLaunchDumpsterBtn" type="button" class="pixel-btn bg-emerald-400 text-[#13111c] font-pixel text-xs sm:text-sm px-6 py-3.5">
-          PLAY DUMPSTER DIVE →
-        </button>
+        <div class="inline-flex flex-wrap justify-center gap-2 font-silk text-[10px]">
+          <span class="px-2 py-1 border border-emerald-400/70 bg-[#101c18] text-emerald-300">RISK: Wager lost on duds</span>
+          <span class="px-2 py-1 border border-amber-300/70 bg-[#1d180e] text-amber-200">MYTHIC &amp; RELIC DROPS</span>
+          <span class="px-2 py-1 border border-sky-300/70 bg-[#101a26] text-sky-200">WAGER REFUND ON RARE+</span>
+        </div>
+        <div>
+          <button id="arcadeLaunchDumpsterBtn" type="button" class="pixel-btn bg-emerald-400 text-[#13111c] font-pixel text-xs sm:text-sm px-6 py-3.5">
+            PLAY DUMPSTER DIVE →
+          </button>
+        </div>
       </div>
 
-      <!-- TAB 2: FREEZER CLAW (Upgraded Odds + Cutscene Reveal!) -->
+      <!-- TAB 2: EXPIRY CHECK (Original Midnight Grocery Stamp Rush!) -->
       <div id="arcadeTabClaw" class="hidden pixel-box p-4 sm:p-5 space-y-3 border-sky-400">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="font-pixel text-xs text-sky-300">🪝 FREEZER CLAW</div>
+          <div>
+            <div class="font-pixel text-xs sm:text-sm text-sky-300">🏷 EXPIRY CHECK</div>
+            <div class="font-silk text-[10px] text-slate-300 mt-0.5">Midnight shift! Stamp <strong>FRESH</strong> or <strong>TOSS</strong> before time runs out!</div>
+          </div>
           <button type="button" id="clawOddsBtn" class="pixel-btn bg-[#27213d] text-sky-200 font-silk text-[10px] font-bold px-3 py-1">SHOW ODDS</button>
         </div>
         <div id="clawOddsBox" class="hidden bg-[#0e0c16] border-2 border-sky-300/70 p-2.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5 font-silk text-[10px]"></div>
-        <div id="clawStageWrap" class="relative border-4 border-sky-400 bg-[#0b1322] overflow-hidden">
-          <canvas id="clawCanvas" width="360" height="220" class="w-full h-auto block" style="image-rendering: pixelated;"></canvas>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#0c1424] border-2 border-sky-400/60 font-silk text-[10px]">
+          <span id="ecStreakLabel" class="text-sky-200">STAMPED: <strong>0</strong></span>
+          <span id="ecMultLabel" class="text-lime-300">PAY: <strong>1.00×</strong></span>
+          <span id="ecTodayLabel" class="text-amber-300">TODAY: <strong>DEC 2026</strong></span>
         </div>
+
+        <!-- Retro CRT Pixel Conveyor Inspection Bay -->
+        <div id="ecStage" class="border-4 border-[#e9e4d5] bg-[#070d18] p-4 pb-0 text-center space-y-2 relative overflow-hidden min-h-[218px] flex flex-col items-center justify-between shadow-[inset_0_0_24px_rgba(56,189,248,0.18)]">
+          <!-- Subtle CRT scanlines -->
+          <div class="pointer-events-none absolute inset-0 opacity-20" style="background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.55) 3px,rgba(0,0,0,0.55) 4px);"></div>
+          <!-- Overhead inspection lamp & timer -->
+          <div class="w-full max-w-xs flex items-center gap-2 relative z-10">
+            <span class="font-silk text-[8px] text-sky-300">TIME</span>
+            <div class="flex-1 h-2.5 bg-[#0e1726] border-2 border-sky-400/70 overflow-hidden">
+              <div id="ecTimerBar" class="h-full bg-lime-400 transition-all duration-75" style="width:100%"></div>
+            </div>
+          </div>
+          <!-- Pixel Sprite Pedestal -->
+          <div class="flex flex-col items-center gap-1.5 relative z-10 py-1">
+            <div id="ecItemEmoji" class="w-24 h-24 flex items-center justify-center bg-[#0d192b] border-2 border-[#38bdf8]/40 shadow-[0_4px_0_#040811]"></div>
+            <div id="ecItemName" class="font-pixel text-[11px] sm:text-xs text-white tracking-wide">PRESS START SHIFT</div>
+            <div id="ecStampBox" class="inline-block px-3 py-1 border-2 border-amber-300 bg-[#1c160b] font-silk text-[11px] font-bold text-amber-200 tracking-wider shadow-[0_2px_0_#090710]">EXP: --/--/----</div>
+            <div id="ecClueText" class="font-silk text-[10px] text-sky-100/90 max-w-xs">Inspect the pixel sprite, date stamp, and clue!</div>
+          </div>
+          <!-- Chunky Pixel Conveyor Belt Base -->
+          <div class="w-[calc(100%+2rem)] -mx-4 h-5 bg-[#1e293b] border-t-4 border-[#94a3b8] flex items-center justify-around relative z-10">
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+            <span class="w-3 h-2 bg-[#475569] border border-[#090710]"></span>
+          </div>
+          <div id="ecBigStamp" class="hidden absolute inset-0 flex items-center justify-center pointer-events-none font-pixel text-2xl sm:text-3xl -rotate-12 z-20 drop-shadow-[0_4px_0_#090710]"></div>
+        </div>
+
         <div id="clawResultBox" class="hidden text-center p-3 border-2 border-sky-300 bg-[#120f1e] font-silk text-xs"></div>
-        <div class="grid grid-cols-3 gap-2">
-          <button id="clawLeftBtn" type="button" class="pixel-btn bg-[#342e4f] text-white font-silk text-xs font-bold py-3">◀ LEFT</button>
-          <button id="clawDropBtn" type="button" class="pixel-btn bg-sky-300 text-[#13111c] font-silk text-xs font-bold py-3">DROP CLAW</button>
-          <button id="clawRightBtn" type="button" class="pixel-btn bg-[#342e4f] text-white font-silk text-xs font-bold py-3">RIGHT ▶</button>
+
+        <!-- Active Sort Buttons -->
+        <div id="ecPlayControls" class="hidden grid grid-cols-2 gap-2.5">
+          <button id="ecTossBtn" type="button" class="pixel-btn bg-rose-400 text-[#13111c] font-pixel text-xs py-4">🗑 TOSS (BAD)</button>
+          <button id="ecKeepBtn" type="button" class="pixel-btn bg-lime-400 text-[#13111c] font-pixel text-xs py-4">✓ KEEP (FRESH)</button>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-silk text-[10px] text-amber-200">WAGER (CR):</span>
-          <input id="clawBetInput" type="number" min="20" step="10" value="100" class="pixel-input w-28 px-3 py-2 font-silk text-xs font-bold" />
-          <span class="text-[10px] text-slate-400">Higher bets boost Mythic/Relic grab odds + wager refunded on skin wins!</span>
+
+        <!-- Start / Clock Out -->
+        <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+          <div class="flex items-center gap-1.5">
+            <span class="font-silk text-[10px] text-amber-200">WAGER:</span>
+            <input id="clawBetInput" type="number" min="20" step="10" value="100" class="pixel-input w-24 px-2.5 py-2.5 font-silk text-xs font-bold" />
+            <button type="button" data-claw-bet="50" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-2.5">50</button>
+            <button type="button" data-claw-bet="200" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-2.5">200</button>
+            <button type="button" data-claw-bet="max" class="claw-bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[9px] font-bold px-2 py-2.5">MAX</button>
+          </div>
+          <button id="ecStartBtn" type="button" class="pixel-btn flex-1 bg-sky-300 text-[#13111c] font-pixel text-xs py-3">START SHIFT</button>
+          <button id="ecCashBtn" type="button" class="hidden pixel-btn flex-1 bg-amber-300 text-[#13111c] font-pixel text-xs py-3">CLOCK OUT</button>
         </div>
       </div>
 
-      <!-- TAB 3: MICROWAVE MELTDOWN (Upgraded Odds + Cutscene Reveal!) -->
+      <!-- TAB 3: MICROWAVE MELTDOWN (Full Pixel Microwave Oven Canvas!) -->
       <div id="arcadeTabMicrowave" class="hidden pixel-box p-4 sm:p-5 space-y-3 border-amber-400">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="font-pixel text-xs text-amber-300">♨ MICROWAVE MELTDOWN</div>
+          <div>
+            <div class="font-pixel text-xs sm:text-sm text-amber-300">♨ MICROWAVE MELTDOWN</div>
+            <div class="font-silk text-[10px] text-slate-300 mt-0.5">Watch the sparks &amp; alarm · Pull the can before it blasts the door off!</div>
+          </div>
           <button type="button" id="mwOddsBtn" class="pixel-btn bg-[#27213d] text-amber-200 font-silk text-[10px] font-bold px-3 py-1">SHOW ODDS</button>
         </div>
         <div id="mwOddsBox" class="hidden bg-[#0e0c16] border-2 border-amber-300/70 p-2.5 text-[10px] font-silk text-slate-200 space-y-1">
           <div>• Under 1.15× instant pop: ~8% · 1.15×–2.5×: ~37% · 2.5×–6×: ~35% · 6×–14×+: ~20%</div>
           <div class="text-teal-300">• Cash out at <strong>8.0×+</strong> for a guaranteed bonus <strong>Mythic / Relic skin + full wager refund!</strong></div>
         </div>
-        <div id="mwBox" class="pixel-box-soft p-6 text-center space-y-2 border-amber-400 relative overflow-hidden">
-          <div class="flex flex-col items-center justify-center py-2 min-h-[140px]">
-            <div id="mwCan" class="transition-transform" style="--mw-s: 1;">
-              <svg viewBox="0 0 24 24" class="w-24 h-24" shape-rendering="crispEdges">
-                <rect x="4" y="3" width="16" height="3" fill="#cbd5e1"/>
-                <rect id="mwCanBody" x="3" y="6" width="18" height="14" fill="#38bdf8"/>
-                <rect x="6" y="10" width="12" height="6" fill="#13111c"/>
-                <rect x="8" y="12" width="2" height="2" fill="#fef08a"/>
-                <rect x="14" y="12" width="2" height="2" fill="#fef08a"/>
-                <rect x="4" y="20" width="16" height="3" fill="#94a3b8"/>
-              </svg>
-            </div>
-            <div id="mwMultText" class="font-pixel text-3xl text-lime-300 mt-1">1.00×</div>
-            <div id="mwStatusText" class="font-silk text-[11px] text-slate-300 mt-1">Cash out before the tin can explodes! Reach 8.0×+ for a Mythic/Relic skin!</div>
-          </div>
+        <div id="mwBox" class="relative border-4 border-amber-400 bg-[#0d0c16] overflow-hidden">
+          <canvas id="mwCanvas" width="360" height="210" class="w-full h-auto block" style="image-rendering: pixelated;"></canvas>
+          <div id="mwMultText" class="hidden">1.00×</div>
+        </div>
+        <div id="mwStatusText" class="text-center p-2.5 border-2 border-amber-400/60 bg-[#120f1e] font-silk text-[11px] text-slate-200">
+          Set your wager &amp; press START COOKING. Reach <strong>8.0×+</strong> for a bonus Mythic/Relic skin!
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="mwBetInput" type="number" min="10" step="10" value="100" class="pixel-input sm:w-36 px-3 py-3 font-silk text-sm font-bold" />
+          <div class="flex items-center gap-1.5">
+            <input id="mwBetInput" type="number" min="10" step="10" value="100" class="pixel-input w-28 px-3 py-3 font-silk text-sm font-bold" />
+            <button type="button" data-mw-bet="100" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-3">100</button>
+            <button type="button" data-mw-bet="300" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-3">300</button>
+          </div>
           <button id="mwStartBtn" type="button" class="pixel-btn flex-1 bg-amber-300 text-[#13111c] font-pixel text-xs py-3">START COOKING</button>
           <button id="mwCashoutBtn" type="button" class="hidden pixel-btn flex-1 bg-lime-400 text-[#13111c] font-pixel text-xs py-3">PULL IT OUT!</button>
         </div>
       </div>
 
-      <!-- TAB 4: FRIDGE PLINKO (Upgraded Odds + Cutscene Reveal!) -->
+      <!-- TAB 4: MOLD DODGE (Original Retro Pixel Fridge Survival Catcher!) -->
       <div id="arcadeTabPlinko" class="hidden pixel-box p-4 sm:p-5 space-y-3 border-pink-300">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="font-pixel text-xs text-pink-300">🥛 FRIDGE PLINKO</div>
+          <div>
+            <div class="font-pixel text-xs sm:text-sm text-pink-300">🧀 MOLD DODGE</div>
+            <div class="font-silk text-[10px] text-slate-300 mt-0.5">Dodge falling <strong>green mold</strong> · Catch <strong>gold coins</strong> &amp; <strong>Relic Jars</strong>!</div>
+          </div>
           <button type="button" id="plinkoOddsBtn" class="pixel-btn bg-[#27213d] text-pink-200 font-silk text-[10px] font-bold px-3 py-1">SHOW ODDS</button>
         </div>
-        <div id="plinkoOddsBox" class="hidden bg-[#0e0c16] border-2 border-pink-300/70 p-2.5 text-[10px] font-silk text-slate-200">
-          Bins: <span class="text-slate-400">0.2×</span> · <span class="text-sky-300">0.5×</span> · <span class="text-lime-300">1×</span> · <span class="text-teal-300 font-bold">RELIC SKIN (+REFUND!)</span> · <span class="text-purple-300">2×</span> · <span class="text-amber-300">5×</span> · <span class="text-rose-300">10×</span>
+        <div id="plinkoOddsBox" class="hidden bg-[#0e0c16] border-2 border-pink-300/70 p-2.5 text-[10px] font-silk text-slate-200 space-y-1">
+          <div>• Each <strong>Gold Coin</strong> adds <strong>+0.35×</strong> to your payout (escape anytime after 1 coin!).</div>
+          <div>• Catch a glowing <strong>Relic Jar</strong> mid-run for a free <strong>Mythic / Relic skin + wager refund!</strong></div>
         </div>
-        <div class="border-4 border-pink-300 bg-[#100d1c] overflow-hidden">
-          <canvas id="plinkoCanvas" width="360" height="270" class="w-full h-auto block" style="image-rendering: pixelated;"></canvas>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#160f24] border-2 border-pink-300/60 font-silk text-[10px]">
+          <span id="mdCoinsLabel" class="text-amber-300">COINS: <strong>0</strong></span>
+          <span id="mdMultLabel" class="text-lime-300">HAUL: <strong>1.00×</strong></span>
+          <span id="mdWaveLabel" class="text-pink-200">WAVE: <strong>1</strong></span>
         </div>
+
+        <div id="mdStageWrap" class="border-4 border-pink-300 bg-[#0d1220] overflow-hidden relative">
+          <canvas id="mdCanvas" width="360" height="250" class="w-full h-auto block" style="image-rendering: pixelated; touch-action: manipulation;"></canvas>
+        </div>
+
         <div id="plinkoResultBox" class="hidden text-center p-3 border-2 border-pink-300 bg-[#120f1e] font-silk text-xs"></div>
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-plinko-col="0" class="plinko-drop-btn pixel-btn bg-sky-300 text-[#13111c] font-silk text-[10px] font-bold py-3">DROP LEFT</button>
-          <button type="button" data-plinko-col="1" class="plinko-drop-btn pixel-btn bg-pink-300 text-[#13111c] font-silk text-[10px] font-bold py-3">DROP CENTER</button>
-          <button type="button" data-plinko-col="2" class="plinko-drop-btn pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold py-3">DROP RIGHT</button>
+
+        <!-- Touch controls -->
+        <div id="mdMoveControls" class="hidden grid grid-cols-2 gap-2">
+          <button id="mdLeftBtn" type="button" class="pixel-btn bg-[#342e4f] text-white font-pixel text-xs py-3.5 select-none">◀ LEFT</button>
+          <button id="mdRightBtn" type="button" class="pixel-btn bg-[#342e4f] text-white font-pixel text-xs py-3.5 select-none">RIGHT ▶</button>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-silk text-[10px] text-amber-200">WAGER (CR):</span>
-          <input id="plinkoBetInput" type="number" min="10" step="10" value="100" class="pixel-input w-28 px-3 py-2 font-silk text-xs font-bold" />
-          <span class="text-[10px] text-slate-400">Hit the center <strong>RELIC</strong> bin for a free Mythic/Relic skin + wager refund!</span>
+
+        <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+          <div class="flex items-center gap-1.5">
+            <span class="font-silk text-[10px] text-amber-200">WAGER:</span>
+            <input id="plinkoBetInput" type="number" min="10" step="10" value="100" class="pixel-input w-24 px-2.5 py-2.5 font-silk text-xs font-bold" />
+          </div>
+          <button id="mdStartBtn" type="button" class="pixel-btn flex-1 bg-pink-300 text-[#13111c] font-pixel text-xs py-3">ENTER FRIDGE</button>
+          <button id="mdCashBtn" type="button" class="hidden pixel-btn flex-1 bg-lime-400 text-[#13111c] font-pixel text-xs py-3">ESCAPE &amp; BANK</button>
         </div>
       </div>
     </section>
@@ -664,14 +741,27 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto scroll-thin space-y-5">
-        <!-- Roulette Spinner Box -->
-        <div id="rouletteWrap" class="hidden pixel-box-soft p-4 space-y-3 border-amber-300">
-          <div class="font-silk text-xs font-bold text-amber-300 text-center" id="rouletteStatus">UNBOXING CRATE...</div>
-          <div class="relative overflow-hidden border-4 border-[#e9e4d5] bg-[#0e0c16] py-3">
-            <div class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-lime-400 z-10 shadow-[0_0_10px_#a3e635]"></div>
+        <!-- Multi-Stage Animated Crate Unboxing Box -->
+        <div id="rouletteWrap" class="hidden pixel-box-soft p-4 space-y-3 border-amber-300 relative overflow-hidden">
+          <canvas id="crateFxCanvas" width="380" height="190" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+          <div class="flex items-center justify-between gap-2 relative z-30">
+            <div class="w-14"></div>
+            <div class="font-silk text-xs font-bold text-amber-300 text-center flex-1" id="rouletteStatus">UNBOXING CRATE...</div>
+            <button type="button" id="skipCrateBtn" class="pixel-btn bg-[#342e4f] text-amber-200 font-silk text-[9px] font-bold px-2 py-1">SKIP ▸▸</button>
+          </div>
+          <!-- Stage 1: Rattle & Crack-Open Crate Pedestal -->
+          <div id="crateDropStage" class="flex flex-col items-center justify-center py-3 min-h-[120px] relative z-10">
+            <div id="crateBurstRing" class="hidden absolute w-24 h-24 rounded-full border-4 border-amber-300"></div>
+            <div id="crateSvgBox" class="transition-transform"></div>
+            <div id="crateStageHint" class="font-silk text-[10px] text-slate-300 mt-2">BREAKING THE SEAL...</div>
+          </div>
+          <!-- Stage 2: High-Speed Roulette Strip -->
+          <div id="crateRouletteFrame" class="hidden relative overflow-hidden border-4 border-[#e9e4d5] bg-[#0e0c16] py-3 z-10">
+            <div id="crateLaserLine" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-lime-400 z-10 shadow-[0_0_12px_#a3e635]"></div>
             <div id="rouletteStrip"></div>
           </div>
-          <div id="crateRevealCard" class="hidden text-center space-y-2 pt-2"></div>
+          <!-- Stage 3: Rarity Reveal Card -->
+          <div id="crateRevealCard" class="hidden text-center space-y-2 pt-2 relative z-30"></div>
         </div>
 
         <!-- Pity Counter Bar -->
@@ -2124,13 +2214,20 @@
       const hits = sData?.query?.search || [];
       if (!hits.length) return { rejected: true, reason: `No Wikipedia article found for "${rawInput}".` };
 
-      // STRICT TITLE MATCH: Must actually match what the user typed (never blindly pick hits[0]!)
+      // BALANCED TITLE MATCH: Allows plurals, minor typos, and common partial titles (still blocks nonsense!)
       const cleanTitle = t => norm(String(t).replace(/\s*\([^)]*\)\s*$/, ''));
+      const singularize = w => w.length > 3 ? (w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.endsWith('es') ? w.slice(0, -2) : w.endsWith('s') ? w.slice(0, -1) : w) : w;
+      const qSing = q.split(' ').map(singularize).join(' ');
       const matchedHits = hits.filter(h => {
         const ct = cleanTitle(h.title);
         const rawT = norm(h.title);
-        if (ct === q || rawT === q) return true;
-        if (ct.length >= 6 && Math.abs(ct.length - q.length) <= 1 && levenshtein(ct, q) <= 1) return true;
+        const ctSing = ct.split(' ').map(singularize).join(' ');
+        if (ct === q || rawT === q || ctSing === qSing) return true;
+        // Allow small spelling typos (1 char for 4+ letters, 2 chars for 8+ letters)
+        const maxDist = Math.max(ct.length, q.length) >= 8 ? 2 : (Math.max(ct.length, q.length) >= 4 ? 1 : 0);
+        if (maxDist > 0 && Math.abs(ct.length - q.length) <= maxDist && levenshtein(ct, q) <= maxDist) return true;
+        // Allow whole-word prefix/alias match (e.g. "Tyrannosaurus" for "T rex" or "New York" for "New York City")
+        if (q.length >= 4 && (hasWholePhrase(ct, q) || hasWholePhrase(q, ct)) && Math.min(ct.length, q.length) / Math.max(ct.length, q.length) >= 0.48) return true;
         return false;
       });
 
@@ -2157,12 +2254,12 @@
         return { rejected: true, reason: `"${rawInput}" doesn't closely match a Wikipedia entry.` };
       }
       if (!matchedHits.length) {
-        return { rejected: true, reason: `"${rawInput}" doesn't closely match a Wikipedia entry.` };
+        return { rejected: true, reason: `"${rawInput}" doesn't closely match a real Wikipedia entry.` };
       }
 
-      // Step 2: Inspect up to 2 matching articles (handles disambiguation like "Mercury" -> element)
-      const pageids = matchedHits.slice(0, 2).map(h => h.pageid).join('|');
-      const exUrl = `https://en.wikipedia.org/w/api.php?action=query&pageids=${pageids}&prop=extracts|categories|info&exintro=1&explaintext=1&exsentences=2&cllimit=25&format=json&origin=*`;
+      // Step 2: Inspect up to 3 matching articles with richer context (4 intro sentences + 40 categories)
+      const pageids = matchedHits.slice(0, 3).map(h => h.pageid).join('|');
+      const exUrl = `https://en.wikipedia.org/w/api.php?action=query&pageids=${pageids}&prop=extracts|categories|info&exintro=1&explaintext=1&exsentences=4&cllimit=40&format=json&origin=*`;
       const eRes = await fetch(exUrl);
       const eData = await eRes.json();
       const pages = eData?.query?.pages || {};
@@ -2171,23 +2268,26 @@
       const promptTokens = norm(prompt.prompt + ' ' + prompt.category).split(' ').filter(w => w.length >= 4 && !STOP.has(w));
 
       let bestReject = '';
-      for (const hit of matchedHits.slice(0, 2)) {
+      for (const hit of matchedHits.slice(0, 3)) {
         const page = pages[hit.pageid];
         if (!page) continue;
         const extract = (page.extract || '').replace(/<[^>]+>/g, '').trim();
         const cats = (page.categories || []).map(c => c.title.replace(/^Category:/i, '')).join(' | ');
         const combined = (hit.title + ' | ' + extract + ' | ' + cats).toLowerCase();
+        const lowerTitle = hit.title.toLowerCase();
 
         if (!extract || /may refer to:?$/i.test(extract.trim())) {
           bestReject = `"${rawInput}" is ambiguous — try a more specific name.`;
           continue;
         }
 
+        // Check category/extract keyword match (fairer for valid synonyms while rejecting off-topic articles)
+        const promptHits = promptTokens.filter(tok => hasWholePhrase(combined, tok) || (tok.length >= 5 && combined.includes(tok.slice(0, -1))));
         const allowMatch = rule
-          ? rule.allow.some(k => hasWholePhrase(combined, k))
-          : promptTokens.filter(tok => hasWholePhrase(combined, tok)).length >= 2;
+          ? (rule.allow.some(k => hasWholePhrase(combined, k)) || (rule.allow.some(k => k.length >= 5 && combined.includes(k)) && promptHits.length >= 1))
+          : (promptHits.length >= 1 && (cats.length > 0 || extract.length >= 40));
         const denyMatch = rule
-          ? rule.deny.some(k => hasWholePhrase(extract.toLowerCase(), k))
+          ? rule.deny.some(k => hasWholePhrase(extract.toLowerCase(), k) || hasWholePhrase(lowerTitle, k))
           : false;
 
         if (allowMatch && !denyMatch) {
@@ -2790,6 +2890,73 @@
       return pool[Math.floor(Math.random() * pool.length)] || SKINS[0];
     }
 
+    const _crateTimers = [];
+    function clearCrateTimers() {
+      while (_crateTimers.length) clearTimeout(_crateTimers.pop());
+    }
+    function getCratePixelSvg(crateKey) {
+      const palettes = {
+        pantry:    { body: '#b45309', lid: '#d97706', trim: '#fde68a', lock: '#e2e8f0' },
+        freezer:   { body: '#1d4ed8', lid: '#38bdf8', trim: '#bae6fd', lock: '#f4f1ea' },
+        capsule:   { body: '#a16207', lid: '#facc15', trim: '#fef08a', lock: '#22d3ee' },
+        biohazard: { body: '#881337', lid: '#f43f5e', trim: '#e879f9', lock: '#facc15' },
+        ancient:   { body: '#115e59', lid: '#2dd4bf', trim: '#fde047', lock: '#fb923c' },
+      };
+      const p = palettes[crateKey] || palettes.pantry;
+      return `<svg viewBox="0 0 28 24" class="w-24 h-20" shape-rendering="crispEdges">
+        <rect x="2" y="8" width="24" height="14" fill="#090710"/>
+        <rect x="3" y="9" width="22" height="12" fill="${p.body}"/>
+        <rect x="1" y="3" width="26" height="7" fill="#090710"/>
+        <rect x="2" y="4" width="24" height="5" fill="${p.lid}"/>
+        <rect x="3" y="13" width="22" height="2" fill="${p.trim}"/>
+        <rect x="12" y="7" width="4" height="8" fill="#090710"/>
+        <rect x="13" y="8" width="2" height="6" fill="${p.lock}"/>
+        <rect x="5" y="10" width="2" height="10" fill="rgba(0,0,0,0.22)"/>
+        <rect x="21" y="10" width="2" height="10" fill="rgba(0,0,0,0.22)"/>
+        <rect x="4" y="5" width="6" height="1" fill="rgba(255,255,255,0.45)"/>
+      </svg>`;
+    }
+    function burstCrateSparkles(rarity) {
+      const c = document.getElementById('crateFxCanvas');
+      if (!c) return;
+      const g = c.getContext('2d');
+      const colorMap = {
+        common: '#93c5fd', rare: '#34d399', epic: '#c084fc',
+        legendary: '#facc15', mythic: '#f43f5e', relic: '#2dd4bf'
+      };
+      const mainCol = colorMap[rarity] || '#facc15';
+      const parts = Array.from({ length: 18 }, (_, i) => {
+        const ang = (Math.PI * 2 * i) / 18 + Math.random() * 0.25;
+        const spd = 2.4 + Math.random() * 3.8;
+        return { x: c.width / 2, y: c.height / 2, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, col: i % 3 === 0 ? '#ffffff' : mainCol, s: i % 2 === 0 ? 6 : 4 };
+      });
+      let frames = 0;
+      const tick = () => {
+        g.clearRect(0, 0, c.width, c.height);
+        parts.forEach(pt => {
+          pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.08; pt.life -= 0.036;
+          if (pt.life > 0) {
+            g.globalAlpha = Math.max(0, pt.life);
+            g.fillStyle = pt.col;
+            g.fillRect(pt.x, pt.y, pt.s, pt.s);
+          }
+        });
+        g.globalAlpha = 1;
+        frames++;
+        if (frames < 30) requestAnimationFrame(tick);
+        else g.clearRect(0, 0, c.width, c.height);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    let _activeCrateFinish = null;
+    document.getElementById('skipCrateBtn')?.addEventListener('click', () => {
+      if (_activeCrateFinish) {
+        clearCrateTimers();
+        _activeCrateFinish();
+      }
+    });
+
     function openCrate(crateKey) {
       if (crateSpinning) return;
       const cfg = CRATE_CONFIG[crateKey];
@@ -2799,6 +2966,7 @@
         return;
       }
       ensureAudio();
+      clearCrateTimers();
       crateSpinning = true;
       stats.credits -= cfg.cost;
       saveState();
@@ -2807,14 +2975,92 @@
 
       const winner = pickSkinFromCrate(crateKey);
       const wrap = document.getElementById('rouletteWrap');
+      const dropStage = document.getElementById('crateDropStage');
+      const svgBox = document.getElementById('crateSvgBox');
+      const burstRing = document.getElementById('crateBurstRing');
+      const stageHint = document.getElementById('crateStageHint');
+      const rFrame = document.getElementById('crateRouletteFrame');
+      const laser = document.getElementById('crateLaserLine');
       const strip = document.getElementById('rouletteStrip');
       const reveal = document.getElementById('crateRevealCard');
       const status = document.getElementById('rouletteStatus');
-      wrap.classList.remove('hidden');
+      const skipBtn = document.getElementById('skipCrateBtn');
+
+      const isHigh = ['epic', 'legendary', 'mythic', 'relic'].includes(winner.rarity);
+      const rarColors = {
+        common: '#60a5fa', rare: '#34d399', epic: '#c084fc',
+        legendary: '#facc15', mythic: '#f43f5e', relic: '#2dd4bf'
+      };
+      const glowCol = rarColors[winner.rarity] || '#a3e635';
+
+      wrap.classList.remove('hidden', 'cutscene-epic', 'cutscene-legendary', 'cutscene-mythic', 'cutscene-relic');
       reveal.classList.add('hidden');
+      rFrame.classList.add('hidden');
+      dropStage.classList.remove('hidden');
+      skipBtn?.classList.remove('hidden');
+      burstRing.classList.add('hidden');
+      burstRing.classList.remove('burst-ring');
+      svgBox.className = 'crate-rattle';
+      svgBox.innerHTML = getCratePixelSvg(crateKey);
+      stageHint.textContent = 'BREAKING THE SEAL...';
       status.textContent = `OPENING ${cfg.name.toUpperCase()}...`;
 
-      // Build 32 roulette items; index 26 is the winner
+      let finished = false;
+      const finishReveal = () => {
+        if (finished) return;
+        finished = true;
+        _activeCrateFinish = null;
+        skipBtn?.classList.add('hidden');
+
+        const isDup = stats.ownedSkins.includes(winner.id);
+        let refund = 0;
+        if (isDup) {
+          refund = DUP_REFUND[winner.rarity] || 50;
+          stats.credits += refund;
+        } else {
+          stats.ownedSkins.push(winner.id);
+          stats.equippedSkin = winner.id;
+        }
+        saveState();
+        refreshGlobalUI();
+        renderSkinLocker();
+
+        dropStage.classList.add('hidden');
+        rFrame.classList.remove('hidden');
+        laser.style.background = glowCol;
+        laser.style.boxShadow = `0 0 14px ${glowCol}`;
+        if (isHigh) wrap.classList.add(`cutscene-${winner.rarity}`);
+        burstCrateSparkles(winner.rarity);
+        playScoreSfx(['relic','mythic','legendary'].includes(winner.rarity) ? 100 : winner.rarity === 'epic' ? 85 : winner.rarity === 'rare' ? 60 : 30);
+
+        status.textContent = isDup
+          ? 'DUPLICATE REFUNDED!'
+          : (winner.rarity === 'relic' || winner.rarity === 'mythic' ? `★ ${winner.rarity.toUpperCase()} PULL!! ★` : 'NEW SKIN UNLOCKED & EQUIPPED!');
+        reveal.classList.remove('hidden');
+        reveal.innerHTML = `
+          <div class="inline-flex flex-col items-center gap-2 p-3.5 border-4 rarity-${winner.rarity} stamp-in">
+            ${skinSvg(winner.id, 'w-16 h-16')}
+            <div class="font-pixel text-xs">${escapeHtml(winner.name)}</div>
+            <div class="font-silk text-[10px] uppercase">${winner.rarity}${isDup ? ` · +${refund} CR REFUND` : ' · EQUIPPED!'}</div>
+          </div>
+        `;
+        crateSpinning = false;
+      };
+      _activeCrateFinish = finishReveal;
+
+      // Stage 1: Crack open rattle (650ms)
+      _crateTimers.push(setTimeout(() => chipTone(260, 0.08, 'square', 0.03), 120));
+      _crateTimers.push(setTimeout(() => chipTone(360, 0.08, 'square', 0.035), 340));
+      _crateTimers.push(setTimeout(() => {
+        svgBox.className = 'crate-pop-open';
+        burstRing.style.borderColor = glowCol;
+        burstRing.classList.remove('hidden');
+        burstRing.classList.add('burst-ring');
+        stageHint.textContent = isHigh ? 'WAIT... SOMETHING GLOWS INSIDE!' : 'SPINNING THE ROULETTE!';
+        chipTone(isHigh ? 660 : 520, 0.14, 'triangle', 0.05);
+      }, 650));
+
+      // Stage 2: Build & launch roulette strip (1000ms)
       const items = [];
       for (let i = 0; i < 32; i++) items.push(SKINS[Math.floor(Math.random() * SKINS.length)]);
       items[26] = winner;
@@ -2828,45 +3074,26 @@
         </div>
       `).join('');
 
-      // Animate roulette slide
-      const itemW = 106; // 96px + 10px gap
-      const containerW = strip.parentElement.clientWidth || 320;
-      const targetX = -(26 * itemW - containerW / 2 + 48);
-      setTimeout(() => {
-        chipTone(440, 0.06, 'square', 0.025);
-        strip.style.transition = 'transform 2.6s cubic-bezier(0.12, 0.8, 0.16, 1)';
-        strip.style.transform = `translateX(${targetX}px)`;
-      }, 40);
+      _crateTimers.push(setTimeout(() => {
+        dropStage.classList.add('hidden');
+        rFrame.classList.remove('hidden');
+        laser.style.background = '#a3e635';
+        const itemW = 106;
+        const containerW = strip.parentElement.clientWidth || 320;
+        const targetX = -(26 * itemW - containerW / 2 + 48);
+        _crateTimers.push(setTimeout(() => {
+          chipTone(440, 0.06, 'square', 0.025);
+          strip.style.transition = 'transform 2.4s cubic-bezier(0.12, 0.8, 0.16, 1)';
+          strip.style.transform = `translateX(${targetX}px)`;
+        }, 30));
+        [150, 320, 520, 760, 1040, 1380, 1780, 2150].forEach((ms, i) => {
+          _crateTimers.push(setTimeout(() => chipTone(480 + i * 35, 0.03, 'square', 0.016), ms));
+        });
+      }, 1020));
 
-      // Tick sounds while spinning
-      [150, 320, 520, 760, 1040, 1380, 1780, 2200].forEach(ms => setTimeout(() => chipTone(520, 0.03, 'square', 0.015), ms));
-
-      setTimeout(() => {
-        const isDup = stats.ownedSkins.includes(winner.id);
-        let refund = 0;
-        if (isDup) {
-          refund = DUP_REFUND[winner.rarity] || 50;
-          stats.credits += refund;
-        } else {
-          stats.ownedSkins.push(winner.id);
-          stats.equippedSkin = winner.id;
-        }
-        saveState();
-        refreshGlobalUI();
-        renderSkinLocker();
-        playScoreSfx(['relic','mythic','legendary'].includes(winner.rarity) ? 100 : winner.rarity === 'epic' ? 85 : winner.rarity === 'rare' ? 60 : 30);
-
-        status.textContent = isDup ? 'DUPLICATE REFUNDED!' : 'NEW SKIN UNLOCKED & EQUIPPED!';
-        reveal.classList.remove('hidden');
-        reveal.innerHTML = `
-          <div class="inline-flex flex-col items-center gap-2 p-3 border-4 rarity-${winner.rarity} stamp-in">
-            ${skinSvg(winner.id, 'w-16 h-16')}
-            <div class="font-pixel text-xs">${escapeHtml(winner.name)}</div>
-            <div class="font-silk text-[10px] uppercase">${winner.rarity}${isDup ? ` · +${refund} CR REFUND` : ' · EQUIPPED!'}</div>
-          </div>
-        `;
-        crateSpinning = false;
-      }, 2750);
+      // Stage 3: Dramatic pause + burst reveal (longer tease for Epic+)
+      const revealAt = isHigh ? 3780 : 3520;
+      _crateTimers.push(setTimeout(finishReveal, revealAt));
     }
 
     function renderSkinLocker() {
@@ -4823,10 +5050,11 @@
       });
       document.querySelectorAll('.arcade-tab-btn').forEach(b => {
         const active = b.dataset.arcadeTab === tab;
-        b.className = `arcade-tab-btn pixel-btn font-silk text-[10px] font-bold py-2 ${active ? 'bg-emerald-400 text-[#13111c]' : 'bg-[#342e4f] text-slate-200'}`;
+        b.className = `arcade-tab-btn pixel-btn font-silk text-[10px] font-bold py-2.5 ${active ? 'bg-emerald-400 text-[#13111c]' : 'bg-[#342e4f] text-slate-200'}`;
       });
-      if (tab === 'claw') drawClawScene();
-      if (tab === 'plinko') drawPlinkoBoard();
+      if (tab === 'claw') { const sp = document.getElementById('ecItemEmoji'); if (sp && !sp.innerHTML.trim()) sp.innerHTML = ecPixelSprite('milk', false); ecUpdateHud(); } else { ecStopTimer(); }
+      if (tab === 'microwave') drawMwScene();
+      if (tab === 'plinko') { drawMdScene(); } else { mdStopLoop(); }
     }
     function openArcadeModal(tab = 'dumpster') {
       refreshArcadeCredits();
@@ -4835,310 +5063,705 @@
     }
     document.getElementById('arcadeNavBtn')?.addEventListener('click', () => openArcadeModal('dumpster'));
     document.getElementById('homeArcadeBtn')?.addEventListener('click', () => openArcadeModal('dumpster'));
-    document.getElementById('backToTriviaBtn')?.addEventListener('click', () => showView('home'));
+    document.getElementById('backToTriviaBtn')?.addEventListener('click', () => { ecStopTimer(); mdStopLoop(); showView('home'); });
     document.querySelectorAll('.arcade-tab-btn').forEach(btn => btn.addEventListener('click', () => switchArcadeTab(btn.dataset.arcadeTab)));
     document.getElementById('arcadeLaunchDumpsterBtn')?.addEventListener('click', () => {
       document.getElementById('dumpsterNavBtn')?.click();
     });
 
-    // ---- MINI-GAME 1: FREEZER CLAW ----
-    const claw = { x: 180, y: 28, state: 'idle', busy: false, prizes: [] };
-    function resetClawPrizes() {
-      claw.prizes = [
-        { x: 56,  y: 186, type: 'cr',   mult: 0.5, col: '#94a3b8', lbl: '0.5×' },
-        { x: 112, y: 182, type: 'cr',   mult: 1.5, col: '#38bdf8', lbl: '1.5×' },
-        { x: 176, y: 186, type: 'skin', rar: 'rare', col: '#34d399', lbl: 'SKIN' },
-        { x: 238, y: 180, type: 'cr',   mult: 3.0, col: '#fbbf24', lbl: '3×' },
-        { x: 300, y: 184, type: 'skin', rar: 'mythic', col: '#f43f5e', lbl: 'MYTH' },
-      ];
+    // Preset wager buttons
+    document.querySelectorAll('.claw-bet-preset').forEach(btn => btn.addEventListener('click', () => {
+      const inp = document.getElementById('clawBetInput');
+      if (!inp) return;
+      inp.value = btn.dataset.clawBet === 'max' ? Math.max(20, stats.credits || 20) : btn.dataset.clawBet;
+    }));
+    document.querySelectorAll('.mw-bet-preset').forEach(btn => btn.addEventListener('click', () => {
+      const inp = document.getElementById('mwBetInput');
+      if (inp) inp.value = btn.dataset.mwBet;
+    }));
+
+    // ---- MINI-GAME 1: EXPIRY CHECK (Original Midnight Grocery Stamp Rush!) ----
+    const EC_ITEMS = [
+      { id: 'milk',     name: 'WHOLE MILK' },
+      { id: 'cheese',   name: 'CHEDDAR BLOCK' },
+      { id: 'beans',    name: 'BAKED BEANS' },
+      { id: 'sushi',    name: 'SUSHI TRAY' },
+      { id: 'bread',    name: 'WHITE BREAD' },
+      { id: 'eggs',     name: 'FREE-RANGE EGGS' },
+      { id: 'dumpling', name: 'PORK DUMPLINGS' },
+      { id: 'juice',    name: 'ORANGE JUICE' },
+      { id: 'cake',     name: 'CREAM CAKE' },
+      { id: 'salad',    name: 'GARDEN SALAD' },
+    ];
+
+    function ecPixelSprite(id, showSpoil = false) {
+      const sprites = {
+        milk: `
+          <rect x="4" y="2" width="8" height="2" fill="#38bdf8"/>
+          <rect x="3" y="4" width="10" height="10" fill="#f8fafc"/>
+          <rect x="3" y="4" width="10" height="3" fill="#60a5fa"/>
+          <rect x="5" y="9" width="6" height="3" fill="#38bdf8"/>
+          <rect x="6" y="10" width="4" height="1" fill="#e0f2fe"/>
+          <rect x="5" y="1" width="6" height="1" fill="#090710"/>`,
+        cheese: `
+          <rect x="2" y="7" width="12" height="6" fill="#facc15"/>
+          <rect x="4" y="5" width="8" height="2" fill="#fde047"/>
+          <rect x="6" y="3" width="4" height="2" fill="#fef08a"/>
+          <rect x="4" y="9" width="2" height="2" fill="#d97706"/>
+          <rect x="9" y="8" width="3" height="2" fill="#d97706"/>
+          <rect x="10" y="11" width="2" height="1" fill="#b45309"/>`,
+        beans: `
+          <rect x="3" y="3" width="10" height="2" fill="#cbd5e1"/>
+          <rect x="3" y="5" width="10" height="8" fill="#ef4444"/>
+          <rect x="4" y="7" width="8" height="4" fill="#fef08a"/>
+          <rect x="5" y="8" width="6" height="2" fill="#b45309"/>
+          <rect x="3" y="13" width="10" height="2" fill="#94a3b8"/>`,
+        sushi: `
+          <rect x="2" y="10" width="12" height="3" fill="#334155"/>
+          <rect x="3" y="7" width="10" height="3" fill="#f8fafc"/>
+          <rect x="3" y="5" width="10" height="2" fill="#fb7185"/>
+          <rect x="5" y="5" width="1" height="2" fill="#fecdd3"/>
+          <rect x="9" y="5" width="1" height="2" fill="#fecdd3"/>
+          <rect x="7" y="5" width="2" height="5" fill="#181526"/>`,
+        bread: `
+          <rect x="3" y="4" width="10" height="3" fill="#b45309"/>
+          <rect x="2" y="6" width="12" height="8" fill="#f59e0b"/>
+          <rect x="3" y="7" width="10" height="6" fill="#fef3c7"/>
+          <rect x="5" y="9" width="1" height="1" fill="#d97706"/>
+          <rect x="9" y="10" width="1" height="1" fill="#d97706"/>`,
+        eggs: `
+          <rect x="2" y="9" width="12" height="5" fill="#cbd5e1"/>
+          <rect x="3" y="6" width="4" height="5" fill="#fef9c3"/>
+          <rect x="9" y="6" width="4" height="5" fill="#fef9c3"/>
+          <rect x="6" y="5" width="4" height="6" fill="#fffbeb"/>
+          <rect x="2" y="10" width="12" height="2" fill="#94a3b8"/>`,
+        dumpling: `
+          <rect x="2" y="11" width="12" height="2" fill="#78350f"/>
+          <rect x="3" y="7" width="10" height="4" fill="#fde68a"/>
+          <rect x="4" y="5" width="8" height="2" fill="#fef3c7"/>
+          <rect x="5" y="6" width="1" height="2" fill="#d97706"/>
+          <rect x="8" y="6" width="1" height="2" fill="#d97706"/>
+          <rect x="10" y="6" width="1" height="2" fill="#d97706"/>`,
+        juice: `
+          <rect x="4" y="4" width="8" height="10" fill="#fb923c"/>
+          <rect x="4" y="4" width="8" height="3" fill="#fdba74"/>
+          <rect x="8" y="1" width="1" height="3" fill="#f8fafc"/>
+          <rect x="8" y="1" width="3" height="1" fill="#ef4444"/>
+          <rect x="6" y="8" width="4" height="4" fill="#fde047"/>`,
+        cake: `
+          <rect x="2" y="11" width="12" height="2" fill="#e2e8f0"/>
+          <rect x="3" y="7" width="10" height="4" fill="#f472b6"/>
+          <rect x="3" y="5" width="10" height="2" fill="#fdf2f8"/>
+          <rect x="3" y="9" width="10" height="1" fill="#fbcfe8"/>
+          <rect x="7" y="3" width="2" height="2" fill="#ef4444"/>`,
+        salad: `
+          <rect x="2" y="9" width="12" height="4" fill="#e2e8f0"/>
+          <rect x="3" y="6" width="10" height="3" fill="#22c55e"/>
+          <rect x="4" y="5" width="3" height="2" fill="#86efac"/>
+          <rect x="9" y="5" width="3" height="2" fill="#4ade80"/>
+          <rect x="6" y="6" width="2" height="2" fill="#ef4444"/>
+          <rect x="10" y="7" width="1" height="1" fill="#facc15"/>`,
+      };
+      const spoilOverlay = showSpoil ? `
+        <rect x="11" y="2" width="2" height="2" fill="#22c55e"/>
+        <rect x="10" y="3" width="1" height="2" fill="#86efac"/>
+        <rect x="2" y="3" width="1" height="2" fill="#4ade80"/>
+        <rect x="3" y="1" width="1" height="2" fill="#86efac"/>
+        <rect x="12" y="9" width="2" height="2" fill="#15803d"/>
+      ` : '';
+      return `<svg viewBox="0 0 16 16" class="w-20 h-20" style="image-rendering:pixelated;" shape-rendering="crispEdges">
+        <rect x="2" y="14" width="12" height="1" fill="rgba(0,0,0,0.45)"/>
+        ${sprites[id] || sprites.milk}
+        ${spoilOverlay}
+      </svg>`;
     }
-    resetClawPrizes();
+    const EC_BAD_CLUES = [
+      'Slightly puffy lid · weird hiss!',
+      'Fuzzy green spot on the corner!',
+      'Smells suspiciously like vinegar...',
+      'Liquid separated into 3 layers!',
+      'Best-before stamp faded past date!',
+    ];
+    const EC_GOOD_CLUES = [
+      'Sealed tight · cold & crisp!',
+      'Looks fresh off the delivery truck!',
+      'Clear label · zero weird spots!',
+      'Vacuum seal firmly intact!',
+      'Passed midnight fridge check!',
+    ];
+    const EC_MULTS = [1.0, 1.25, 1.55, 1.95, 2.45, 3.1, 3.9, 5.0, 6.5, 8.5, 11.0, 15.0, 22.0];
+    const ec = { active: false, bet: 100, streak: 0, curBad: false, timerId: null, deadline: 0, totalMs: 4600 };
 
-    const _clawSnow = Array.from({ length: 24 }, (_, i) => ({ x: (i * 19) % 360, y: (i * 29) % 190, s: i % 3 === 0 ? 3 : 2 }));
-    function drawClawScene() {
-      const c = document.getElementById('clawCanvas');
-      if (!c) return;
-      const g = c.getContext('2d');
-      // Deep icy cabinet backdrop
-      const grad = g.createLinearGradient(0, 0, 0, 220);
-      grad.addColorStop(0, '#091529');
-      grad.addColorStop(0.6, '#122642');
-      grad.addColorStop(1, '#0b182c');
-      g.fillStyle = grad; g.fillRect(0, 0, 360, 220);
-
-      // Subtle glowing cabinet neon side strips
-      g.fillStyle = '#38bdf8'; g.fillRect(0, 0, 6, 220);
-      g.fillStyle = '#f472b6'; g.fillRect(354, 0, 6, 220);
-      // Top arcade marquee header
-      g.fillStyle = '#1e1b33'; g.fillRect(6, 0, 348, 20);
-      g.fillStyle = '#38bdf8'; g.font = 'bold 10px monospace'; g.textAlign = 'center';
-      g.fillText('★ FREEZER CLAW ★', 180, 14);
-
-      // Background frosted shelves & snow particles
-      g.fillStyle = 'rgba(186,230,253,0.12)';
-      g.fillRect(18, 70, 324, 4);
-      g.fillRect(18, 126, 324, 4);
-      g.fillStyle = 'rgba(224,242,254,0.65)';
-      _clawSnow.forEach(sn => g.fillRect(sn.x, sn.y, sn.s, sn.s));
-
-      // Diagonal frosty glass reflection streak
-      g.fillStyle = 'rgba(255,255,255,0.05)';
-      g.beginPath(); g.moveTo(40, 20); g.lineTo(95, 20); g.lineTo(30, 200); g.lineTo(6, 200); g.closePath(); g.fill();
-
-      // Icy floor + snowdrifts + prize chute on left
-      g.fillStyle = '#1e3a5f'; g.fillRect(6, 194, 348, 26);
-      g.fillStyle = '#bae6fd'; g.fillRect(6, 192, 348, 5);
-      g.fillStyle = '#090710'; g.fillRect(10, 174, 28, 36);
-      g.fillStyle = '#facc15'; g.font = 'bold 7px monospace'; g.fillText('DROP', 24, 186);
-
-      // Floor target shadow directly below claw so player can aim with skill!
-      g.fillStyle = 'rgba(56,189,248,0.28)';
-      g.fillRect(claw.x - 16, 191, 32, 5);
-
-      // Detailed pixel-art prizes!
-      claw.prizes.forEach((p, idx) => {
-        const px = p.x, py = p.y;
-        // Shadow under prize
-        g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(px - 15, 194, 30, 4);
-        if (p.rar === 'mythic') {
-          // Glowing Mythic Capsule / Chest
-          g.fillStyle = '#4c0519'; g.fillRect(px - 15, py - 18, 30, 24);
-          g.fillStyle = '#f43f5e'; g.fillRect(px - 13, py - 16, 26, 20);
-          g.fillStyle = '#e879f9'; g.fillRect(px - 13, py - 16, 26, 5);
-          g.fillStyle = '#fde047'; g.fillRect(px - 3, py - 9, 6, 6);
-          g.fillStyle = '#fff'; g.fillRect(px - 10, py - 13, 3, 3);
-        } else if (p.type === 'skin') {
-          // Pixel Milk Carton skin prize
-          g.fillStyle = '#34d399'; g.fillRect(px - 11, py - 20, 22, 26);
-          g.fillStyle = '#f4f1ea'; g.fillRect(px - 9, py - 14, 18, 18);
-          g.fillStyle = '#181526'; g.fillRect(px - 6, py - 10, 12, 7);
-          g.fillStyle = '#a3e635'; g.fillRect(px - 4, py - 8, 3, 3); g.fillRect(px + 2, py - 8, 3, 3);
-        } else {
-          // Retro Credit Coin Bag / Gold Bar
-          g.fillStyle = '#090710'; g.fillRect(px - 15, py - 16, 30, 22);
-          g.fillStyle = p.col; g.fillRect(px - 13, py - 14, 26, 18);
-          g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(px - 13, py - 14, 26, 4);
-          g.fillStyle = '#090710'; g.font = 'bold 9px monospace'; g.textAlign = 'center';
-          g.fillText(p.lbl, px, py - 1);
+    function ecStopTimer() {
+      if (ec.timerId) { clearInterval(ec.timerId); ec.timerId = null; }
+    }
+    function ecGetMult(n = ec.streak) {
+      return EC_MULTS[Math.min(EC_MULTS.length - 1, n)];
+    }
+    function ecUpdateHud() {
+      const s = document.getElementById('ecStreakLabel');
+      const m = document.getElementById('ecMultLabel');
+      const startBtn = document.getElementById('ecStartBtn');
+      const cashBtn = document.getElementById('ecCashBtn');
+      const playBox = document.getElementById('ecPlayControls');
+      const mult = ecGetMult(ec.streak);
+      if (s) s.innerHTML = `STAMPED: <strong class="text-white">${ec.streak}</strong>`;
+      if (m) m.innerHTML = `PAY: <strong class="text-lime-300">${mult.toFixed(2)}×</strong>`;
+      playBox?.classList.toggle('hidden', !ec.active);
+      if (ec.active) {
+        startBtn?.classList.add('hidden');
+        cashBtn?.classList.remove('hidden');
+        if (cashBtn) {
+          cashBtn.disabled = ec.streak < 1;
+          cashBtn.classList.toggle('opacity-50', ec.streak < 1);
+          cashBtn.textContent = ec.streak < 1 ? 'STAMP 1 ITEM FIRST' : `CLOCK OUT +${Math.floor(ec.bet * mult).toLocaleString()} CR`;
         }
-        // Tiny label tag
-        g.fillStyle = '#e2e8f0'; g.font = 'bold 7px monospace'; g.textAlign = 'center';
-        g.fillText(p.lbl, px, 211);
-      });
-
-      // Overhead gantry rail + trolley
-      g.fillStyle = '#475569'; g.fillRect(6, 20, 348, 6);
-      g.fillStyle = '#facc15'; g.fillRect(claw.x - 14, 19, 28, 9);
-      g.fillStyle = '#090710'; g.fillRect(claw.x - 4, 22, 8, 3);
-
-      // Vertical cable
-      g.fillStyle = '#cbd5e1'; g.fillRect(claw.x - 2, 28, 4, Math.max(4, claw.y - 24));
-      // Hinged 3-prong arcade claw (opens wider as it descends!)
-      const spread = claw.y > 40 ? 15 : 10;
-      g.fillStyle = '#f59e0b'; g.fillRect(claw.x - 9, claw.y, 18, 8);
-      g.fillStyle = '#fef08a'; g.fillRect(claw.x - 5, claw.y + 2, 10, 3);
-      g.fillStyle = '#e2e8f0';
-      // Left prong
-      g.fillRect(claw.x - spread, claw.y + 7, 4, 12);
-      g.fillRect(claw.x - spread + 2, claw.y + 17, 7, 3);
-      // Right prong
-      g.fillRect(claw.x + spread - 4, claw.y + 7, 4, 12);
-      g.fillRect(claw.x + spread - 9, claw.y + 17, 7, 3);
-      // Center pin
-      g.fillStyle = '#94a3b8'; g.fillRect(claw.x - 2, claw.y + 8, 4, 10);
+      } else {
+        startBtn?.classList.remove('hidden');
+        cashBtn?.classList.add('hidden');
+      }
     }
 
-    document.getElementById('clawLeftBtn')?.addEventListener('click', () => {
-      if (claw.busy) return;
-      claw.x = Math.max(40, claw.x - 28);
-      drawClawScene();
-    });
-    document.getElementById('clawRightBtn')?.addEventListener('click', () => {
-      if (claw.busy) return;
-      claw.x = Math.min(320, claw.x + 28);
-      drawClawScene();
-    });
-    document.getElementById('clawDropBtn')?.addEventListener('click', () => {
-      if (claw.busy) return;
+    function ecNextItem() {
+      const item = EC_ITEMS[Math.floor(Math.random() * EC_ITEMS.length)];
+      // Decide if expired or fresh — mixes date clues AND visual clues so players stay sharp!
+      ec.curBad = Math.random() < 0.5;
+      const useDateTrick = Math.random() < 0.65;
+      let stampStr = 'EXP: 08/2027';
+      let clue = '';
+      if (ec.curBad) {
+        if (useDateTrick) {
+          const mo = String(1 + Math.floor(Math.random() * 11)).padStart(2, '0');
+          const yr = Math.random() < 0.4 ? 2025 : 2026;
+          stampStr = `EXP: ${mo}/${yr}`;
+          clue = Math.random() < 0.5 ? 'Looks okay... CHECK THE DATE!' : EC_BAD_CLUES[Math.floor(Math.random() * EC_BAD_CLUES.length)];
+        } else {
+          stampStr = 'EXP: 04/2027';
+          clue = EC_BAD_CLUES[Math.floor(Math.random() * EC_BAD_CLUES.length)];
+        }
+      } else {
+        const mo = String(1 + Math.floor(Math.random() * 12)).padStart(2, '0');
+        const yr = Math.random() < 0.6 ? 2027 : 2028;
+        stampStr = `EXP: ${mo}/${yr}`;
+        clue = EC_GOOD_CLUES[Math.floor(Math.random() * EC_GOOD_CLUES.length)];
+      }
+      document.getElementById('ecItemEmoji').innerHTML = ecPixelSprite(item.id, ec.curBad && !useDateTrick);
+      document.getElementById('ecItemName').textContent = item.name;
+      const stEl = document.getElementById('ecStampBox');
+      stEl.textContent = stampStr;
+      stEl.className = 'inline-block px-3 py-1 border-2 border-amber-300 bg-[#1c160b] font-silk text-xs font-bold text-amber-200 tracking-wider';
+      document.getElementById('ecClueText').textContent = clue;
+
+      // Speeds up gently each round (4.6s down to 2.1s)
+      ec.totalMs = Math.max(2100, 4600 - ec.streak * 210);
+      ec.deadline = Date.now() + ec.totalMs;
+      ecStopTimer();
+      ec.timerId = setInterval(() => {
+        const left = Math.max(0, ec.deadline - Date.now());
+        const pct = (left / ec.totalMs) * 100;
+        const bar = document.getElementById('ecTimerBar');
+        if (bar) {
+          bar.style.width = `${pct}%`;
+          bar.className = `h-full transition-all duration-75 ${pct < 28 ? 'bg-rose-400' : pct < 55 ? 'bg-amber-300' : 'bg-lime-400'}`;
+        }
+        if (left <= 0) ecHandleJudge(null);
+      }, 60);
+    }
+
+    function ecFlashStamp(text, colClass) {
+      const el = document.getElementById('ecBigStamp');
+      if (!el) return;
+      el.textContent = text;
+      el.className = `absolute inset-0 flex items-center justify-center pointer-events-none font-pixel text-2xl sm:text-3xl -rotate-12 ${colClass}`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 320);
+    }
+
+    function ecHandleJudge(saidBad) {
+      if (!ec.active) return;
+      ecStopTimer();
+      const resBox = document.getElementById('clawResultBox');
+      const ok = saidBad !== null && saidBad === ec.curBad;
+      if (!ok) {
+        ec.active = false;
+        ecFlashStamp(saidBad === null ? 'TOO SLOW!' : 'FIRED!', 'text-rose-400');
+        document.getElementById('ecStage')?.classList.add('shake-fx');
+        setTimeout(() => document.getElementById('ecStage')?.classList.remove('shake-fx'), 400);
+        resBox.classList.remove('hidden');
+        resBox.className = 'text-center p-3 border-2 border-rose-500 bg-[#230912] font-silk text-xs text-rose-300';
+        resBox.textContent = saidBad === null
+          ? `⏰ TOO SLOW! Lost ${ec.bet.toLocaleString()} CR after ${ec.streak} stamps.`
+          : `✗ WRONG CALL! That item was ${ec.curBad ? 'EXPIRED / BAD' : 'FRESH'}. Lost ${ec.bet.toLocaleString()} CR!`;
+        chipTone(130, 0.25, 'sawtooth', 0.06);
+        ecUpdateHud();
+        return;
+      }
+
+      ec.streak++;
+      ecFlashStamp(ec.curBad ? 'TOSSED ✓' : 'FRESH ✓', 'text-lime-300');
+      chipTone(480 + ec.streak * 40, 0.06, 'square', 0.03);
+      resBox.classList.remove('hidden');
+      if (ec.streak === 8 || ec.streak === 12) {
+        const pool = ec.streak >= 12 ? ['mythic', 'relic'] : ['rare', 'epic', 'legendary'];
+        const reward = awardHighTierSkin(pool);
+        if (ec.streak >= 12) stats.credits += ec.bet; // wager refund!
+        saveState(); refreshGlobalUI(); refreshArcadeCredits();
+        resBox.className = `text-center p-3 border-2 rarity-${reward.skin.rarity} font-silk text-xs cutscene-${reward.skin.rarity}`;
+        resBox.textContent = `★ ${ec.streak} STREAK BONUS! WON ${reward.skin.name.toUpperCase()} (${reward.skin.rarity.toUpperCase()})${ec.streak >= 12 ? ' + WAGER REFUND' : ''}!`;
+        playScoreSfx(100);
+      } else {
+        const cur = ecGetMult(ec.streak);
+        resBox.className = 'text-center p-3 border-2 border-lime-400 bg-[#121e14] font-silk text-xs text-lime-200';
+        resBox.textContent = `✓ NICE EYE! ${ec.streak} in a row — Pay multiplier: ${cur.toFixed(2)}×`;
+      }
+      ecUpdateHud();
+      setTimeout(() => { if (ec.active) ecNextItem(); }, 1050);
+    }
+
+    document.getElementById('ecStartBtn')?.addEventListener('click', () => {
+      if (ec.active) return;
       const bet = Math.max(20, Math.floor(Number(document.getElementById('clawBetInput').value) || 0));
       if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
       ensureAudio();
       stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-      claw.busy = true;
+      ec.bet = bet; ec.streak = 0; ec.active = true;
+      document.getElementById('clawResultBox')?.classList.add('hidden');
+      ecUpdateHud();
+      ecNextItem();
+    });
+    document.getElementById('ecTossBtn')?.addEventListener('click', () => ecHandleJudge(true));
+    document.getElementById('ecKeepBtn')?.addEventListener('click', () => ecHandleJudge(false));
+    document.getElementById('ecCashBtn')?.addEventListener('click', (e) => { e.preventDefault();
+      if (!ec.active || ec.streak < 1) return;
+      ecStopTimer();
+      const mult = ecGetMult(ec.streak);
+      const win = Math.floor(ec.bet * mult);
+      stats.credits += win; saveState(); refreshGlobalUI(); refreshArcadeCredits();
+      ec.active = false;
       const resBox = document.getElementById('clawResultBox');
-      resBox.classList.add('hidden');
-      let dir = 1;
-      const anim = setInterval(() => {
-        claw.y += dir * 8;
-        if (claw.y >= 165) dir = -1;
-        drawClawScene();
-        if (dir === -1 && claw.y <= 28) {
-          clearInterval(anim);
-          claw.y = 28; claw.busy = false;
-          // Find closest prize
-          const hit = claw.prizes.find(p => Math.abs(p.x - claw.x) < 28);
-          resBox.classList.remove('hidden');
-          if (!hit || Math.random() < 0.22) {
-            resBox.className = 'text-center p-2.5 border-2 border-rose-400 bg-[#120f1e] font-silk text-xs text-rose-300';
-            resBox.textContent = 'SLIPPED! BETTER LUCK NEXT GRAB.';
-            chipTone(180, 0.18, 'sawtooth', 0.05);
-          } else if (hit.type === 'cr') {
-            const win = Math.floor(bet * hit.mult);
-            stats.credits += win; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-            resBox.className = 'text-center p-2.5 border-2 border-lime-400 bg-[#120f1e] font-silk text-xs text-lime-300';
-            resBox.textContent = `GRABBED ${hit.lbl}! +${win.toLocaleString()} CR!`;
-            playScoreSfx(hit.mult >= 2 ? 90 : 50);
-          } else {
-            const reward = awardHighTierSkin(hit.rar === 'mythic' ? ['epic', 'legendary', 'mythic', 'relic'] : ['rare', 'epic', 'legendary']);
-            // Refund wager on skin grabs!
-            stats.credits += bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-            resBox.className = `text-center p-2.5 border-2 rarity-${reward.skin.rarity} font-silk text-xs cutscene-${reward.skin.rarity}`;
-            resBox.textContent = `★ GRABBED ${reward.skin.name.toUpperCase()} (${reward.skin.rarity.toUpperCase()})! +${bet} CR WAGER REFUND${reward.dup ? ` + ${reward.refund} DUP` : ''}!`;
-            playScoreSfx(100);
-          }
-          drawClawScene();
-        }
-      }, 30);
+      resBox.classList.remove('hidden');
+      resBox.className = 'text-center p-3 border-2 border-lime-400 bg-[#121e14] font-silk text-xs text-lime-200';
+      resBox.textContent = `✓ CLOCKED OUT after ${ec.streak} stamps! Earned +${win.toLocaleString()} CR (${mult.toFixed(2)}×)!`;
+      playScoreSfx(mult >= 3.5 ? 100 : 75);
+      ecUpdateHud();
     });
 
-    // ---- MINI-GAME 2: MICROWAVE MELTDOWN (CRASH) ----
-    const mw = { running: false, mult: 1.0, crashAt: 2.0, bet: 100, intId: null };
+    // ---- MINI-GAME 2: MICROWAVE MELTDOWN (Full Pixel Microwave Oven Canvas!) ----
+    const mw = { running: false, mult: 1.0, crashAt: 2.0, bet: 100, intId: null, exploded: false, sparks: [], tick: 0 };
+    function drawMwScene() {
+      const c = document.getElementById('mwCanvas');
+      if (!c) return;
+      const g = c.getContext('2d');
+      mw.tick++;
+      // Kitchen counter backdrop
+      g.fillStyle = '#0e0c18'; g.fillRect(0, 0, 360, 210);
+      g.fillStyle = '#1e1b2e'; g.fillRect(0, 178, 360, 32);
+
+      // Outer Microwave Casing
+      const heatCol = mw.exploded ? '#dc2626' : mw.mult >= 6 ? '#f43f5e' : mw.mult >= 3 ? '#f59e0b' : '#38bdf8';
+      g.fillStyle = '#334155'; g.fillRect(26, 22, 308, 158);
+      g.fillStyle = '#1e293b'; g.fillRect(30, 26, 300, 150);
+      // Right control panel
+      g.fillStyle = '#0f172a'; g.fillRect(244, 34, 78, 134);
+      // Digital LED readout
+      g.fillStyle = '#052e16'; g.fillRect(250, 42, 66, 28);
+      g.fillStyle = mw.exploded ? '#fb7185' : (mw.mult >= 5 ? '#fde047' : '#86efac');
+      g.font = 'bold 14px monospace'; g.textAlign = 'center';
+      g.fillText(mw.exploded ? 'BOOM' : `${mw.mult.toFixed(2)}×`, 283, 61);
+      // Keypad buttons
+      for (let r = 0; r < 3; r++) {
+        for (let k = 0; k < 3; k++) {
+          g.fillStyle = '#334155';
+          g.fillRect(254 + k * 21, 82 + r * 18, 16, 13);
+        }
+      }
+      g.fillStyle = mw.running ? '#ef4444' : '#22c55e';
+      g.fillRect(254, 140, 58, 18);
+      g.fillStyle = '#090710'; g.font = 'bold 8px monospace';
+      g.fillText(mw.running ? 'COOKING' : 'READY', 283, 152);
+
+      // Glowing Interior Cavity
+      const glowAlpha = mw.running ? Math.min(0.45, 0.14 + (mw.mult - 1) * 0.05) : 0.08;
+      g.fillStyle = '#090b12'; g.fillRect(42, 34, 194, 134);
+      g.fillStyle = heatCol; g.globalAlpha = glowAlpha;
+      g.fillRect(44, 36, 190, 130);
+      g.globalAlpha = 1;
+
+      // Rotating Turntable
+      g.fillStyle = '#475569'; g.fillRect(68, 152, 142, 8);
+      g.fillStyle = '#94a3b8'; g.fillRect(88, 148, 102, 4);
+
+      // Tin Can (wobbles & swells as multiplier rises!)
+      if (!mw.exploded) {
+        const sc = Math.min(1.5, 1 + (mw.mult - 1) * 0.08);
+        const wob = mw.running ? Math.sin(mw.tick * 0.65) * (2 + Math.min(5, mw.mult * 0.6)) : 0;
+        const cx = 139 + wob, cy = 114;
+        const cw = Math.round(44 * sc), ch = Math.round(58 * sc);
+        g.fillStyle = '#cbd5e1'; g.fillRect(cx - cw / 2, cy - ch / 2 + 12, cw, 6);
+        g.fillStyle = heatCol; g.fillRect(cx - cw / 2 + 2, cy - ch / 2 + 18, cw - 4, ch - 14);
+        g.fillStyle = '#13111c'; g.fillRect(cx - 14, cy - 2, 28, 14);
+        g.fillStyle = mw.mult >= 4 ? '#fb7185' : '#fef08a';
+        g.fillRect(cx - 9, cy + 2, 5, 5); g.fillRect(cx + 4, cy + 2, 5, 5);
+        g.fillStyle = '#94a3b8'; g.fillRect(cx - cw / 2, cy + ch / 2 + 2, cw, 6);
+        // Microwave heat wave arcs
+        if (mw.running) {
+          g.strokeStyle = heatCol; g.lineWidth = 2;
+          for (let w = 0; w < 3; w++) {
+            const wx = 58 + ((mw.tick * 3 + w * 26) % 45);
+            g.beginPath(); g.moveTo(wx, 68); g.lineTo(wx + 6, 86); g.lineTo(wx, 104); g.stroke();
+          }
+        }
+      }
+
+      // Heat bar along bottom of cavity (shows progress toward 8x Mythic zone!)
+      const prog = Math.min(1, (mw.mult - 1) / 7);
+      g.fillStyle = '#1e293b'; g.fillRect(46, 160, 186, 5);
+      g.fillStyle = mw.mult >= 8 ? '#2dd4bf' : heatCol;
+      g.fillRect(46, 160, Math.round(186 * prog), 5);
+
+      // Explosion / Heat Sparks
+      for (let i = mw.sparks.length - 1; i >= 0; i--) {
+        const sp = mw.sparks[i];
+        sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.16; sp.life -= 0.045;
+        if (sp.life <= 0) { mw.sparks.splice(i, 1); continue; }
+        g.globalAlpha = sp.life; g.fillStyle = sp.col; g.fillRect(sp.x, sp.y, 5, 5);
+      }
+      g.globalAlpha = 1;
+
+      // Glass door diagonal glare
+      g.fillStyle = 'rgba(255,255,255,0.06)';
+      g.beginPath(); g.moveTo(56, 34); g.lineTo(94, 34); g.lineTo(56, 140); g.lineTo(42, 140); g.closePath(); g.fill();
+      g.fillStyle = '#64748b'; g.font = 'bold 7px monospace'; g.textAlign = 'left';
+      g.fillText('8.0× = FREE MYTHIC/RELIC', 46, 46);
+    }
+
     document.getElementById('mwStartBtn')?.addEventListener('click', () => {
       if (mw.running) return;
       const bet = Math.max(10, Math.floor(Number(document.getElementById('mwBetInput').value) || 0));
       if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
       ensureAudio();
       stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-      mw.bet = bet; mw.mult = 1.0; mw.running = true;
-      // Fair house curve with occasional huge 8x-14x runs
+      mw.bet = bet; mw.mult = 1.0; mw.running = true; mw.exploded = false; mw.sparks = [];
       const r = Math.random();
       mw.crashAt = r < 0.08 ? 1.08 : r < 0.45 ? (1.2 + Math.random() * 1.4) : r < 0.8 ? (2.5 + Math.random() * 3.0) : (6.0 + Math.random() * 8.0);
       document.getElementById('mwStartBtn').classList.add('hidden');
       document.getElementById('mwCashoutBtn').classList.remove('hidden');
-      document.getElementById('mwCan').classList.add('microwave-spin');
-      document.getElementById('mwStatusText').textContent = 'HEATING UP... PULL IT OUT BEFORE BOOM!';
+      document.getElementById('mwStatusText').innerHTML = 'HEATING UP... <strong>PULL IT OUT</strong> before the can blasts!';
       mw.intId = setInterval(() => {
         mw.mult = +(mw.mult + 0.04 + mw.mult * 0.018).toFixed(2);
-        const s = Math.min(1.55, 1 + (mw.mult - 1) * 0.09);
-        document.getElementById('mwCan').style.setProperty('--mw-s', s.toFixed(2));
-        document.getElementById('mwCanBody').setAttribute('fill', mw.mult < 2 ? '#38bdf8' : mw.mult < 4.5 ? '#fbbf24' : '#fb7185');
         document.getElementById('mwMultText').textContent = `${mw.mult.toFixed(2)}×`;
+        if (Math.random() < 0.28 && mw.mult > 1.8) {
+          mw.sparks.push({ x: 139 + (Math.random() - 0.5) * 40, y: 100, vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 2, col: mw.mult > 5 ? '#fb7185' : '#fde047', life: 0.9 });
+        }
+        drawMwScene();
         if (mw.mult >= mw.crashAt) {
-          clearInterval(mw.intId); mw.running = false;
-          document.getElementById('mwCan').classList.remove('microwave-spin');
-          document.getElementById('mwBox').classList.add('shake-fx');
-          setTimeout(() => document.getElementById('mwBox').classList.remove('shake-fx'), 400);
+          clearInterval(mw.intId); mw.running = false; mw.exploded = true;
+          for (let i = 0; i < 20; i++) {
+            const ang = (Math.PI * 2 * i) / 20;
+            const spd = 2.5 + Math.random() * 4;
+            mw.sparks.push({ x: 139, y: 104, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, col: i % 2 === 0 ? '#ef4444' : '#fde047', life: 1 });
+          }
+          let exTicks = 0;
+          const exLoop = setInterval(() => {
+            drawMwScene(); exTicks++;
+            if (exTicks > 22) clearInterval(exLoop);
+          }, 30);
+          document.getElementById('mwBox')?.classList.add('shake-fx');
+          setTimeout(() => document.getElementById('mwBox')?.classList.remove('shake-fx'), 420);
           document.getElementById('mwStartBtn').classList.remove('hidden');
           document.getElementById('mwCashoutBtn').classList.add('hidden');
-          document.getElementById('mwStatusText').textContent = `💥 EXPLODED AT ${mw.crashAt.toFixed(2)}×! LOST ${mw.bet} CR.`;
+          document.getElementById('mwStatusText').textContent = `💥 EXPLODED AT ${mw.crashAt.toFixed(2)}×! LOST ${mw.bet.toLocaleString()} CR.`;
           chipTone(120, 0.3, 'sawtooth', 0.07);
         }
-      }, 75);
+      }, 72);
     });
     document.getElementById('mwCashoutBtn')?.addEventListener('click', () => {
       if (!mw.running) return;
       clearInterval(mw.intId); mw.running = false;
       const win = Math.floor(mw.bet * mw.mult);
       stats.credits += win; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-      document.getElementById('mwCan').classList.remove('microwave-spin');
       document.getElementById('mwStartBtn').classList.remove('hidden');
       document.getElementById('mwCashoutBtn').classList.add('hidden');
       let msg = `✓ CASHED OUT AT ${mw.mult.toFixed(2)}×! WON +${win.toLocaleString()} CR!`;
       if (mw.mult >= 8.0) {
         const reward = awardHighTierSkin(['mythic', 'relic']);
-        msg += ` + BONUS ${reward.skin.name.toUpperCase()} (${reward.skin.rarity.toUpperCase()})!`;
+        stats.credits += mw.bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
+        msg += ` + FREE ${reward.skin.name.toUpperCase()} (${reward.skin.rarity.toUpperCase()}) + WAGER REFUND!`;
       }
       document.getElementById('mwStatusText').textContent = msg;
+      drawMwScene();
       playScoreSfx(mw.mult >= 4 ? 100 : 75);
     });
 
-    // ---- MINI-GAME 3: FRIDGE PLINKO ----
-    const plinkoBins = [
-      { lbl: '0.2×', mult: 0.2, col: '#64748b' },
-      { lbl: '0.5×', mult: 0.5, col: '#38bdf8' },
-      { lbl: '1×',   mult: 1.0, col: '#a3e635' },
-      { lbl: 'RELIC',mult: 0,   col: '#2dd4bf', isRelic: true },
-      { lbl: '2×',   mult: 2.0, col: '#c084fc' },
-      { lbl: '5×',   mult: 5.0, col: '#fbbf24' },
-      { lbl: '10×',  mult: 10,  col: '#f43f5e' },
-    ];
-    let plinkoBusy = false;
-    function drawPlinkoBoard(ball = null) {
-      const c = document.getElementById('plinkoCanvas');
-      if (!c) return;
-      const g = c.getContext('2d');
-      g.fillStyle = '#100d1c'; g.fillRect(0, 0, 360, 270);
-      // Pegs
-      g.fillStyle = '#bae6fd';
-      for (let row = 0; row < 6; row++) {
-        const cols = 6 + (row % 2);
-        const y = 44 + row * 31;
-        for (let col = 0; col < cols; col++) {
-          const x = (row % 2 ? 32 : 52) + col * 48;
-          g.fillRect(x - 4, y - 4, 8, 8);
+    // ---- MINI-GAME 3: MOLD DODGE (Original Retro Pixel Survival Catcher!) ----
+    const md = {
+      active: false, bet: 100, px: 180, dir: 0, coins: 0, wave: 1,
+      items: [], sparks: [], raf: null, tick: 0, jarClaimed: false
+    };
+
+    function mdGetMult() {
+      return +(1 + md.coins * 0.35).toFixed(2);
+    }
+    function mdUpdateHud() {
+      const cEl = document.getElementById('mdCoinsLabel');
+      const mEl = document.getElementById('mdMultLabel');
+      const wEl = document.getElementById('mdWaveLabel');
+      const cashBtn = document.getElementById('mdCashBtn');
+      const startBtn = document.getElementById('mdStartBtn');
+      const moveBox = document.getElementById('mdMoveControls');
+      const mult = mdGetMult();
+      if (cEl) cEl.innerHTML = `COINS: <strong class="text-amber-300">${md.coins}</strong>`;
+      if (mEl) mEl.innerHTML = `HAUL: <strong class="text-lime-300">${mult.toFixed(2)}×</strong>`;
+      if (wEl) wEl.innerHTML = `WAVE: <strong class="text-pink-200">${md.wave}</strong>`;
+      moveBox?.classList.toggle('hidden', !md.active);
+      if (md.active) {
+        startBtn?.classList.add('hidden');
+        cashBtn?.classList.remove('hidden');
+        if (cashBtn) {
+          cashBtn.disabled = md.coins < 1;
+          cashBtn.classList.toggle('opacity-50', md.coins < 1);
+          cashBtn.textContent = md.coins < 1 ? 'CATCH 1 COIN FIRST' : `ESCAPE +${Math.floor(md.bet * mult).toLocaleString()} CR`;
         }
-      }
-      // Prize bins
-      const bw = 360 / plinkoBins.length;
-      plinkoBins.forEach((b, i) => {
-        g.fillStyle = b.col;
-        g.fillRect(i * bw + 2, 232, bw - 4, 34);
-        g.fillStyle = '#090710'; g.font = 'bold 10px monospace'; g.textAlign = 'center';
-        g.fillText(b.lbl, i * bw + bw / 2, 253);
-      });
-      // Pixel Milk Carton ball
-      if (ball) {
-        g.fillStyle = '#f4f1ea'; g.fillRect(ball.x - 8, ball.y - 8, 16, 16);
-        g.fillStyle = '#a3e635'; g.fillRect(ball.x - 8, ball.y - 8, 16, 4);
+      } else {
+        startBtn?.classList.remove('hidden');
+        cashBtn?.classList.add('hidden');
       }
     }
-    document.querySelectorAll('.plinko-drop-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (plinkoBusy) return;
-        const bet = Math.max(10, Math.floor(Number(document.getElementById('plinkoBetInput').value) || 0));
-        if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
-        ensureAudio();
-        stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-        plinkoBusy = true;
-        const col = Number(btn.dataset.plinkoCol);
-        const ball = { x: col === 0 ? 90 : col === 1 ? 180 : 270, y: 16, vx: (Math.random() - 0.5) * 1.4, vy: 2.2 };
-        const resBox = document.getElementById('plinkoResultBox');
-        resBox.classList.add('hidden');
-        const loop = setInterval(() => {
-          ball.vy += 0.25;
-          ball.x += ball.vx;
-          ball.y += ball.vy;
-          // Gentle random peg bounce
-          if (Math.random() < 0.24 && ball.y > 40 && ball.y < 210) {
-            ball.vx += (Math.random() - 0.5) * 5.2;
-            ball.vy *= 0.72;
-            chipTone(620 + Math.random() * 200, 0.04, 'square', 0.02);
-          }
-          if (ball.x < 16) { ball.x = 16; ball.vx = Math.abs(ball.vx); }
-          if (ball.x > 344) { ball.x = 344; ball.vx = -Math.abs(ball.vx); }
-          drawPlinkoBoard(ball);
-          if (ball.y >= 228) {
-            clearInterval(loop); plinkoBusy = false;
-            const bw = 360 / plinkoBins.length;
-            const idx = Math.min(plinkoBins.length - 1, Math.max(0, Math.floor(ball.x / bw)));
-            const bin = plinkoBins[idx];
-            resBox.classList.remove('hidden');
-            if (bin.isRelic) {
-              const reward = awardHighTierSkin(['mythic', 'relic']);
-              stats.credits += bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-              resBox.className = `text-center p-2.5 border-2 rarity-${reward.skin.rarity} font-silk text-xs cutscene-${reward.skin.rarity}`;
-              resBox.textContent = `★ RELIC BIN! WON ${reward.skin.name.toUpperCase()} (${reward.skin.rarity.toUpperCase()}) + ${bet} CR REFUND!`;
-              playScoreSfx(100);
-            } else {
-              const win = Math.floor(bet * bin.mult);
-              stats.credits += win; saveState(); refreshGlobalUI(); refreshArcadeCredits();
-              resBox.className = `text-center p-2.5 border-2 ${bin.mult >= 2 ? 'border-lime-400 text-lime-300' : 'border-sky-300 text-slate-200'} bg-[#120f1e] font-silk text-xs`;
-              resBox.textContent = `LANDED IN ${bin.lbl}! +${win.toLocaleString()} CR!`;
-              playScoreSfx(bin.mult >= 5 ? 100 : bin.mult >= 2 ? 75 : 40);
-            }
-          }
-        }, 28);
+
+    function mdStopLoop() {
+      if (md.raf) { cancelAnimationFrame(md.raf); md.raf = null; }
+    }
+
+    function drawMdScene() {
+      const c = document.getElementById('mdCanvas');
+      if (!c) return;
+      const g = c.getContext('2d');
+      g.imageSmoothingEnabled = false;
+      // 16-bit tiled fridge interior
+      g.fillStyle = '#091224'; g.fillRect(0, 0, 360, 250);
+      // Subtle pixel brick/tile frost pattern
+      g.fillStyle = '#0f1d36';
+      for (let ty = 0; ty < 220; ty += 28) {
+        for (let tx = (ty % 56 === 0 ? 0 : 20); tx < 360; tx += 40) {
+          g.fillRect(tx + 2, ty + 2, 34, 22);
+        }
+      }
+      // Top glowing fridge bulb bar + vent slats
+      g.fillStyle = '#1e293b'; g.fillRect(8, 0, 344, 14);
+      g.fillStyle = '#bae6fd'; g.fillRect(110, 4, 140, 6);
+      g.fillStyle = 'rgba(186,230,253,0.08)';
+      g.beginPath(); g.moveTo(110, 10); g.lineTo(250, 10); g.lineTo(340, 222); g.lineTo(20, 222); g.closePath(); g.fill();
+      // Temperature gauge (warms up as wave rises!)
+      g.fillStyle = '#090710'; g.fillRect(286, 18, 62, 18);
+      g.fillStyle = md.wave >= 4 ? '#f43f5e' : md.wave >= 2 ? '#fbbf24' : '#38bdf8';
+      g.fillRect(288, 20, 58, 14);
+      g.fillStyle = '#090710'; g.font = 'bold 9px monospace'; g.textAlign = 'center';
+      g.fillText(`${Math.min(18, 2 + md.wave * 2)}°C`, 317, 31);
+      // Side chrome rails with rivets
+      g.fillStyle = '#334155'; g.fillRect(0, 0, 8, 250); g.fillRect(352, 0, 8, 250);
+      g.fillStyle = md.wave >= 3 ? '#f43f5e' : '#38bdf8';
+      g.fillRect(6, 0, 2, 250); g.fillRect(352, 0, 2, 250);
+      // Riveted metal floor shelf
+      g.fillStyle = '#1e293b'; g.fillRect(8, 224, 344, 26);
+      g.fillStyle = '#cbd5e1'; g.fillRect(8, 222, 344, 4);
+      g.fillStyle = '#64748b';
+      for (let rx = 24; rx < 344; rx += 32) g.fillRect(rx, 232, 4, 4);
+
+      // Detailed pixel-art Milk Carton player (bouncing feet when moving!)
+      const bob = md.dir !== 0 ? (Math.floor(md.tick / 4) % 2 === 0 ? -2 : 0) : 0;
+      const py = 198 + bob;
+      const px = Math.round(md.px / 2) * 2;
+      g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(px - 14, 220, 28, 4);
+      // Feet
+      const step = md.dir !== 0 && Math.floor(md.tick / 4) % 2 === 0 ? 2 : 0;
+      g.fillStyle = '#090710';
+      g.fillRect(px - 10, 214 - step, 6, 8);
+      g.fillRect(px + 4, 214 + (step ? -2 : 0), 6, 8);
+      // Body outline & carton
+      g.fillStyle = '#090710'; g.fillRect(px - 14, py - 12, 28, 28);
+      g.fillStyle = '#f8fafc'; g.fillRect(px - 12, py - 6, 24, 20);
+      g.fillStyle = '#60a5fa'; g.fillRect(px - 12, py - 10, 24, 6);
+      g.fillStyle = '#38bdf8'; g.fillRect(px - 10, py - 14, 20, 4);
+      // Spout cap
+      g.fillStyle = '#facc15'; g.fillRect(px - 4, py - 16, 8, 2);
+      // Cute retro eyes & blush
+      g.fillStyle = '#090710';
+      g.fillRect(px - 7, py + 1, 4, 4); g.fillRect(px + 3, py + 1, 4, 4);
+      g.fillStyle = '#fff';
+      g.fillRect(px - 6, py + 1, 2, 2); g.fillRect(px + 4, py + 1, 2, 2);
+      g.fillStyle = '#f472b6'; g.fillRect(px - 10, py + 6, 4, 2); g.fillRect(px + 6, py + 6, 4, 2);
+      // Sweat drop on high waves
+      if (md.wave >= 3) {
+        g.fillStyle = '#38bdf8'; g.fillRect(px + 14, py - 6, 4, 6);
+      }
+
+      // Falling retro pixel sprites
+      md.items.forEach(it => {
+        const ix = Math.round(it.x / 2) * 2, iy = Math.round(it.y / 2) * 2;
+        if (it.kind === 'mold') {
+          // Dripping green pixel slime monster!
+          g.fillStyle = '#052e16'; g.fillRect(ix - 12, iy - 10, 24, 20);
+          g.fillRect(ix - 8, iy - 14, 16, 6);
+          g.fillRect(ix - 10, iy + 8, 6, 6); g.fillRect(ix + 4, iy + 8, 6, 6);
+          g.fillStyle = '#22c55e'; g.fillRect(ix - 10, iy - 8, 20, 16);
+          g.fillRect(ix - 6, iy - 12, 12, 6);
+          g.fillStyle = '#86efac'; g.fillRect(ix - 8, iy - 8, 6, 4);
+          // Angry pixel eyes
+          g.fillStyle = '#090710'; g.fillRect(ix - 6, iy, 4, 4); g.fillRect(ix + 2, iy, 4, 4);
+          g.fillStyle = '#fde047'; g.fillRect(ix - 4, iy + 1, 2, 2); g.fillRect(ix + 2, iy + 1, 2, 2);
+        } else if (it.kind === 'jar') {
+          // Glowing pixel Relic Specimen Jar!
+          const glow = Math.floor(md.tick / 5) % 2 === 0;
+          g.fillStyle = glow ? 'rgba(45,212,191,0.45)' : 'rgba(250,204,21,0.35)';
+          g.fillRect(ix - 16, iy - 16, 32, 32);
+          g.fillStyle = '#090710'; g.fillRect(ix - 10, iy - 12, 20, 24);
+          g.fillStyle = '#d97706'; g.fillRect(ix - 8, iy - 14, 16, 4); // cork
+          g.fillStyle = '#2dd4bf'; g.fillRect(ix - 8, iy - 8, 16, 18);
+          g.fillStyle = '#fde047'; g.fillRect(ix - 4, iy - 2, 8, 6);
+          g.fillStyle = '#fff'; g.fillRect(ix - 6, iy - 6, 2, 8);
+        } else {
+          // Spinning pixel arcade coin
+          const spin = Math.floor(md.tick / 6) % 4;
+          const cw = spin === 1 || spin === 3 ? 10 : 16;
+          g.fillStyle = '#78350f'; g.fillRect(ix - cw / 2 - 2, iy - 10, cw + 4, 20);
+          g.fillStyle = '#facc15'; g.fillRect(ix - cw / 2, iy - 8, cw, 16);
+          g.fillStyle = '#fef9c3'; g.fillRect(ix - cw / 2 + 2, iy - 6, Math.max(2, cw - 6), 4);
+        }
       });
+
+      // Pixel explosion sparks
+      for (let i = md.sparks.length - 1; i >= 0; i--) {
+        const sp = md.sparks[i];
+        sp.x += sp.vx; sp.y += sp.vy; sp.life -= 0.06;
+        if (sp.life <= 0) { md.sparks.splice(i, 1); continue; }
+        g.globalAlpha = sp.life; g.fillStyle = sp.col; g.fillRect(Math.round(sp.x), Math.round(sp.y), 4, 4);
+      }
+      g.globalAlpha = 1;
+
+      // Subtle retro CRT horizontal scanlines
+      g.fillStyle = 'rgba(0,0,0,0.16)';
+      for (let sy = 0; sy < 250; sy += 4) g.fillRect(0, sy, 360, 1);
+
+      if (!md.active) {
+        g.fillStyle = 'rgba(6,8,16,0.72)'; g.fillRect(24, 80, 312, 62);
+        g.strokeStyle = '#f9a8d4'; g.lineWidth = 4; g.strokeRect(24, 80, 312, 62);
+        g.fillStyle = '#f9a8d4'; g.font = 'bold 12px monospace'; g.textAlign = 'center';
+        g.fillText('PRESS ENTER FRIDGE', 180, 108);
+        g.fillStyle = '#bae6fd'; g.font = 'bold 9px monospace';
+        g.fillText('TAP LEFT / RIGHT TO DODGE MOLD!', 180, 128);
+      }
+    }
+
+    function mdBurst(x, y, col) {
+      for (let i = 0; i < 10; i++) {
+        const ang = (Math.PI * 2 * i) / 10;
+        md.sparks.push({ x, y, vx: Math.cos(ang) * 2.5, vy: Math.sin(ang) * 2.5, col, life: 1 });
+      }
+    }
+
+    function mdRunLoop() {
+      if (!md.active) { md.raf = null; return; }
+      md.tick++;
+      md.wave = 1 + Math.floor(md.coins / 3);
+      // Move player
+      if (md.dir !== 0) {
+        md.px = Math.max(24, Math.min(336, md.px + md.dir * 5.2));
+      }
+      // Spawn falling items
+      const spawnEvery = Math.max(22, 42 - md.wave * 3);
+      if (md.tick % spawnEvery === 0) {
+        const r = Math.random();
+        const kind = (r < 0.04 && !md.jarClaimed) ? 'jar' : (r < 0.56 ? 'mold' : 'coin');
+        md.items.push({ x: 24 + Math.random() * 312, y: -14, vy: 2.3 + md.wave * 0.38 + Math.random() * 0.9, kind });
+      }
+      // Update & collide
+      for (let i = md.items.length - 1; i >= 0; i--) {
+        const it = md.items[i];
+        it.y += it.vy;
+        if (it.y > 266) { md.items.splice(i, 1); continue; }
+        if (Math.abs(it.y - 204) < 20 && Math.abs(it.x - md.px) < 22) {
+          md.items.splice(i, 1);
+          if (it.kind === 'mold') {
+            md.active = false;
+            mdBurst(md.px, 204, '#22c55e');
+            document.getElementById('mdStageWrap')?.classList.add('shake-fx');
+            setTimeout(() => document.getElementById('mdStageWrap')?.classList.remove('shake-fx'), 400);
+            const resBox = document.getElementById('plinkoResultBox');
+            resBox.classList.remove('hidden');
+            resBox.className = 'text-center p-3 border-2 border-rose-500 bg-[#230912] font-silk text-xs text-rose-300';
+            resBox.textContent = `🦠 SPLATTED BY MOLD! Lost ${md.bet.toLocaleString()} CR after grabbing ${md.coins} coins.`;
+            chipTone(120, 0.28, 'sawtooth', 0.06);
+            drawMdScene(); mdUpdateHud();
+            return;
+          } else if (it.kind === 'jar') {
+            md.jarClaimed = true;
+            const reward = awardHighTierSkin(['mythic', 'relic']);
+            stats.credits += md.bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
+            mdBurst(it.x, it.y, '#2dd4bf');
+            const resBox = document.getElementById('plinkoResultBox');
+            resBox.classList.remove('hidden');
+            resBox.className = `text-center p-3 border-2 rarity-${reward.skin.rarity} font-silk text-xs cutscene-${reward.skin.rarity}`;
+            resBox.textContent = `★ RELIC JAR! WON ${reward.skin.name.toUpperCase()} (${reward.skin.rarity.toUpperCase()}) + WAGER REFUND! Keep dodging or Escape!`;
+            playScoreSfx(100);
+          } else {
+            md.coins++;
+            mdBurst(it.x, it.y, '#facc15');
+            chipTone(560 + md.coins * 30, 0.04, 'square', 0.025);
+            mdUpdateHud();
+          }
+        }
+      }
+      drawMdScene();
+      md.raf = requestAnimationFrame(mdRunLoop);
+    }
+
+    // Hold/tap buttons + tap left/right half of canvas
+    const mdSetDir = (d) => { md.dir = d; };
+    ['mousedown', 'touchstart'].forEach(ev => {
+      document.getElementById('mdLeftBtn')?.addEventListener(ev, (e) => { e.preventDefault(); mdSetDir(-1); });
+      document.getElementById('mdRightBtn')?.addEventListener(ev, (e) => { e.preventDefault(); mdSetDir(1); });
+    });
+    ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(ev => {
+      document.getElementById('mdLeftBtn')?.addEventListener(ev, () => mdSetDir(0));
+      document.getElementById('mdRightBtn')?.addEventListener(ev, () => mdSetDir(0));
+    });
+    document.getElementById('mdCanvas')?.addEventListener('pointerdown', (e) => {
+      if (!md.active) return;
+      const rect = e.target.getBoundingClientRect();
+      md.dir = (e.clientX - rect.left) < rect.width / 2 ? -1 : 1;
+    });
+    document.getElementById('mdCanvas')?.addEventListener('pointerup', () => { md.dir = 0; });
+
+    document.getElementById('mdStartBtn')?.addEventListener('click', () => {
+      if (md.active) return;
+      const bet = Math.max(10, Math.floor(Number(document.getElementById('plinkoBetInput').value) || 0));
+      if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
+      ensureAudio();
+      stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
+      md.bet = bet; md.px = 180; md.dir = 0; md.coins = 0; md.wave = 1; md.tick = 0; md.items = []; md.sparks = []; md.jarClaimed = false; md.active = true;
+      document.getElementById('plinkoResultBox')?.classList.add('hidden');
+      mdUpdateHud();
+      mdStopLoop();
+      md.raf = requestAnimationFrame(mdRunLoop);
+    });
+    function mdDoCashOut() {
+      if (!md.active || md.coins < 1) return;
+      mdStopLoop();
+      md.active = false;
+      md.dir = 0;
+      const mult = mdGetMult();
+      const win = Math.floor(md.bet * mult);
+      stats.credits += win; saveState(); refreshGlobalUI(); refreshArcadeCredits();
+      const resBox = document.getElementById('plinkoResultBox');
+      resBox.classList.remove('hidden');
+      resBox.className = 'text-center p-3 border-2 border-lime-400 bg-[#121e14] font-silk text-xs text-lime-200';
+      resBox.textContent = `✓ ESCAPED THE FRIDGE with ${md.coins} coin${md.coins === 1 ? '' : 's'}! Banked +${win.toLocaleString()} CR (${mult.toFixed(2)}×)!`;
+      playScoreSfx(mult >= 3 ? 100 : 75);
+      drawMdScene(); mdUpdateHud();
+    }
+    document.getElementById('mdCashBtn')?.addEventListener('click', (e) => { e.preventDefault(); mdDoCashOut(); });
+    document.getElementById('mdCashBtn')?.addEventListener('pointerdown', (e) => {
+      if (md.active && md.coins >= 1) { e.preventDefault(); mdDoCashOut(); }
     });
 
     // Apply UI mode & pity display on startup
@@ -5157,10 +5780,10 @@
       const luck = Math.min(1, Math.log10(bet / 20 + 1) / 2);
       const mythPct = (4 + luck * 10).toFixed(1);
       box.innerHTML = `
-        <div class="px-2 py-1 border border-slate-500 text-center text-slate-300">SLIP: ${(22 - luck * 8).toFixed(0)}%</div>
-        <div class="px-2 py-1 border border-sky-400 text-center text-sky-300">0.5×–3× CR</div>
-        <div class="px-2 py-1 border border-emerald-400 text-center text-emerald-300">RARE+ SKIN</div>
-        <div class="px-2 py-1 border rarity-mythic text-center">MYTH/REL: ~${mythPct}%</div>
+        <div class="px-2 py-1 border border-sky-400 text-center text-sky-300">1+ STAMP: CASH OUT</div>
+        <div class="px-2 py-1 border border-amber-300 text-center text-amber-200">5 STAMPS: 3.10×</div>
+        <div class="px-2 py-1 border border-emerald-400 text-center text-emerald-300">8 STREAK: RARE+ SKIN</div>
+        <div class="px-2 py-1 border rarity-relic text-center">12 STREAK: MYTH/REL</div>
       `;
     });
     document.getElementById('mwOddsBtn')?.addEventListener('click', () => {
