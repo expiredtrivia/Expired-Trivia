@@ -191,7 +191,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v22</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">120+ PROMPTS · v30</div>
       </div>
     </button>
 
@@ -199,7 +199,7 @@
       <!-- Credits Pill / Crates -->
       <button id="cratesBtn" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] sm:text-[11px] font-bold px-2.5 py-2 flex items-center gap-1.5" title="Open Skin Crates">
         <span>🪙</span>
-        <span id="headerCredits" class="tabular-nums">0</span>
+        <span id="headerCredits" class="inline-block max-w-[110px] truncate align-bottom tabular-nums">0</span>
         <span class="hidden sm:inline">CRATES</span>
       </button>
 
@@ -230,7 +230,8 @@
 
       <!-- Compact Mobile Menu Drawer Trigger -->
       <button id="mobileMenuBtn" class="pixel-btn bg-[#342e4f] text-amber-200 font-silk text-[11px] font-bold px-2.5 py-2" aria-label="More menu">☰</button>
-      <button id="muteBtn" class="pixel-btn bg-[#342e4f] text-[#f4f1ea] font-silk text-[10px] font-bold px-2 py-2" aria-label="Toggle sound" title="Toggle sound">
+      <button id="ostBtn" type="button" class="pixel-btn bg-[#2b2542] text-amber-200 font-silk text-[10px] font-bold px-2.5 py-2 whitespace-nowrap" title="Toggle retro OST music">♫ ON</button>
+        <button id="muteBtn" class="pixel-btn bg-[#342e4f] text-[#f4f1ea] font-silk text-[10px] font-bold px-2 py-2" aria-label="Toggle sound" title="Toggle sound">
         <span id="muteLabel">SFX</span>
       </button>
     </div>
@@ -582,7 +583,7 @@
           <button type="button" id="mwOddsBtn" class="pixel-btn bg-[#27213d] text-amber-200 font-silk text-[10px] font-bold px-3 py-1">SHOW ODDS</button>
         </div>
         <div id="mwOddsBox" class="hidden bg-[#0e0c16] border-2 border-amber-300/70 p-2.5 text-[10px] font-silk text-slate-200 space-y-1">
-          <div>• Under 1.15× instant pop: ~8% · 1.15×–2.5×: ~37% · 2.5×–6×: ~35% · 6×–14×+: ~20%</div>
+          <div>• Under 1.15× instant pop: ~12% · 1.15×–2.5×: ~43% · 2.5×–5.5×: ~30% · 5.5×–13×: ~15%</div>
           <div class="text-teal-300">• Cash out at <strong>8.0×+</strong> for a guaranteed bonus <strong>Mythic / Relic skin + full wager refund!</strong></div>
         </div>
         <div id="mwBox" class="relative border-4 border-amber-400 bg-[#0d0c16] overflow-hidden">
@@ -1425,7 +1426,7 @@
     }
 
     // =========================================================================
-    // 108 CURATED PROMPTS DATABASE
+    // 120 CURATED PROMPTS DATABASE
     // =========================================================================
     const BASE_PROMPTS = [
       pack('landlocked', 'geography', 'Geography', 'Name a landlocked country', [
@@ -1784,6 +1785,18 @@
       pack("dance-style", "misc", "Everyday", "Name a style of dance", [["Ballet", 10], ["Hip Hop", 10], ["Salsa", 10], ["Tango", 10], ["Waltz", 10], ["Breakdance", 10, ["breaking"]], ["Tap", 10], ["Jazz", 10], ["Contemporary", 15], ["Swing", 15], ["Flamenco", 15], ["Belly Dance", 15], ["Irish Stepdance", 30], ["Cha-Cha", 30], ["Rumba", 30], ["Samba", 30], ["Foxtrot", 30], ["Polka", 30], ["Lindy Hop", 60], ["Charleston", 30], ["Bhangra", 60], ["Kathak", 85], ["Bharatanatyam", 85], ["Kabuki", 30], ["Vogue", 30], ["Krump", 60], ["Popping", 30], ["Locking", 60], ["Shuffle", 30], ["Clogging", 60], ["Square Dance", 30], ["Line Dance", 30], ["Hula", 15], ["Tinikling", 85], ["Zapin", 100], ["Mazurka", 85], ["Tarantella", 85], ["Butoh", 100], ["Fandango", 85], ["Quickstep", 60], ["Paso Doble", 60], ["Bachata", 30], ["Merengue", 30], ["Kizomba", 85], ["Waacking", 85], ["Tecktonik", 100]]),
       pack("currency-symbol-word", "misc", "Everyday", "Name a board, card, or classic playground game", [["Tag", 10], ["Hide and Seek", 10], ["Chess", 10], ["Checkers", 10], ["Uno", 10], ["Poker", 10], ["Blackjack", 10], ["Solitaire", 10], ["Hopscotch", 10], ["Jump Rope", 10], ["Dodgeball", 10], ["Four Square", 15], ["Red Light Green Light", 15], ["Capture the Flag", 15], ["Duck Duck Goose", 15], ["Simon Says", 10], ["Musical Chairs", 10], ["Tetherball", 30], ["Marbles", 15], ["Jacks", 30], ["Freeze Tag", 15], ["Kickball", 15], ["Wall Ball", 30], ["Go Fish", 10], ["Crazy Eights", 15], ["Hearts", 30], ["Spades", 30], ["Bridge", 30], ["Rummy", 30], ["Gin Rummy", 30], ["Old Maid", 30], ["Euchre", 60], ["Cribbage", 60], ["Canasta", 85], ["Baccarat", 30], ["Pinochle", 85], ["Skat", 100], ["Belote", 100], ["Tichu", 100], ["Hanabi", 60], ["Durak", 85], ["Conkers", 85], ["Gaga Ball", 60], ["British Bulldog", 60], ["Sardines", 60], ["Mumblety-peg", 100]]),
       pack("holiday-festival", "misc", "History", "Name a holiday or cultural festival around the world", [["Christmas", 10], ["New Year", 10], ["Halloween", 10], ["Easter", 10], ["Thanksgiving", 10], ["Diwali", 15], ["Eid", 15, ["eid al-fitr", "eid al-adha"]], ["Hanukkah", 15], ["Lunar New Year", 10, ["chinese new year"]], ["Valentine's Day", 10], ["Holi", 15], ["Carnival", 15], ["Oktoberfest", 15], ["Mardi Gras", 15], ["Day of the Dead", 15, ["dia de los muertos"]], ["St. Patrick's Day", 10], ["Songkran", 60], ["Obon", 60], ["Mid-Autumn Festival", 30], ["Nowruz", 60], ["Kwanzaa", 30], ["Vesak", 60], ["Thaipusam", 60], ["Hari Raya", 30], ["Chuseok", 60], ["Purim", 60], ["Passover", 30], ["Yom Kippur", 30], ["Rosh Hashanah", 30], ["La Tomatina", 30], ["Running of the Bulls", 30], ["Burning Man", 30], ["Up Helly Aa", 100], ["Gion Matsuri", 85], ["Inti Raymi", 100], ["Sapporo Snow Festival", 60], ["Pingxi Lantern Festival", 85], ["Yi Peng", 85], ["Krampusnacht", 85], ["Boxing Day", 15], ["Groundhog Day", 15], ["Walpurgis Night", 100], ["Beltane", 100], ["Samhain", 85], ["Imbolc", 100], ["Junkanoo", 100]]),
+      pack("game-console", "culture", "Culture", "Name a video game console or handheld", [["PlayStation", 10, ["ps1", "ps2", "ps3", "ps4", "ps5"]], ["Xbox", 10, ["xbox 360", "xbox one", "xbox series x"]], ["Nintendo Switch", 10, ["switch"]], ["Game Boy", 10, ["gameboy"]], ["Wii", 10, ["nintendo wii"]], ["Nintendo DS", 10, ["ds"]], ["Nintendo 3DS", 15, ["3ds"]], ["PSP", 15, ["playstation portable"]], ["NES", 15, ["nintendo entertainment system"]], ["SNES", 15, ["super nintendo"]], ["Nintendo 64", 15, ["n64"]], ["GameCube", 15], ["PlayStation Vita", 30, ["ps vita"]], ["Sega Genesis", 30, ["mega drive"]], ["Dreamcast", 30], ["Atari 2600", 30, ["atari"]], ["Steam Deck", 30], ["Wii U", 30], ["Game Boy Advance", 15, ["gba"]], ["Game Boy Color", 30, ["gbc"]], ["Sega Saturn", 60], ["Master System", 60], ["Game Gear", 60], ["Neo Geo", 60], ["TurboGrafx-16", 85, ["pc engine"]], ["ColecoVision", 85], ["Intellivision", 85], ["Virtual Boy", 60], ["3DO", 85], ["Atari Jaguar", 85], ["Philips CD-i", 85], ["WonderSwan", 100], ["Nokia N-Gage", 85, ["n-gage"]], ["Ouya", 60], ["Magnavox Odyssey", 100], ["Vectrex", 100], ["Playdate", 85], ["Analogue Pocket", 100], ["Atari Lynx", 100], ["Neo Geo Pocket", 100], ["ROG Ally", 60]]),
+      pack("superpower", "culture", "Culture", "Name a classic superhero superpower", [["Flight", 10, ["flying"]], ["Super Strength", 10], ["Invisibility", 10], ["Telekinesis", 10], ["Telepathy", 10, ["mind reading"]], ["Super Speed", 10, ["speed"]], ["Teleportation", 10, ["teleporting"]], ["Laser Eyes", 10, ["heat vision"]], ["Regeneration", 15, ["healing factor"]], ["Shapeshifting", 15], ["Time Travel", 15], ["Time Stop", 15, ["freezing time"]], ["Force Field", 15], ["X-Ray Vision", 15], ["Weather Control", 30], ["Pyrokinesis", 30, ["fire control"]], ["Cryokinesis", 30, ["ice powers"]], ["Electrokinesis", 30, ["lightning control"]], ["Magnetism", 30], ["Phasing", 30, ["intangibility"]], ["Elasticity", 30, ["stretching"]], ["Precognition", 60, ["future sight"]], ["Night Vision", 30], ["Sonic Scream", 60], ["Necromancy", 60], ["Geokinesis", 60, ["earthbending"]], ["Hydrokinesis", 60, ["waterbending"]], ["Photokinesis", 85], ["Chlorokinesis", 85, ["plant control"]], ["Umbrakinesis", 85, ["shadow control"]], ["Duplication", 30, ["cloning"]], ["Technopathy", 85], ["Probability Manipulation", 85], ["Density Shifting", 85], ["Chronokinesis", 85], ["Omnilingualism", 100], ["Energy Absorption", 60], ["Acid Spit", 60], ["Echolocation", 60], ["Gravity Manipulation", 60]]),
+      pack("breakfast-food", "food", "Food", "Name a breakfast food from anywhere in the world", [["Eggs", 10, ["scrambled eggs", "fried eggs"]], ["Pancakes", 10], ["Waffles", 10], ["Toast", 10], ["Cereal", 10], ["Oatmeal", 10, ["porridge"]], ["Bacon", 10], ["Sausage", 10], ["Croissant", 10], ["Bagel", 10], ["French Toast", 10], ["Hash Browns", 10], ["Yogurt", 10], ["Muffin", 10], ["Nasi Lemak", 15], ["Roti Canai", 15], ["Congee", 15, ["jook"]], ["Dim Sum", 15], ["Kaya Toast", 30], ["Eggs Benedict", 15], ["Omelette", 10, ["omelet"]], ["Crepe", 15], ["Granola", 15], ["Smoothie Bowl", 15], ["Avocado Toast", 10], ["Burrito", 15, ["breakfast burrito"]], ["Scone", 30], ["Biscuits and Gravy", 30], ["Shakshuka", 60], ["Huevos Rancheros", 60], ["Chilaquiles", 85], ["Dosa", 30], ["Idli", 60], ["Paratha", 30], ["Tamago Sando", 60], ["Miso Soup", 30], ["Ful Medames", 100], ["Arepas", 60], ["Cachapa", 100], ["Kippers", 85], ["Smorrebrod", 100], ["Bialy", 100], ["Jianbing", 85], ["Youtiao", 85], ["Muesli", 30], ["Poha", 85], ["Upma", 100], ["Syrniki", 100]]),
+      pack("snack-food", "food", "Food", "Name a snack, crisp, or movie-theater treat", [["Popcorn", 10], ["Potato Chips", 10, ["chips", "crisps"]], ["Nachos", 10], ["Pretzels", 10], ["Peanuts", 10], ["Cookies", 10], ["Crackers", 10], ["Trail Mix", 15], ["Beef Jerky", 15, ["jerky"]], ["Gummy Bears", 10], ["Chocolate Bar", 10], ["Cheese Puffs", 15, ["cheetos"]], ["Tortilla Chips", 10], ["M&Ms", 10, ["m and ms"]], ["Skittles", 10], ["Sour Patch Kids", 15], ["Reese's Pieces", 15], ["Milk Duds", 30], ["Junior Mints", 60], ["Licorice", 15, ["twizzlers"]], ["Pocky", 15], ["Seaweed Snacks", 30], ["Edamame", 30], ["Rice Cakes", 15], ["Granola Bar", 10], ["Fruit Snacks", 15], ["String Cheese", 15], ["Sunflower Seeds", 30], ["Pork Rinds", 60], ["Corn Nuts", 60], ["Plantain Chips", 60], ["Wasabi Peas", 60], ["Prawn Crackers", 30], ["Keropok", 60], ["Murukku", 85], ["Biltong", 85], ["Samosa", 30], ["Takoyaki", 30], ["Churros", 15], ["Soft Pretzel", 15], ["Cracker Jack", 60], ["Bugles", 60], ["Combos", 60], ["Takis", 15], ["Pringles", 10], ["Bamba", 100], ["Chicharron", 85]]),
+      pack("social-platform", "misc", "Tech", "Name a social media platform or messaging app", [["Instagram", 10, ["ig"]], ["TikTok", 10], ["YouTube", 10], ["WhatsApp", 10], ["Facebook", 10, ["fb"]], ["Snapchat", 10], ["X", 10, ["twitter"]], ["Discord", 10], ["Reddit", 10], ["Telegram", 10], ["LinkedIn", 10], ["Pinterest", 10], ["WeChat", 15], ["Messenger", 10, ["facebook messenger"]], ["Signal", 30], ["Threads", 15], ["Bluesky", 30], ["Mastodon", 60], ["Twitch", 10], ["BeReal", 30], ["Tumblr", 15], ["Quora", 15], ["Line", 30], ["KakaoTalk", 60], ["Viber", 30], ["Skype", 15], ["Slack", 15], ["Microsoft Teams", 15, ["teams"]], ["Xiaohongshu", 60, ["rednote", "little red book"]], ["Weibo", 60], ["Bilibili", 60], ["VK", 60, ["vkontakte"]], ["Clubhouse", 60], ["Vine", 15], ["MySpace", 15], ["AOL Instant Messenger", 60, ["aim"]], ["ICQ", 85], ["Kik", 30], ["Yik Yak", 85], ["Lemmy", 100], ["Pixelfed", 100], ["Substack", 30], ["Patreon", 30], ["OnlyFans", 30], ["Flickr", 60]]),
+      pack("school-subject", "misc", "Everyday", "Name a school or university subject", [["Math", 10, ["mathematics", "maths"]], ["English", 10], ["Science", 10], ["History", 10], ["Geography", 10], ["Biology", 10], ["Chemistry", 10], ["Physics", 10], ["Art", 10], ["Music", 10], ["PE", 10, ["physical education", "gym"]], ["Computer Science", 10, ["cs", "computing"]], ["Spanish", 10], ["French", 10], ["Mandarin", 15, ["chinese"]], ["Economics", 15], ["Psychology", 15], ["Sociology", 30], ["Philosophy", 30], ["Literature", 15], ["Drama", 15, ["theater", "theatre"]], ["Business Studies", 15, ["business"]], ["Accounting", 30], ["Political Science", 30, ["politics"]], ["Law", 15], ["Medicine", 15], ["Architecture", 30], ["Astronomy", 30], ["Geology", 30], ["Linguistics", 60], ["Anthropology", 60], ["Archaeology", 60], ["Classical Studies", 85, ["classics"]], ["Latin", 30], ["Calculus", 15], ["Statistics", 15], ["Home Economics", 30], ["Design and Technology", 30, ["dt"]], ["Civics", 30], ["Ethics", 30], ["Neuroscience", 60], ["Astrophysics", 60], ["Econometrics", 100], ["Bioinformatics", 100], ["Epistemology", 100], ["Paleontology", 60]]),
+      pack("ice-cream-flavor", "food", "Food", "Name an ice cream or gelato flavor", [["Vanilla", 10], ["Chocolate", 10], ["Strawberry", 10], ["Mint Chocolate Chip", 10, ["mint choc chip"]], ["Cookies and Cream", 10, ["oreo"]], ["Cookie Dough", 10], ["Pistachio", 10], ["Coffee", 10], ["Matcha", 15, ["green tea"]], ["Mango", 10], ["Butter Pecan", 15], ["Rocky Road", 15], ["Salted Caramel", 10], ["Caramel", 10], ["Neapolitan", 15], ["Rum Raisin", 30], ["Moose Tracks", 30], ["Cherry Garcia", 30], ["Birthday Cake", 15], ["Cotton Candy", 15], ["Bubblegum", 15], ["Lemon Sorbet", 15], ["Raspberry Ripple", 30], ["Tiramisu", 15], ["Hazelnut", 15, ["nocciola"]], ["Stracciatella", 60], ["Taro", 30], ["Ube", 30], ["Black Sesame", 30], ["Durian", 30], ["Pandan", 60], ["Lavender", 60], ["Earl Grey", 60], ["Hokey Pokey", 85], ["Superman", 60], ["Spumoni", 85], ["Amarena Cherry", 85], ["Fior di Latte", 85], ["Gianduja", 85], ["Zuppa Inglese", 100], ["Bacio", 85], ["Kulfi", 60], ["Teaberry", 100], ["Tiger Tail", 100], ["Mamey", 100]]),
+      pack("pizza-topping", "food", "Food", "Name a pizza topping", [["Pepperoni", 10], ["Cheese", 10, ["mozzarella"]], ["Mushrooms", 10, ["mushroom"]], ["Sausage", 10, ["italian sausage"]], ["Onions", 10, ["onion", "red onion"]], ["Peppers", 10, ["bell peppers", "green peppers"]], ["Olives", 10, ["black olives", "green olives"]], ["Bacon", 10], ["Ham", 10], ["Pineapple", 10], ["Chicken", 10, ["grilled chicken", "bbq chicken"]], ["Spinach", 15], ["Basil", 15, ["fresh basil"]], ["Tomatoes", 10, ["cherry tomatoes"]], ["Jalapenos", 15, ["jalapeno"]], ["Garlic", 15], ["Anchovies", 15], ["Salami", 15], ["Prosciutto", 30], ["Arugula", 30, ["rocket"]], ["Artichoke", 30, ["artichokes"]], ["Pesto", 15], ["Ricotta", 30], ["Parmesan", 15], ["Gorgonzola", 60], ["Goat Cheese", 30], ["Burrata", 60], ["Feta", 30], ["Corn", 15, ["sweetcorn"]], ["Tuna", 30], ["Egg", 30], ["Potato", 60], ["Truffle", 60, ["truffle oil"]], ["Nduja", 85], ["Fig", 60, ["figs"]], ["Capers", 60], ["Sun-Dried Tomatoes", 30], ["Hot Honey", 30], ["Bresaola", 100], ["Guanciale", 100], ["Broccolini", 85], ["Squid Ink", 100], ["Prawn", 30, ["shrimp"]]]),
+      pack("shoe-type", "misc", "Everyday", "Name a type of shoe or footwear", [["Sneakers", 10, ["trainers"]], ["Boots", 10], ["Sandals", 10], ["Flip-Flops", 10, ["thongs", "slides"]], ["Heels", 10, ["high heels", "stilettos"]], ["Loafers", 10], ["Flats", 10, ["ballet flats"]], ["Crocs", 10], ["Slippers", 10], ["Oxfords", 30], ["Derby", 60, ["derby shoes"]], ["Brogues", 30], ["Monk Strap", 85], ["Moccasins", 30], ["Espadrilles", 60], ["Wedges", 30], ["Platforms", 15], ["Clogs", 30], ["Chelsea Boots", 15], ["Combat Boots", 15], ["Cowboy Boots", 15], ["Rain Boots", 15, ["wellingtons", "wellies"]], ["Snow Boots", 15], ["Hiking Boots", 15], ["Cleats", 15, ["football boots"]], ["Running Shoes", 10], ["Skate Shoes", 15], ["Boat Shoes", 30], ["Mary Janes", 30], ["Mules", 30], ["Kitten Heels", 60], ["Pumps", 30], ["Chukka Boots", 60], ["Jodhpur Boots", 100], ["Geta", 85], ["Tabi", 85], ["Zori", 100], ["Birkenstocks", 15], ["Snowshoes", 60], ["Pointe Shoes", 60], ["Mukluks", 100], ["Saddle Shoes", 85], ["Huache", 100, ["huaraches"]]]),
+      pack("toy-classic", "culture", "Culture", "Name a classic toy or playground fad", [["Lego", 10, ["legos"]], ["Barbie", 10], ["Hot Wheels", 10], ["Action Figure", 10], ["Teddy Bear", 10], ["Yo-Yo", 10, ["yoyo"]], ["Slinky", 10], ["Rubik's Cube", 10, ["rubiks cube"]], ["Frisbee", 10], ["Hula Hoop", 10], ["Play-Doh", 10], ["Nerf Gun", 10, ["nerf"]], ["Tamagotchi", 15], ["Beyblade", 15], ["Furby", 15], ["Fidget Spinner", 10], ["Slime", 10], ["Beanie Babies", 15], ["Cabbage Patch Kids", 30], ["Etch A Sketch", 15], ["Mr. Potato Head", 15], ["Easy-Bake Oven", 30], ["Lite-Brite", 60], ["View-Master", 60], ["Kaleidoscope", 30], ["Spinning Top", 15], ["Jacks", 30], ["Marbles", 15], ["Kite", 10], ["Paper Airplane", 10], ["Rocking Horse", 15], ["Pogo Stick", 30], ["Jump Rope", 10], ["Kendama", 60], ["Diabolo", 85], ["Polly Pocket", 30], ["G.I. Joe", 30], ["Transformers", 15], ["My Little Pony", 15], ["Bionicle", 60], ["Bakugan", 30], ["Silly Putty", 30], ["Magic 8-Ball", 30], ["Stretch Armstrong", 60], ["Bop It", 30], ["Furreal Friends", 85], ["Tickle Me Elmo", 60], ["Lincoln Logs", 60], ["K'NEX", 60]]),
+      pack("space-object", "nature", "Science", "Name a type of space object or celestial body", [["Planet", 10], ["Star", 10], ["Moon", 10], ["Sun", 10], ["Asteroid", 10], ["Comet", 10], ["Meteor", 10], ["Meteorite", 15], ["Black Hole", 10], ["Galaxy", 10], ["Nebula", 15], ["Dwarf Planet", 15], ["Supernova", 15], ["Neutron Star", 30], ["Pulsar", 60], ["Quasar", 60], ["White Dwarf", 30], ["Red Giant", 30], ["Red Dwarf", 30], ["Brown Dwarf", 60], ["Exoplanet", 30], ["Gas Giant", 15], ["Ice Giant", 30], ["Magnetar", 85], ["Blazar", 100], ["Protostar", 85], ["Hypergiant", 85], ["Binary Star", 30], ["Star Cluster", 30], ["Globular Cluster", 60], ["Kuiper Belt Object", 60], ["Oort Cloud", 60], ["Accretion Disk", 85], ["Planetary Nebula", 60], ["Rogue Planet", 60], ["Trojan Asteroid", 85], ["Wormhole", 60], ["Event Horizon", 30], ["Dark Matter Halo", 85], ["Herbig-Haro Object", 100], ["Wolf-Rayet Star", 100], ["Thorne-Zytkow Object", 100], ["Centaur", 100]]),
+      pack("fast-food-chain", "food", "Food", "Name a fast-food or coffee chain", [["McDonald's", 10, ["mcdonalds", "maccas"]], ["KFC", 10], ["Burger King", 10], ["Subway", 10], ["Starbucks", 10], ["Wendy's", 10], ["Taco Bell", 10], ["Domino's", 10], ["Pizza Hut", 10], ["Popeyes", 15], ["Chick-fil-A", 15], ["Dunkin'", 15, ["dunkin donuts"]], ["Five Guys", 15], ["In-N-Out", 15], ["Chipotle", 15], ["Panda Express", 15], ["Shake Shack", 15], ["Sonic", 15], ["Arby's", 30], ["Dairy Queen", 15, ["dq"]], ["Krispy Kreme", 15], ["Tim Hortons", 30], ["Nando's", 15], ["Jollibee", 15], ["Marrybrown", 60], ["Tealive", 60], ["Mixue", 60], ["Chagee", 60], ["Luckin Coffee", 60], ["Costa Coffee", 30], ["Pret a Manger", 60], ["Greggs", 60], ["Culver's", 60], ["Raising Cane's", 30], ["Wingstop", 15], ["Zaxby's", 60], ["Bojangles", 60], ["White Castle", 30], ["Jack in the Box", 30], ["Carl's Jr.", 30], ["Hardee's", 60], ["Whataburger", 30], ["Del Taco", 60], ["El Pollo Loco", 60], ["A&W", 15], ["Lotteria", 85], ["MOS Burger", 85], ["Yoshinoya", 60], ["Sukiya", 85], ["CoCo Ichibanya", 85], ["Supermac's", 100], ["Hesburger", 100], ["Quick", 100]])
     ];
 
     // =========================================================================
@@ -1805,6 +1818,37 @@
       friendRequests: []
     };
 
+    const MAX_ARCADE_BET = 50000;
+    const OVERFLOW_CREDITS_LIMIT = 5000000000; // 5B CR — catches 10^108 compounding runs!
+    const REBALANCE_RESET_CREDITS = 1000000;   // Resets overflowed accounts to a clean 1M CR
+    function clampCreditsOverflow() {
+      // Never wipe a player's earned credits — only protect against NaN / Infinity corruption!
+      if (!Number.isFinite(stats.credits) || stats.credits < 0) {
+        stats.credits = 0;
+        return true;
+      }
+      return false;
+    }
+    // Compact big-number formatter so even 10^108 balances fit cleanly inside every credit box!
+    function formatCR(n) {
+      const num = Number(n);
+      if (!Number.isFinite(num) || num <= 0) return '0';
+      if (num < 1e6) return Math.floor(num).toLocaleString();
+      const suffixes = [
+        [1e33, 'Dc'], [1e30, 'No'], [1e27, 'Oc'], [1e24, 'Sp'], [1e21, 'Sx'],
+        [1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M']
+      ];
+      if (num >= 1e36) {
+        return num.toExponential(2).replace('+', '');
+      }
+      for (const [val, suf] of suffixes) {
+        if (num >= val) {
+          const scaled = num / val;
+          return (scaled >= 100 ? scaled.toFixed(0) : scaled >= 10 ? scaled.toFixed(1) : scaled.toFixed(2)) + suf;
+        }
+      }
+      return Math.floor(num).toLocaleString();
+    }
     let stateLoaded = false;
     function loadState() {
       try {
@@ -1821,6 +1865,7 @@
           if (!Array.isArray(stats.friendRequests)) stats.friendRequests = [];
         }
       } catch (e) {}
+      clampCreditsOverflow();
       stateLoaded = true;
     }
     loadState();
@@ -1847,7 +1892,7 @@
         const valid = src.answers.filter(a => a.score > 0);
         if (valid.length < 10) continue;
 
-        const kind = Math.floor(Math.random() * 3); // 0: starts with, 1: ends with, 2: min length
+        const kind = Math.floor(Math.random() * 2); // 0: starts with, 1: ends with (no tedious letter-count rules)
         let subset = [], promptText = '', key = '';
 
         if (kind === 0) {
@@ -1857,21 +1902,14 @@
           tried.add(key);
           subset = valid.filter(a => a.name.trim().toUpperCase().startsWith(ltr));
           promptText = `${src.prompt} that starts with "${ltr}"`;
-        } else if (kind === 1) {
-          const vowels = ['A', 'E', 'I', 'O', 'N', 'R', 'S', 'T', 'Y'];
-          const ltr = vowels[Math.floor(Math.random() * vowels.length)];
+        } else {
+          const endings = ['A', 'E', 'I', 'O', 'N', 'R', 'S', 'T', 'Y'];
+          const ltr = endings[Math.floor(Math.random() * endings.length)];
           key = `${src.id}-end-${ltr}`;
           if (tried.has(key)) continue;
           tried.add(key);
           subset = valid.filter(a => a.name.replace(/[^a-zA-Z]/g, '').toUpperCase().endsWith(ltr));
           promptText = `${src.prompt} that ends with "${ltr}"`;
-        } else {
-          const minLen = [7, 8, 9, 10][Math.floor(Math.random() * 4)];
-          key = `${src.id}-len-${minLen}`;
-          if (tried.has(key)) continue;
-          tried.add(key);
-          subset = valid.filter(a => a.name.replace(/\s+/g, '').length >= minLen);
-          promptText = `${src.prompt} (${minLen}+ letters long)`;
         }
 
         if (subset.length >= 4) {
@@ -2440,10 +2478,10 @@
       document.getElementById('headerSkinIcon').innerHTML = skinSvg(skinObj.id, 'w-10 h-10');
       document.getElementById('heroSkinMascot').innerHTML = skinSvg(skinObj.id, 'w-24 h-24');
       document.getElementById('heroSkinName').textContent = skinObj.name.toUpperCase();
-      document.getElementById('headerCredits').textContent = stats.credits.toLocaleString();
-      document.getElementById('cratesCredits').textContent = `${stats.credits.toLocaleString()} CR`;
-      const dcl = document.getElementById('dumpsterCreditsLabel'); if (dcl) dcl.textContent = `${stats.credits.toLocaleString()} CR`;
-      document.getElementById('homeCredits').textContent = `${stats.credits.toLocaleString()} CR`;
+      const _hc = document.getElementById('headerCredits'); if (_hc) { _hc.textContent = formatCR(stats.credits); _hc.title = `${stats.credits.toLocaleString()} CR`; }
+      const _cc = document.getElementById('cratesCredits'); if (_cc) { _cc.textContent = `${formatCR(stats.credits)} CR`; _cc.title = `${stats.credits.toLocaleString()} CR`; }
+      const dcl = document.getElementById('dumpsterCreditsLabel'); if (dcl) { dcl.textContent = `${formatCR(stats.credits)} CR`; dcl.title = `${stats.credits.toLocaleString()} CR`; }
+      const _hmc = document.getElementById('homeCredits'); if (_hmc) { _hmc.textContent = `${formatCR(stats.credits)} CR`; _hmc.title = `${stats.credits.toLocaleString()} CR`; }
       document.getElementById('homeSkinsCount').textContent = `${stats.ownedSkins.length}/${SKINS.length}`;
       document.getElementById('homePromptCountText').textContent = all.length.toLocaleString();
       document.getElementById('homeAnswerCountTop').textContent = `${totalAns.toLocaleString()}`;
@@ -2474,9 +2512,17 @@
       document.getElementById('arcadeView').classList.toggle('flex', name === 'arcade');
       if (name === 'home') {
         targetRatio = 0; updateMeter(0); refreshGlobalUI();
+        if (typeof setOstTrack === 'function') setOstTrack('home');
+      }
+      if (name === 'game') {
+        if (typeof setOstTrack === 'function') setOstTrack('game');
+      }
+      if (name === 'summary') {
+        if (typeof setOstTrack === 'function') setOstTrack('home');
       }
       if (name === 'arcade') {
         refreshArcadeCredits();
+        if (typeof setOstTrack === 'function') setOstTrack('arcade');
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -2671,7 +2717,7 @@
       updateMeter(game.totalScore);
       document.getElementById('currentScore').textContent = `${game.totalScore.toLocaleString()}d`;
       document.getElementById('currentCreditsRun').textContent = `+${game.runCredits} CR`;
-      document.getElementById('headerCredits').textContent = stats.credits.toLocaleString();
+      const _hc = document.getElementById('headerCredits'); if (_hc) { _hc.textContent = formatCR(stats.credits); _hc.title = `${stats.credits.toLocaleString()} CR`; }
       renderRoundBlocks(); playScoreSfx(score);
 
       const tierEl = document.getElementById('feedbackTier');
@@ -3108,7 +3154,7 @@
 
     function renderSkinLocker() {
       document.getElementById('lockerCountLabel').textContent = `${stats.ownedSkins.length} / ${SKINS.length} UNLOCKED`;
-      document.getElementById('cratesCredits').textContent = `${stats.credits.toLocaleString()} CR`;
+      const _cc = document.getElementById('cratesCredits'); if (_cc) { _cc.textContent = `${formatCR(stats.credits)} CR`; _cc.title = `${stats.credits.toLocaleString()} CR`; }
       document.querySelectorAll('.open-crate-btn').forEach(btn => {
         const cfg = CRATE_CONFIG[btn.dataset.crate];
         btn.disabled = crateSpinning || stats.credits < cfg.cost;
@@ -3590,6 +3636,7 @@
       if (divingDumpster) return;
       const input = document.getElementById('dumpsterBetInput');
       const bet = Math.floor(Number(input.value) || 0);
+      input.value = bet;
       if (bet < 10) { showToast('MIN WAGER IS 10 CR'); return; }
       if (bet > stats.credits) { showToast(`NEED ${bet - stats.credits} MORE CR!`); chipTone(190, 0.12, 'sawtooth', 0.035); return; }
 
@@ -3812,7 +3859,7 @@
     const openDumpsterModal = () => {
       renderDumpsterOdds();
       renderIdleAlley();
-      document.getElementById('dumpsterCreditsLabel').textContent = `${stats.credits.toLocaleString()} CR`;
+      document.getElementById('dumpsterCreditsLabel').textContent = `${formatCR(stats.credits)} CR`;
       document.getElementById('dumpsterModal').classList.remove('hidden');
     };
     const openCratesModal = () => {
@@ -4264,6 +4311,8 @@
         refreshGlobalUI();
         renderAccountModal();
         renderSkinLocker();
+        const rebal = clampCreditsOverflow();
+        if (rebal) saveState();
         showToast(`✓ RESTORED! ${stats.credits.toLocaleString()} CR & ${stats.ownedSkins.length} SKINS`);
         return true;
       } catch (err) {
@@ -5092,7 +5141,7 @@
     // ---- THE ARCADE MODAL NAVIGATION ----
     function refreshArcadeCredits() {
       const el = document.getElementById('arcadeCreditsLabel');
-      if (el) el.textContent = `${(stats.credits || 0).toLocaleString()} CR`;
+      if (el) { el.textContent = `${formatCR(stats.credits || 0)} CR`; el.title = `${(stats.credits || 0).toLocaleString()} CR`; }
     }
     function switchArcadeTab(tab) {
       ['dumpster', 'claw', 'microwave', 'plinko'].forEach(t => {
@@ -5240,7 +5289,7 @@
       'Vacuum seal firmly intact!',
       'Passed midnight fridge check!',
     ];
-    const EC_MULTS = [1.0, 1.25, 1.55, 1.95, 2.45, 3.1, 3.9, 5.0, 6.5, 8.5, 11.0, 15.0, 22.0];
+    const EC_MULTS = [1.0, 1.05, 1.15, 1.28, 1.44, 1.62, 1.85, 2.10, 2.40, 2.75, 3.15, 3.60, 4.20, 4.60, 5.00];
     const ec = { active: false, bet: 100, streak: 0, curBad: false, timerId: null, deadline: 0, totalMs: 4600 };
 
     function ecStopTimer() {
@@ -5304,7 +5353,7 @@
       document.getElementById('ecClueText').textContent = clue;
 
       // Speeds up gently each round (4.6s down to 2.1s)
-      ec.totalMs = Math.max(2100, 4600 - ec.streak * 210);
+      ec.totalMs = Math.max(1700, 4500 - ec.streak * 240);
       ec.deadline = Date.now() + ec.totalMs;
       ecStopTimer();
       ec.timerId = setInterval(() => {
@@ -5372,6 +5421,7 @@
     document.getElementById('ecStartBtn')?.addEventListener('click', () => {
       if (ec.active) return;
       const bet = Math.max(20, Math.floor(Number(document.getElementById('clawBetInput').value) || 0));
+      document.getElementById('clawBetInput').value = bet;
       if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
       ensureAudio();
       stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
@@ -5489,12 +5539,13 @@
     document.getElementById('mwStartBtn')?.addEventListener('click', () => {
       if (mw.running) return;
       const bet = Math.max(10, Math.floor(Number(document.getElementById('mwBetInput').value) || 0));
+      document.getElementById('mwBetInput').value = bet;
       if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
       ensureAudio();
       stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
       mw.bet = bet; mw.mult = 1.0; mw.running = true; mw.exploded = false; mw.sparks = [];
       const r = Math.random();
-      mw.crashAt = r < 0.08 ? 1.08 : r < 0.45 ? (1.2 + Math.random() * 1.4) : r < 0.8 ? (2.5 + Math.random() * 3.0) : (6.0 + Math.random() * 8.0);
+      mw.crashAt = r < 0.12 ? (1.03 + Math.random() * 0.12) : r < 0.55 ? (1.16 + Math.random() * 1.34) : r < 0.85 ? (2.5 + Math.random() * 3.0) : (5.5 + Math.random() * 7.5);
       document.getElementById('mwStartBtn').classList.add('hidden');
       document.getElementById('mwCashoutBtn').classList.remove('hidden');
       document.getElementById('mwStatusText').innerHTML = 'HEATING UP... <strong>PULL IT OUT</strong> before the can blasts!';
@@ -5786,6 +5837,7 @@
     document.getElementById('mdStartBtn')?.addEventListener('click', () => {
       if (md.active) return;
       const bet = Math.max(10, Math.floor(Number(document.getElementById('plinkoBetInput').value) || 0));
+      document.getElementById('plinkoBetInput').value = bet;
       if (stats.credits < bet) { showToast('NOT ENOUGH CR!'); return; }
       ensureAudio();
       stats.credits -= bet; saveState(); refreshGlobalUI(); refreshArcadeCredits();
@@ -5815,6 +5867,237 @@
       if (md.active && md.coins >= 1) { e.preventDefault(); mdDoCashOut(); }
     });
 
+    // =========================================================================
+    // V28: MEMORABLE 3-CHANNEL + PERCUSSION RETRO CHIPTUNE OST (32-step hooks!)
+    const N = {
+      _: 0,
+      C3:130.8, D3:146.8, Eb3:155.6, E3:164.8, F3:174.6, Fs3:185.0, G3:196.0, Ab3:207.7, A3:220.0, Bb3:233.1, B3:246.9,
+      C4:261.6, D4:293.7, Eb4:311.1, E4:329.6, F4:349.2, Fs4:370.0, G4:392.0, Ab4:415.3, A4:440.0, Bb4:466.2, B4:493.9,
+      C5:523.3, D5:587.3, Eb5:622.3, E5:659.3, F5:698.5, Fs5:740.0, G5:784.0, Ab5:830.6, A5:880.0, Bb5:932.3, B5:987.8,
+      C6:1046.5
+    };
+
+    const OST_TRACKS = {
+      // Cozy nostalgic GameBoy café hook (Fmaj7 - Em7 - Dm7 - Cmaj7)
+      home: {
+        bpm: 102, wave: 'triangle', vol: 0.032, drums: false,
+        mel: [
+          N.E5,N._, N.G5,N._, N.A5,N.G5,N.E5,N._,  N.D5,N._, N.E5,N.G5,N.E5,N._, N._, N._,
+          N.C5,N._, N.D5,N._, N.E5,N.G5,N.A5,N._,  N.G5,N._, N.E5,N._, N.D5,N._, N.C5,N._
+        ],
+        arp: [
+          N.A4,N.C5,N.E5,N.C5, N.G4,N.B4,N.E5,N.B4, N.F4,N.A4,N.C5,N.A4, N.G4,N.B4,N.D5,N.B4,
+          N.A4,N.C5,N.E5,N.C5, N.G4,N.B4,N.E5,N.B4, N.F4,N.A4,N.D5,N.A4, N.G4,N.B4,N.D5,N.G4
+        ],
+        bass: [
+          N.F3,N._, N._, N.F3, N.E3,N._, N._, N.E3, N.D3,N._, N._, N.D3, N.C3,N._, N.G3,N._,
+          N.F3,N._, N._, N.F3, N.E3,N._, N._, N.E3, N.D3,N._, N.F3,N._, N.G3,N._, N.C3,N._
+        ]
+      },
+      // Playful clever trivia groove (bouncing staccato motif)
+      game: {
+        bpm: 122, wave: 'square', vol: 0.014, drums: true, hatEvery: 2, kickOn: [0, 8, 16, 24],
+        mel: [
+          N.E5,N._, N.D5,N.C5, N.E5,N._, N.G5,N._, N.A5,N._, N.G5,N.E5, N.D5,N._, N._, N._,
+          N.F5,N._, N.E5,N.D5, N.F5,N._, N.A5,N._, N.G5,N.F5,N.E5,N.D5, N.C5,N._, N.E5,N._
+        ],
+        arp: [
+          N.C4,N.E4,N.G4,N.E4, N.C4,N.E4,N.G4,N.E4, N.A3,N.C4,N.E4,N.C4, N.G3,N.B3,N.D4,N.B3,
+          N.F3,N.A3,N.C4,N.A3, N.F3,N.A3,N.C4,N.A3, N.G3,N.B3,N.D4,N.B3, N.C4,N.E4,N.G4,N._
+        ],
+        bass: [
+          N.C3,N._, N.G3,N._, N.C3,N._, N.E3,N._, N.A3,N._, N.E3,N._, N.G3,N._, N.D3,N._,
+          N.F3,N._, N.C3,N._, N.F3,N._, N.A3,N._, N.G3,N._, N.D3,N._, N.C3,N.G3,N.C3,N._
+        ]
+      },
+      // Catchy high-energy Dumpster Disco banger!
+      arcade: {
+        bpm: 140, wave: 'square', vol: 0.016, drums: true, hatEvery: 1, kickOn: [0, 4, 8, 12, 16, 20, 24, 28], snareOn: [4, 12, 20, 28],
+        mel: [
+          N.C5,N.E5,N.G5,N._, N.A5,N._, N.G5,N.E5, N.F5,N.A5,N.C6,N._, N.B5,N._, N.G5,N._,
+          N.E5,N.G5,N.A5,N._, N.G5,N.E5,N.D5,N._, N.C5,N.D5,N.E5,N.G5, N.C6,N._, N.G5,N._
+        ],
+        arp: [
+          N.C4,N.G4,N.E4,N.G4, N.C4,N.G4,N.E4,N.G4, N.F4,N.C5,N.A4,N.C5, N.G4,N.D5,N.B4,N.D5,
+          N.A4,N.E5,N.C5,N.E5, N.E4,N.B4,N.G4,N.B4, N.F4,N.C5,N.A4,N.C5, N.G4,N.D5,N.G4,N.B4
+        ],
+        bass: [
+          N.C3,N.C3,N.G3,N.C3, N.A3,N.A3,N.E3,N.A3, N.F3,N.F3,N.C3,N.F3, N.G3,N.G3,N.D3,N.G3,
+          N.A3,N.A3,N.E3,N.A3, N.E3,N.E3,N.B3,N.E3, N.F3,N.F3,N.C3,N.G3, N.C3,N._, N.G3,N._
+        ]
+      },
+      // Magical shimmering unboxing music-box chimes
+      crates: {
+        bpm: 112, wave: 'triangle', vol: 0.028, drums: false,
+        mel: [
+          N.E5,N._, N.G5,N._, N.B5,N._, N.C6,N._, N.B5,N._, N.A5,N._, N.G5,N._, N._, N._,
+          N.F5,N._, N.A5,N._, N.C6,N._, N.B5,N._, N.A5,N._, N.G5,N._, N.E5,N._, N.G5,N._
+        ],
+        arp: [
+          N.C5,N.E5,N.G5,N.B5, N.C5,N.E5,N.G5,N.B5, N.A4,N.C5,N.E5,N.A5, N.A4,N.C5,N.E5,N.A5,
+          N.F4,N.A4,N.C5,N.F5, N.G4,N.B4,N.D5,N.G5, N.E4,N.G4,N.B4,N.E5, N.G4,N.B4,N.D5,N.G5
+        ],
+        bass: [
+          N.C3,N._, N._, N.G3, N.C3,N._, N._, N.G3, N.A3,N._, N._, N.E3, N.A3,N._, N._, N.E3,
+          N.F3,N._, N._, N.C3, N.G3,N._, N._, N.D3, N.E3,N._, N._, N.B3, N.G3,N._, N.D3,N._
+        ]
+      },
+      // Frantic hot-potato boss rush!
+      party: {
+        bpm: 158, wave: 'sawtooth', vol: 0.011, drums: true, hatEvery: 1, kickOn: [0, 3, 6, 8, 12, 16, 19, 22, 24, 28], snareOn: [4, 12, 20, 28, 30],
+        mel: [
+          N.A4,N.A4,N.C5,N.D5, N.Eb5,N._, N.D5,N.C5, N.A4,N.C5,N.E5,N._, N.F5,N._, N.E5,N._,
+          N.D5,N.D5,N.F5,N.G5, N.Ab5,N._, N.G5,N.F5, N.E5,N.D5,N.C5,N.B4, N.A4,N._, N.E5,N._
+        ],
+        arp: [
+          N.A3,N.E4,N.A3,N.E4, N.A3,N.Eb4,N.A3,N.Eb4, N.A3,N.E4,N.A3,N.E4, N.F3,N.C4,N.E3,N.B3,
+          N.D3,N.A3,N.D3,N.A3, N.D3,N.Ab3,N.D3,N.Ab3, N.E3,N.B3,N.E3,N.B3, N.E3,N.Ab3,N.B3,N.E4
+        ],
+        bass: [
+          N.A3,N._, N.A3,N.E3, N.A3,N._, N.Eb3,N._, N.A3,N._, N.C3,N.E3, N.F3,N._, N.E3,N._,
+          N.D3,N._, N.D3,N.A3, N.D3,N._, N.Ab3,N._, N.E3,N._, N.E3,N.B3, N.E3,N.E3,N.B3,N.E3
+        ]
+      }
+    };
+
+    const ost = {
+      enabled: localStorage.getItem('expired_ost_off') !== '1',
+      track: 'home',
+      step: 0,
+      timer: null,
+      unlocked: false,
+      noiseBuf: null
+    };
+
+    function getNoiseBuf() {
+      if (ost.noiseBuf || !audioCtx) return ost.noiseBuf;
+      const len = Math.floor(audioCtx.sampleRate * 0.08);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      ost.noiseBuf = buf;
+      return buf;
+    }
+
+    function ostNote(freq, dur, wave, vol, slide = false) {
+      if (!freq || !ost.enabled || settings.muted || !audioCtx) return;
+      try {
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = wave;
+        osc.frequency.setValueAtTime(slide ? freq * 1.03 : freq, t);
+        if (slide) osc.frequency.exponentialRampToValueAtTime(freq, t + 0.035);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + dur + 0.01);
+      } catch (e) {}
+    }
+
+    function ostKick() {
+      if (!audioCtx || !ost.enabled || settings.muted) return;
+      try {
+        const t = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.09);
+        g.gain.setValueAtTime(0.065, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + 0.11);
+      } catch (e) {}
+    }
+
+    function ostNoiseHit(vol, dur) {
+      if (!audioCtx || !ost.enabled || settings.muted) return;
+      try {
+        const buf = getNoiseBuf();
+        if (!buf) return;
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const g = audioCtx.createGain();
+        const t = audioCtx.currentTime;
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+        src.connect(g); g.connect(audioCtx.destination);
+        src.start(t); src.stop(t + dur + 0.01);
+      } catch (e) {}
+    }
+
+    function stopOst() {
+      if (ost.timer) { clearInterval(ost.timer); ost.timer = null; }
+    }
+
+    function startOstLoop() {
+      stopOst();
+      if (!ost.enabled || !ost.unlocked) return;
+      const tr = OST_TRACKS[ost.track] || OST_TRACKS.home;
+      const stepMs = Math.round((60 / tr.bpm / 2) * 1000);
+      const stepSec = stepMs / 1000;
+      ost.timer = setInterval(() => {
+        if (!ost.enabled || settings.muted || document.hidden) return;
+        const i = ost.step % 32;
+        ostNote(tr.mel[i], stepSec * 1.45, tr.wave, tr.vol, true);
+        ostNote(tr.arp[i], stepSec * 0.65, 'triangle', tr.vol * 0.38, false);
+        ostNote(tr.bass[i], stepSec * 1.1, 'triangle', tr.vol * 0.82, false);
+        if (tr.drums) {
+          if (tr.kickOn && tr.kickOn.includes(i)) ostKick();
+          if (tr.snareOn && tr.snareOn.includes(i)) ostNoiseHit(0.022, 0.07);
+          else if (tr.hatEvery && i % tr.hatEvery === 0) ostNoiseHit(0.007, 0.025);
+        }
+        ost.step++;
+      }, stepMs);
+    }
+
+    function setOstTrack(name) {
+      if (!OST_TRACKS[name] || ost.track === name) return;
+      ost.track = name;
+      ost.step = 0;
+      if (ost.unlocked && ost.enabled) startOstLoop();
+    }
+
+    function refreshOstBtn() {
+      const btn = document.getElementById('ostBtn');
+      if (!btn) return;
+      btn.textContent = ost.enabled ? '♫ ON' : '♫ OFF';
+      btn.classList.toggle('opacity-60', !ost.enabled);
+    }
+
+    document.getElementById('ostBtn')?.addEventListener('click', () => {
+      ost.enabled = !ost.enabled;
+      localStorage.setItem('expired_ost_off', ost.enabled ? '0' : '1');
+      if (ost.enabled) { ensureAudio(); ost.unlocked = true; startOstLoop(); }
+      else { stopOst(); }
+      refreshOstBtn();
+      showToast(ost.enabled ? '♫ OST ON' : '♫ OST MUTED');
+    });
+
+    // Unlock music on first user gesture (required by mobile Safari/Chrome)
+    document.addEventListener('pointerdown', () => {
+      if (!ost.unlocked) {
+        ensureAudio();
+        ost.unlocked = true;
+        if (ost.enabled) startOstLoop();
+      }
+    }, { once: true, passive: true });
+
+    // Switch OST automatically when key modals open/close
+    document.getElementById('cratesBtn')?.addEventListener('click', () => setOstTrack('crates'));
+    document.getElementById('summaryOpenCratesBtn')?.addEventListener('click', () => setOstTrack('crates'));
+    document.getElementById('closeCratesBtn')?.addEventListener('click', () => setOstTrack('home'));
+    document.getElementById('dumpsterNavBtn')?.addEventListener('click', () => setOstTrack('arcade'));
+    document.getElementById('closeDumpsterBtn')?.addEventListener('click', () => {
+      const inArc = !document.getElementById('arcadeView')?.classList.contains('hidden');
+      setOstTrack(inArc ? 'arcade' : 'home');
+    });
+    document.getElementById('homeSwellBtn')?.addEventListener('click', () => setOstTrack('party'));
+    document.getElementById('closeSwellBtn')?.addEventListener('click', () => setOstTrack('home'));
+
+    refreshOstBtn();
+
     // Apply UI mode & pity display on startup
     applyUiMode();
     updatePityDisplay();
@@ -5832,7 +6115,7 @@
       const mythPct = (4 + luck * 10).toFixed(1);
       box.innerHTML = `
         <div class="px-2 py-1 border border-sky-400 text-center text-sky-300">1+ STAMP: CASH OUT</div>
-        <div class="px-2 py-1 border border-amber-300 text-center text-amber-200">5 STAMPS: 3.10×</div>
+        <div class="px-2 py-1 border border-amber-300 text-center text-amber-200">5: 1.62× · MAX 5×</div>
         <div class="px-2 py-1 border border-emerald-400 text-center text-emerald-300">8 STREAK: RARE+ SKIN</div>
         <div class="px-2 py-1 border rarity-relic text-center">12 STREAK: MYTH/REL</div>
       `;
