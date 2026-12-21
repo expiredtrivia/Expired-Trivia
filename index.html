@@ -191,7 +191,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v19</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v20</div>
       </div>
     </button>
 
@@ -1232,6 +1232,16 @@
             <div><strong class="text-amber-300">Dustiness (0–30):</strong> Smaller Wikipedia article = less touched.</div>
             <div><strong class="text-fuchsia-300">Age / Relic (0–25):</strong> Extinct, ancient, discontinued, or pre-1980 items earn bonus days expired!</div>
           </div>
+        </div>
+        <div class="pixel-box-soft p-3 space-y-2 border-amber-300/70">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-silk text-[10px] font-bold text-amber-300">⇄ SAVE TRANSFER (NO SIGN-IN NEEDED)</span>
+            <button id="settingsExportSaveBtn" type="button" class="pixel-btn bg-amber-300 text-[#13111c] font-silk text-[9px] font-bold px-2.5 py-1">COPY MY SAVE</button>
+          </div>
+          <form id="settingsImportSaveForm" class="flex gap-2">
+            <input id="settingsImportSaveInput" type="text" placeholder="Paste EXPSAVE:... code here" class="pixel-input flex-1 px-2.5 py-1.5 text-[10px] font-mono" />
+            <button type="submit" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[9px] font-bold px-3 py-1.5 whitespace-nowrap">RESTORE</button>
+          </form>
         </div>
         <button id="resetStatsBtn" class="pixel-btn w-full bg-rose-400 text-[#13111c] font-silk text-[11px] font-bold py-2.5">
           RESET STATS, CREDITS &amp; SKINS
@@ -4237,6 +4247,22 @@
         showToast(`RESTORED! ${stats.credits.toLocaleString()} CR`);
       } catch (err) {
         showToast('BAD SAVE CODE');
+      }
+    });
+
+    document.getElementById('settingsExportSaveBtn')?.addEventListener('click', () => {
+      document.getElementById('exportSaveCodeBtn')?.click();
+    });
+    document.getElementById('settingsImportSaveForm')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('settingsImportSaveInput')?.value.trim() || '';
+      const target = document.getElementById('importSaveCodeInput');
+      const form = document.getElementById('importSaveCodeForm');
+      if (!target || !form) return;
+      target.value = val;
+      form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+      if (val.startsWith('EXPSAVE:')) {
+        document.getElementById('settingsImportSaveInput').value = '';
       }
     });
 
