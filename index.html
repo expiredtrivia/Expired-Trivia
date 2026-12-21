@@ -170,6 +170,355 @@
       gap: 10px;
       will-change: transform;
     }
+
+    /* === V31: KRILLION-STYLE EXPIRED TRIVIA ANIMATIONS === */
+    #promptCard { position: relative; overflow: visible; }
+    .trivia-fx-layer {
+      position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 30;
+    }
+    @keyframes promptPopIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.97); }
+      70% { opacity: 1; transform: translateY(-2px) scale(1.008); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .prompt-pop { animation: promptPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.1) rotate(-14deg); }
+      55% { opacity: 1; transform: scale(0.92) rotate(4deg); }
+      78% { transform: scale(1.08) rotate(-2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    .stamp-slam { animation: stampSlam 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; display: inline-block; }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-0.5deg); }
+      40% { transform: translateX(7px) rotate(0.5deg); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .card-shake { animation: cardShake 0.36s ease-in-out; }
+
+    @keyframes cardGlowRare {
+      0% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0.75), 6px 6px 0 #0b0a12; }
+      50% { box-shadow: 0 0 28px 6px rgba(250, 204, 21, 0.55), 6px 6px 0 #0b0a12; }
+      100% { box-shadow: 0 0 0 0 rgba(163, 230, 53, 0), 6px 6px 0 #0b0a12; }
+    }
+    .card-glow-rare { animation: cardGlowRare 0.9s ease-out; }
+
+    @keyframes scoreBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.28); color: #fef08a; }
+      100% { transform: scale(1); }
+    }
+    .score-bump { animation: scoreBump 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes floatPopUp {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.7); }
+      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.18); }
+      80% { opacity: 1; transform: translate(-50%, -62px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -84px) scale(0.92); }
+    }
+    .trivia-float-pop {
+      position: absolute; left: 50%; top: 38%;
+      font-family: 'Press Start 2P', monospace;
+      text-shadow: 3px 3px 0 #0b0a12;
+      white-space: nowrap;
+      animation: floatPopUp 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pixelBurst {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.35) rotate(var(--rot)); }
+    }
+    .trivia-pixel-bit {
+      position: absolute; left: 50%; top: 44%;
+      image-rendering: pixelated;
+      animation: pixelBurst var(--dur, 0.85s) cubic-bezier(0.12, 0.8, 0.32, 1) forwards;
+    }
+
+    @keyframes feedbackSlideUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .feedback-pop { animation: feedbackSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .prompt-pop, .stamp-slam, .card-shake, .card-glow-rare, .score-bump, .trivia-float-pop, .trivia-pixel-bit, .feedback-pop {
+        animation: none !important;
+      }
+    }
+
+    /* === V32: KRILLION-STYLE EXPIRY SHAFT DIVE === */
+    .dive-overlay {
+      position: fixed; inset: 0; z-index: 65;
+      background: rgba(8, 7, 16, 0.88);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .dive-shaft {
+      position: relative; width: 100%; max-width: 340px; height: 420px;
+      border: 4px solid #e9e4d5;
+      box-shadow: 0 0 0 4px #13111c, 0 18px 40px rgba(0,0,0,0.75);
+      background: linear-gradient(180deg, #1e293b 0%, #172554 28%, #2e1065 60%, #14532d 86%, #052e16 100%);
+      overflow: hidden;
+    }
+    .dive-shelf {
+      position: absolute; left: 0; right: 0; height: 3px;
+      border-top: 2px dashed rgba(255,255,255,0.22);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0 10px;
+      font-family: 'Silkscreen', monospace; font-size: 9px; color: rgba(255,255,255,0.72);
+    }
+    .dive-shelf span { margin-top: 12px; }
+    .dive-actor {
+      position: absolute; left: 50%; top: 20px;
+      transform: translateX(-50%);
+      width: 58px; height: 58px;
+      display: flex; align-items: center; justify-content: center;
+      transition: top var(--dive-dur, 0.85s) cubic-bezier(0.22, 0.9, 0.3, 1.08);
+      z-index: 4;
+      filter: drop-shadow(0 6px 0 rgba(0,0,0,0.5));
+    }
+    .dive-actor.dive-bonk {
+      animation: diveBonk 0.5s ease-out both;
+    }
+    @keyframes diveBonk {
+      0% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+      35% { transform: translateX(-50%) translateY(34px) rotate(-18deg) scaleY(0.76) scaleX(1.22); }
+      65% { transform: translateX(-50%) translateY(10px) rotate(10deg) scaleY(1.08); }
+      100% { transform: translateX(-50%) translateY(22px) rotate(-6deg); }
+    }
+    .dive-speedline {
+      position: absolute; width: 3px; background: rgba(255,255,255,0.55);
+      animation: speedDrop 0.45s linear infinite;
+    }
+    @keyframes speedDrop {
+      0% { transform: translateY(440px); opacity: 0; }
+      25% { opacity: 0.9; }
+      100% { transform: translateY(-90px); opacity: 0; }
+    }
+    .dive-shockwave {
+      position: absolute; left: 50%; transform: translate(-50%, -50%);
+      width: 14px; height: 14px; border-radius: 999px;
+      border: 4px solid #a3e635;
+      animation: diveRing 0.65s ease-out forwards;
+      z-index: 3;
+    }
+    @keyframes diveRing {
+      0% { width: 14px; height: 14px; opacity: 1; }
+      100% { width: 220px; height: 220px; opacity: 0; border-width: 1px; }
+    }
+
+    /* === V32: CRATE UNBOXING GOD-RAYS CUTSCENE === */
+    .crate-cutscene-rays {
+      position: absolute; left: 50%; top: 50%;
+      width: 320px; height: 320px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background: repeating-conic-gradient(from 0deg, var(--ray-col, rgba(163,230,53,0.45)) 0deg 14deg, transparent 14deg 30deg);
+      animation: raysSpin 5s linear infinite;
+      pointer-events: none;
+      opacity: 0.78;
+      z-index: 0;
+    }
+    @keyframes raysSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .crate-shake-epic { animation: crateEpicShake 0.14s linear infinite !important; }
+    @keyframes crateEpicShake {
+      0% { transform: translate(0, 0) rotate(-3deg) scale(1.06); }
+      25% { transform: translate(-6px, -4px) rotate(4deg) scale(1.1); }
+      50% { transform: translate(6px, 2px) rotate(-4deg) scale(1.08); }
+      75% { transform: translate(-4px, 4px) rotate(3deg) scale(1.12); }
+      100% { transform: translate(0, 0) rotate(-3deg) scale(1.06); }
+    }
+    .crate-drop-in { animation: crateDropIn 0.36s cubic-bezier(0.2, 0.85, 0.3, 1.15) both; }
+    @keyframes crateDropIn {
+      0% { transform: translateY(-130px) scale(0.8); opacity: 0; }
+      70% { transform: translateY(8px) scale(1.08, 0.88); opacity: 1; }
+      100% { transform: translateY(0) scale(1, 1); opacity: 1; }
+    }
+    .crate-flash-burst {
+      animation: flashBurst 0.55s ease-out both;
+    }
+    @keyframes flashBurst {
+      0% { box-shadow: inset 0 0 0 120px rgba(255,255,255,0.92); }
+      100% { box-shadow: inset 0 0 0 0 rgba(255,255,255,0); }
+    }
+
+    /* === V33: LIVING MY PANTRY ROOM === */
+    .pantry-room {
+      position: relative; overflow: hidden;
+      border: 4px solid #13111c;
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.55);
+      transition: background 0.35s ease;
+    }
+    .pantry-theme-midnight { background: linear-gradient(180deg, #1e1b38 0%, #141126 60%, #0d0a1a 100%); }
+    .pantry-theme-diner    { background: linear-gradient(180deg, #4a1223 0%, #2a0d19 58%, #1a0710 100%); border-color: #fda4af; }
+    .pantry-theme-bio      { background: linear-gradient(180deg, #102a14 0%, #0b1f12 60%, #05130b 100%); border-color: #a3e635; }
+    .pantry-theme-frost    { background: linear-gradient(180deg, #0c2b4a 0%, #0b1e36 60%, #071224 100%); border-color: #38bdf8; }
+    .pantry-theme-gold     { background: linear-gradient(180deg, #3b2a08 0%, #241905 58%, #140d02 100%); border-color: #facc15; }
+
+    .pantry-light-beam {
+      position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+      width: 78%; height: 65px; pointer-events: none;
+      background: radial-gradient(ellipse at top, rgba(255,255,255,0.2), transparent 72%);
+    }
+    .pantry-particle {
+      position: absolute; width: 4px; height: 4px; pointer-events: none; opacity: 0.65;
+      animation: pantryFloat 4.5s ease-in-out infinite;
+    }
+    @keyframes pantryFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.35; }
+      50% { transform: translateY(-16px) scale(1.25); opacity: 0.85; }
+    }
+    .pantry-mascot-bob {
+      animation: mascotBob 2.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45));
+    }
+    @keyframes mascotBob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    .pantry-shelf-board {
+      height: 12px;
+      background: linear-gradient(180deg, #92400e 0%, #78350f 65%, #451a03 100%);
+      border: 3px solid #13111c;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.45);
+    }
+    .pantry-slot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border: 3px dashed rgba(233,228,213,0.28);
+      background: rgba(12, 10, 20, 0.38);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .pantry-slot:hover { transform: translateY(-3px); border-color: #facc15; }
+    .pantry-slot.filled {
+      border-style: solid;
+      background: rgba(24, 20, 42, 0.72);
+      box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+    }
+    .pantry-prop-hop { animation: propHop 0.36s cubic-bezier(0.22, 1.35, 0.36, 1) !important; }
+    @keyframes propHop {
+      0% { transform: scale(1) translateY(0); }
+      40% { transform: scale(1.2, 0.85) translateY(-10px); }
+      75% { transform: scale(0.95, 1.05) translateY(2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+    .pantry-glow-pulse { animation: propGlow 2.4s ease-in-out infinite; }
+    @keyframes propGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(163,230,53,0.5)); }
+      50% { filter: drop-shadow(0 0 12px rgba(250,204,21,0.95)); }
+    }
+    .pantry-bubble {
+      position: absolute; bottom: 102%; left: 50%; transform: translateX(-50%);
+      background: #fef9c3; color: #13111c;
+      border: 2px solid #13111c; padding: 3px 6px;
+      font-family: 'Silkscreen', monospace; font-size: 8px;
+      white-space: nowrap; z-index: 25; pointer-events: none;
+      box-shadow: 2px 2px 0 rgba(0,0,0,0.55);
+      animation: feedbackSlideUp 0.2s ease-out both;
+    }
+
+    /* === V40: AVATAR SCAVENGE CRATE CUTSCENE === */
+    .scav-stage {
+      position: relative; width: 100%; max-width: 440px; height: 196px;
+      margin: 0 auto; overflow: hidden;
+      border: 4px solid #13111c;
+      background: linear-gradient(180deg, #1b1730 0%, #120f22 68%, #27213d 68%, #18142b 100%);
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.55);
+    }
+    .scav-floor-line {
+      position: absolute; left: 0; right: 0; top: 68%; height: 4px; background: rgba(233,228,213,0.18);
+    }
+    .scav-crate-body {
+      position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+      width: 112px; height: 78px;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 6px 0 rgba(0,0,0,0.5));
+      z-index: 4;
+    }
+    .scav-crate-lid {
+      position: absolute; left: 50%; bottom: 86px; transform: translateX(-50%);
+      width: 118px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 4px 0 rgba(0,0,0,0.45));
+      z-index: 6; transform-origin: center center;
+    }
+    .scav-lid-fly {
+      animation: lidFlyOff 0.85s cubic-bezier(0.16, 0.85, 0.3, 1) forwards;
+    }
+    @keyframes lidFlyOff {
+      0%   { transform: translateX(-50%) translateY(0) rotate(0deg); opacity: 1; }
+      45%  { transform: translateX(48px) translateY(-88px) rotate(190deg); opacity: 1; }
+      100% { transform: translateX(130px) translateY(-30px) rotate(410deg); opacity: 0; }
+    }
+    .scav-avatar {
+      position: absolute; left: 16%; bottom: 26px; width: 64px; height: 64px;
+      z-index: 5; transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.35s ease, transform 0.3s ease;
+      filter: drop-shadow(0 5px 0 rgba(0,0,0,0.45));
+    }
+    .scav-avatar.hop { animation: scavHop 0.42s ease-in-out infinite; }
+    @keyframes scavHop {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    .scav-avatar.dig {
+      left: 50% !important; bottom: 54px !important;
+      transform: translateX(-50%) rotate(165deg) scale(0.92);
+      animation: scavDig 0.22s linear infinite;
+      z-index: 3;
+    }
+    @keyframes scavDig {
+      0%   { transform: translateX(-52%) rotate(162deg) translateY(0); }
+      50%  { transform: translateX(-48%) rotate(172deg) translateY(10px); }
+      100% { transform: translateX(-52%) rotate(162deg) translateY(0); }
+    }
+    .scav-avatar.triumph {
+      left: 50% !important; bottom: 48px !important;
+      transform: translateX(-50%) rotate(0deg) scale(1.06);
+      z-index: 7;
+      animation: scavTriumph 0.48s cubic-bezier(0.2, 1.35, 0.35, 1) both;
+    }
+    @keyframes scavTriumph {
+      0%   { transform: translateX(-50%) translateY(34px) scale(0.75); }
+      60%  { transform: translateX(-50%) translateY(-12px) scale(1.14); }
+      100% { transform: translateX(-50%) translateY(0) scale(1.06); }
+    }
+    .scav-crate-rumble { animation: crateRumble 0.14s linear infinite; }
+    @keyframes crateRumble {
+      0%   { transform: translateX(-52%) rotate(-2deg); }
+      50%  { transform: translateX(-48%) rotate(2deg); }
+      100% { transform: translateX(-52%) rotate(-2deg); }
+    }
+    .scav-junk {
+      position: absolute; left: 50%; bottom: 88px; font-size: 14px;
+      pointer-events: none; z-index: 8;
+      animation: junkFly 0.85s cubic-bezier(0.14, 0.78, 0.35, 1) forwards;
+    }
+    @keyframes junkFly {
+      0%   { opacity: 1; transform: translate(-50%, 0) rotate(0deg) scale(0.8); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--jx)), var(--jy)) rotate(var(--jr)) scale(1.15); }
+    }
+    .scav-pulled-skin {
+      position: absolute; left: 50%; bottom: 112px; transform: translateX(-50%);
+      z-index: 9; pointer-events: none;
+      filter: drop-shadow(0 0 14px var(--pull-col, #facc15));
+      animation: pulledPop 0.55s cubic-bezier(0.16, 1.4, 0.32, 1) both;
+    }
+    @keyframes pulledPop {
+      0%   { transform: translateX(-50%) translateY(44px) scale(0.3); opacity: 0; }
+      70%  { transform: translateX(-50%) translateY(-10px) scale(1.22); opacity: 1; }
+      100% { transform: translateX(-50%) translateY(0) scale(1); opacity: 1; }
+    }
+    .scav-announce {
+      animation: stampSlam 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+    }
   </style>
 </head>
 <body class="scanlines relative min-h-screen flex flex-col">
@@ -191,7 +540,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">120+ PROMPTS · v30</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">132+ PROMPTS · v40</div>
       </div>
     </button>
 
@@ -262,7 +611,7 @@
           DIG FOR <span class="text-lime-300">EXPIRED</span> ANSWERS.
         </h1>
         <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed">
-          The retro pixel-art rarity trivia game! Dig through <strong id="homePromptCountText" class="text-amber-300">108</strong> prompts &amp; <strong id="homeAnswerCountTop" class="text-lime-300">4,000+</strong> answers where the rarest valid picks earn the most <strong>Days Expired</strong> &amp; <strong>Credits</strong>. Risk your haul in <strong>The Arcade</strong>, outlast friends in <strong>Puffed Panic Online</strong>, and collect <strong>35 pixel skins</strong>!
+          The retro pixel-art rarity trivia game! Dig through <strong id="homePromptCountText" class="text-amber-300">132</strong> prompts &amp; <strong id="homeAnswerCountTop" class="text-lime-300">4,000+</strong> answers where the rarest valid picks earn the most <strong>Days Expired</strong> &amp; <strong>Credits</strong>. Risk your haul in <strong>The Arcade</strong>, outlast friends in <strong>Puffed Panic Online</strong>, and collect <strong>35 pixel skins</strong>!
         </p>
       </div>
 
@@ -283,7 +632,7 @@
             <span class="font-silk text-sm font-bold">∞</span>
           </div>
           <div class="font-pixel text-sm sm:text-base leading-snug">ENDLESS DIG</div>
-          <div class="text-xs font-semibold mt-1.5 text-[#2c1230]">Random 7 from 108+ questions</div>
+          <div class="text-xs font-semibold mt-1.5 text-[#2c1230]">Random 7 from 132+ questions</div>
         </button>
       </div>
 
@@ -302,6 +651,17 @@
             <div class="font-pixel text-[11px] sm:text-xs">🥫 PUFFED PANIC</div>
             <div class="text-[10px] font-semibold text-[#2d0a12] mt-0.5">Pass the bulging can before it pops!</div>
           </div>
+
+      <!-- My Pantry Customization CTA -->
+      <div class="w-full max-w-xl">
+        <button id="homePantryBtn" type="button" class="pixel-btn w-full bg-amber-300 text-[#13111c] px-4 py-3 flex items-center justify-between gap-2 text-left">
+          <div>
+            <div class="font-pixel text-[11px] sm:text-xs">🧊 MY PANTRY</div>
+            <div class="font-silk text-[10px] font-bold text-[#3b2202] mt-1">Decorate your shelf with rare pixel props!</div>
+          </div>
+          <span class="font-silk text-xs font-bold bg-[#13111c] text-amber-300 px-2.5 py-1">OPEN →</span>
+        </button>
+      </div>
           <span class="font-silk text-[10px] font-bold bg-[#13111c] text-rose-300 px-2 py-1 whitespace-nowrap">PARTY →</span>
         </button>
       </div>
@@ -345,14 +705,14 @@
           <span>DB: <strong id="homeAnswerCount" class="text-white">0</strong></span>
           <span>BEST: <strong id="homeBestScore" class="text-lime-300">0d</strong></span>
           <span>CREDITS: <strong id="homeCredits" class="text-amber-300">0 CR</strong></span>
-          <span>SKINS: <strong id="homeSkinsCount" class="text-fuchsia-300">1/16</strong></span>
+          <span>SKINS: <strong id="homeSkinsCount" class="text-fuchsia-300">1/35</strong></span>
           <span>STREAK: <strong id="homeStreak" class="text-sky-300">0</strong></span>
         </div>
       </div>
     </section>
 
     <!-- GAME VIEW -->
-    <section id="gameView" class="hidden flex-col gap-4 w-full max-w-2xl mx-auto">
+    <section id="gameView" class="hidden flex-col gap-3.5 w-full max-w-3xl mx-auto">
       <div class="pixel-box px-4 py-3 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span id="modeBadge" class="font-silk text-[10px] font-bold uppercase px-2 py-1 bg-lime-400 text-[#13111c] border-2 border-[#13111c]">DAILY</span>
@@ -362,6 +722,20 @@
         <div class="text-right leading-none">
           <div id="currentScore" class="font-silk text-base font-bold text-lime-300 tabular-nums">0d</div>
           <div id="currentCreditsRun" class="font-silk text-[10px] text-amber-300 mt-1 tabular-nums">+0 CR</div>
+        </div>
+      </div>
+
+      <!-- V36: INLINE EXPIRED SCANNER & AGING CHAMBER (PART OF THE TRIVIA SCREEN, NOT A POPUP!) -->
+      <div id="inlineScannerWrap" class="pixel-box p-2 sm:p-2.5 bg-[#0f0d1a] border-amber-300/90 relative">
+        <div class="flex items-center justify-between px-1.5 pb-1.5 font-silk text-[9px] text-amber-200/90">
+          <div class="flex items-center gap-1.5">
+            <span id="scannerLed" class="inline-block w-2 h-2 bg-lime-400 border border-[#13111c]"></span>
+            <span id="scannerStatusText">AISLE 7 · EXPIRY SCANNER READY</span>
+          </div>
+          <button id="skipDiveBtn" type="button" class="hidden pixel-btn bg-amber-300 text-[#13111c] font-silk text-[8px] font-bold px-2 py-0.5">SKIP ▸▸</button>
+        </div>
+        <div class="relative border-2 border-[#13111c] bg-[#08070f] overflow-hidden">
+          <canvas id="expiryCutsceneCanvas" width="480" height="210" class="w-full h-auto block" style="image-rendering:pixelated"></canvas>
         </div>
       </div>
 
@@ -452,7 +826,7 @@
           <h3 class="font-silk text-xs font-bold uppercase text-lime-300">SEARCH ALL ANSWERS (KRILLION-STYLE)</h3>
           <div class="flex gap-1.5">
             <button id="scopeRoundBtn" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-1">THIS RUN (7)</button>
-            <button id="scopeAllBtn" class="pixel-btn bg-[#342e4f] text-white font-silk text-[10px] font-bold px-2.5 py-1">ALL (108)</button>
+            <button id="scopeAllBtn" class="pixel-btn bg-[#342e4f] text-white font-silk text-[10px] font-bold px-2.5 py-1">ALL (132)</button>
           </div>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
@@ -485,21 +859,60 @@
         <button type="button" data-arcade-tab="plinko" class="arcade-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold py-2.5">🧀 MOLD DODGE</button>
       </div>
 
-      <!-- TAB 1: DUMPSTER DIVE LAUNCHER -->
-      <div id="arcadeTabDumpster" class="pixel-box p-6 text-center space-y-4 border-emerald-400">
-        <div class="font-pixel text-sm sm:text-base text-emerald-300">🗑 DUMPSTER DIVE</div>
-        <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
-          Full 4-act animated pixel cutscene starring your equipped avatar! Scavenge for Credits and rare skins with <strong>rarity-scaled flashes, glitch jolts, and relic portals</strong>. Pull a skin rarer than 2× and get your <strong>wager refunded</strong>!
-        </p>
-        <div class="inline-flex flex-wrap justify-center gap-2 font-silk text-[10px]">
-          <span class="px-2 py-1 border border-emerald-400/70 bg-[#101c18] text-emerald-300">RISK: Wager lost on duds</span>
-          <span class="px-2 py-1 border border-amber-300/70 bg-[#1d180e] text-amber-200">MYTHIC &amp; RELIC DROPS</span>
-          <span class="px-2 py-1 border border-sky-300/70 bg-[#101a26] text-sky-200">WAGER REFUND ON RARE+</span>
+      <!-- TAB 1: DUMPSTER DIVE (INLINE) -->
+      <div id="arcadeTabDumpster" class="pixel-box p-4 sm:p-5 space-y-3.5 border-emerald-400">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-pixel text-xs sm:text-sm text-emerald-300">🗑 ALLEY DUMPSTER DIVE</div>
+            <div class="font-silk text-[10px] text-slate-300 mt-0.5">Balance: <strong id="dumpsterCreditsLabel" class="text-lime-300 font-silk">0 CR</strong> · Higher bets = better odds!</div>
+          </div>
+          <div class="inline-flex flex-wrap gap-1.5 font-silk text-[9px]">
+            <span class="px-2 py-1 border border-amber-300/70 bg-[#1d180e] text-amber-200">MYTHIC &amp; RELIC</span>
+            <span class="px-2 py-1 border border-sky-300/70 bg-[#101a26] text-sky-200">REFUND ON RARE+</span>
+          </div>
         </div>
-        <div>
-          <button id="arcadeLaunchDumpsterBtn" type="button" class="pixel-btn bg-emerald-400 text-[#13111c] font-pixel text-xs sm:text-sm px-6 py-3.5">
-            PLAY DUMPSTER DIVE →
-          </button>
+
+        <!-- Animated Pixel Cutscene Canvas -->
+        <div class="relative border-4 border-[#e9e4d5] bg-[#0a0c16] overflow-hidden shadow-[0_6px_0_rgba(0,0,0,0.6)]">
+          <canvas id="dumpsterCanvas" width="320" height="148" class="w-full h-auto block" style="image-rendering: pixelated;"></canvas>
+          <div id="cutsceneCaption" class="absolute bottom-2 left-2 right-2 bg-black/80 border-2 border-emerald-300/70 px-3 py-1.5 font-silk text-[10px] sm:text-xs text-lime-200 text-center">
+            CHOOSE YOUR WAGER &amp; HIT DIVE IN!
+          </div>
+          <button id="skipCutsceneBtn" type="button" class="hidden absolute top-2 right-2 pixel-btn bg-amber-300 text-[#13111c] font-silk text-[9px] font-bold px-2 py-1">SKIP ▸▸</button>
+        </div>
+
+        <!-- Result Reveal Banner -->
+        <div id="dumpsterResultBox" class="hidden text-center p-3 border-2 border-[#6c648e] bg-[#120f1e] space-y-1.5"></div>
+
+        <!-- Wager Controls -->
+        <div class="pixel-box-soft p-3.5 space-y-3 border-emerald-400/70">
+          <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+            <div class="flex items-center gap-1.5 flex-1">
+              <input id="dumpsterBetInput" type="number" min="10" step="10" value="100" class="pixel-input flex-1 px-3 py-2 font-silk text-sm font-bold" aria-label="Dumpster dive wager" />
+              <span class="font-silk text-xs text-amber-300 font-bold">CR</span>
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-bet="50" class="bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2">50</button>
+              <button type="button" data-bet="150" class="bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2">150</button>
+              <button type="button" data-bet="350" class="bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2">350</button>
+              <button type="button" data-bet="max" class="bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-2">MAX</button>
+            </div>
+            <button id="dumpsterDiveBtn" type="button" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-xs font-bold px-5 py-2.5 whitespace-nowrap">DIVE IN!</button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-silk text-[10px] text-slate-300">Pick a bigger bet to boost your luck!</span>
+            <button id="toggleOddsBtn" type="button" class="pixel-btn bg-sky-300 text-[#13111c] font-silk text-[10px] font-bold px-3 py-1.5">SHOW ODDS</button>
+          </div>
+
+          <!-- Live Odds Panel -->
+          <div id="dumpsterOddsPanel" class="hidden bg-[#0e0c16] border-2 border-sky-300/70 p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-silk text-[10px] font-bold text-sky-300">LIVE ODDS FOR <span id="oddsBetLabel">100</span> CR</span>
+              <span id="oddsLuckTier" class="font-silk text-[10px] text-lime-300 font-bold">LUCK BOOST: +0%</span>
+            </div>
+            <div id="dumpsterOddsRows" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-silk text-[10px]"></div>
+          </div>
         </div>
       </div>
 
@@ -564,9 +977,10 @@
           <div class="flex items-center gap-1.5">
             <span class="font-silk text-[10px] text-amber-200">WAGER:</span>
             <input id="clawBetInput" type="number" min="20" step="10" value="100" class="pixel-input w-24 px-2.5 py-2.5 font-silk text-xs font-bold" />
-            <button type="button" data-claw-bet="50" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-2.5">50</button>
-            <button type="button" data-claw-bet="200" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-2.5">200</button>
-            <button type="button" data-claw-bet="max" class="claw-bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[9px] font-bold px-2 py-2.5">MAX</button>
+            <button type="button" data-claw-bet="50" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2.5">50</button>
+            <button type="button" data-claw-bet="150" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2.5">150</button>
+            <button type="button" data-claw-bet="350" class="claw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2.5">350</button>
+            <button type="button" data-claw-bet="max" class="claw-bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-2.5">MAX</button>
           </div>
           <button id="ecStartBtn" type="button" class="pixel-btn flex-1 bg-sky-300 text-[#13111c] font-pixel text-xs py-3">START SHIFT</button>
           <button id="ecCashBtn" type="button" class="hidden pixel-btn flex-1 bg-amber-300 text-[#13111c] font-pixel text-xs py-3">CLOCK OUT</button>
@@ -596,8 +1010,10 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <div class="flex items-center gap-1.5">
             <input id="mwBetInput" type="number" min="10" step="10" value="100" class="pixel-input w-28 px-3 py-3 font-silk text-sm font-bold" />
-            <button type="button" data-mw-bet="100" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-3">100</button>
-            <button type="button" data-mw-bet="300" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[9px] font-bold px-2 py-3">300</button>
+            <button type="button" data-mw-bet="50" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-3">50</button>
+            <button type="button" data-mw-bet="150" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-3">150</button>
+            <button type="button" data-mw-bet="350" class="mw-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-3">350</button>
+            <button type="button" data-mw-bet="max" class="mw-bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-3">MAX</button>
           </div>
           <button id="mwStartBtn" type="button" class="pixel-btn flex-1 bg-amber-300 text-[#13111c] font-pixel text-xs py-3">START COOKING</button>
           <button id="mwCashoutBtn" type="button" class="hidden pixel-btn flex-1 bg-lime-400 text-[#13111c] font-pixel text-xs py-3">PULL IT OUT!</button>
@@ -637,9 +1053,13 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <span class="font-silk text-[10px] text-amber-200">WAGER:</span>
             <input id="plinkoBetInput" type="number" min="10" step="10" value="100" class="pixel-input w-24 px-2.5 py-2.5 font-silk text-xs font-bold" />
+            <button type="button" data-md-bet="50" class="md-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2.5">50</button>
+            <button type="button" data-md-bet="150" class="md-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2.5">150</button>
+            <button type="button" data-md-bet="350" class="md-bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2.5">350</button>
+            <button type="button" data-md-bet="max" class="md-bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-2.5">MAX</button>
           </div>
           <button id="mdStartBtn" type="button" class="pixel-btn flex-1 bg-pink-300 text-[#13111c] font-pixel text-xs py-3">ENTER FRIDGE</button>
           <button id="mdCashBtn" type="button" class="hidden pixel-btn flex-1 bg-lime-400 text-[#13111c] font-pixel text-xs py-3">ESCAPE &amp; BANK</button>
@@ -648,64 +1068,6 @@
     </section>
 
   </main>
-
-  <!-- ==================== STANDALONE DUMPSTER DIVE MODAL ==================== -->
-  <div id="dumpsterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/88">
-    <div class="pixel-box w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden border-emerald-300">
-      <div class="px-5 py-3.5 border-b-4 border-[#3f3959] flex items-center justify-between gap-2">
-        <div>
-          <h2 class="font-pixel text-sm sm:text-base text-emerald-300">🗑 ALLEY DUMPSTER DIVE</h2>
-          <p class="text-xs text-slate-300 mt-1">Balance: <strong id="dumpsterCreditsLabel" class="text-lime-300 font-silk">0 CR</strong> · Higher bets = better odds!</p>
-        </div>
-        <button id="closeDumpsterBtn" class="pixel-btn bg-rose-400 text-[#13111c] font-silk text-xs font-bold px-2.5 py-1">X</button>
-      </div>
-
-      <div class="p-4 overflow-y-auto scroll-thin space-y-3.5">
-        <!-- Animated Pixel Cutscene Canvas -->
-        <div class="relative border-4 border-[#e9e4d5] bg-[#0a0c16] overflow-hidden shadow-[0_6px_0_rgba(0,0,0,0.6)]">
-          <canvas id="dumpsterCanvas" width="320" height="148" class="w-full h-auto block" style="image-rendering: pixelated;"></canvas>
-          <div id="cutsceneCaption" class="absolute bottom-2 left-2 right-2 bg-black/80 border-2 border-emerald-300/70 px-3 py-1.5 font-silk text-[10px] sm:text-xs text-lime-200 text-center">
-            CHOOSE YOUR WAGER &amp; HIT DIVE IN!
-          </div>
-          <button id="skipCutsceneBtn" type="button" class="hidden absolute top-2 right-2 pixel-btn bg-amber-300 text-[#13111c] font-silk text-[9px] font-bold px-2 py-1">SKIP ▸▸</button>
-        </div>
-
-        <!-- Result Reveal Banner -->
-        <div id="dumpsterResultBox" class="hidden text-center p-3 border-2 border-[#6c648e] bg-[#120f1e] space-y-1.5"></div>
-
-        <!-- Wager Controls -->
-        <div class="pixel-box-soft p-3.5 space-y-3 border-emerald-400/70">
-          <div class="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
-            <div class="flex items-center gap-1.5 flex-1">
-              <input id="dumpsterBetInput" type="number" min="10" step="10" value="100" class="pixel-input flex-1 px-3 py-2 font-silk text-sm font-bold" aria-label="Dumpster dive wager" />
-              <span class="font-silk text-xs text-amber-300 font-bold">CR</span>
-            </div>
-            <div class="flex gap-1.5">
-              <button type="button" data-bet="50" class="bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2">50</button>
-              <button type="button" data-bet="150" class="bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2">150</button>
-              <button type="button" data-bet="350" class="bet-preset pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-2.5 py-2">350</button>
-              <button type="button" data-bet="max" class="bet-preset pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-2">MAX</button>
-            </div>
-            <button id="dumpsterDiveBtn" type="button" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-xs font-bold px-5 py-2.5 whitespace-nowrap">DIVE IN!</button>
-          </div>
-
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-silk text-[10px] text-slate-300">Pick a bigger bet to boost your luck!</span>
-            <button id="toggleOddsBtn" type="button" class="pixel-btn bg-sky-300 text-[#13111c] font-silk text-[10px] font-bold px-3 py-1.5">SHOW ODDS</button>
-          </div>
-
-          <!-- Live Odds Panel -->
-          <div id="dumpsterOddsPanel" class="hidden bg-[#0e0c16] border-2 border-sky-300/70 p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="font-silk text-[10px] font-bold text-sky-300">LIVE ODDS FOR <span id="oddsBetLabel">100</span> CR</span>
-              <span id="oddsLuckTier" class="font-silk text-[10px] text-lime-300 font-bold">LUCK BOOST: +0%</span>
-            </div>
-            <div id="dumpsterOddsRows" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 font-silk text-[10px]"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ==================== INTERACTIVE TUTORIAL MODAL ==================== -->
   <div id="tutorialModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/88 safe-modal">
@@ -782,46 +1144,46 @@
           <div class="pixel-box-soft p-3 flex flex-col gap-2 border-sky-300">
             <div class="flex items-center justify-between gap-1">
               <span class="font-silk text-[10px] font-bold text-sky-300">PANTRY</span>
-              <span class="font-silk text-[10px] font-bold text-amber-300">150</span>
+              <span class="font-silk text-[10px] font-bold text-amber-300">1.5K</span>
             </div>
             <button type="button" data-odds="pantry" class="crate-odds-btn pixel-btn bg-[#27213d] text-sky-200 font-silk text-[9px] font-bold py-1">SHOW ODDS</button>
-            <button data-crate="pantry" class="open-crate-btn pixel-btn mt-auto bg-sky-300 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 150</button>
+            <button data-crate="pantry" class="open-crate-btn pixel-btn mt-auto bg-sky-300 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 1.5K</button>
           </div>
 
           <div class="pixel-box-soft p-3 flex flex-col gap-2 border-purple-400">
             <div class="flex items-center justify-between gap-1">
               <span class="font-silk text-[10px] font-bold text-purple-300">FREEZER</span>
-              <span class="font-silk text-[10px] font-bold text-amber-300">350</span>
+              <span class="font-silk text-[10px] font-bold text-amber-300">3.5K</span>
             </div>
             <button type="button" data-odds="freezer" class="crate-odds-btn pixel-btn bg-[#27213d] text-purple-200 font-silk text-[9px] font-bold py-1">SHOW ODDS</button>
-            <button data-crate="freezer" class="open-crate-btn pixel-btn mt-auto bg-purple-400 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 350</button>
+            <button data-crate="freezer" class="open-crate-btn pixel-btn mt-auto bg-purple-400 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 3.5K</button>
           </div>
 
           <div class="pixel-box-soft p-3 flex flex-col gap-2 border-amber-400">
             <div class="flex items-center justify-between gap-1">
               <span class="font-silk text-[10px] font-bold text-amber-300">CAPSULE</span>
-              <span class="font-silk text-[10px] font-bold text-amber-300">700</span>
+              <span class="font-silk text-[10px] font-bold text-amber-300">7K</span>
             </div>
             <button type="button" data-odds="capsule" class="crate-odds-btn pixel-btn bg-[#27213d] text-amber-200 font-silk text-[9px] font-bold py-1">SHOW ODDS</button>
-            <button data-crate="capsule" class="open-crate-btn pixel-btn mt-auto bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 700</button>
+            <button data-crate="capsule" class="open-crate-btn pixel-btn mt-auto bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 7K</button>
           </div>
 
           <div class="pixel-box-soft p-3 flex flex-col gap-2 border-rose-500 rarity-mythic">
             <div class="flex items-center justify-between gap-1">
               <span class="font-silk text-[10px] font-bold text-rose-200">BIOHAZARD</span>
-              <span class="font-silk text-[10px] font-bold text-amber-200">1200</span>
+              <span class="font-silk text-[10px] font-bold text-amber-200">12K</span>
             </div>
             <button type="button" data-odds="biohazard" class="crate-odds-btn pixel-btn bg-[#2b0916] text-rose-200 font-silk text-[9px] font-bold py-1">SHOW ODDS</button>
-            <button data-crate="biohazard" class="open-crate-btn pixel-btn mt-auto bg-rose-400 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 1.2K</button>
+            <button data-crate="biohazard" class="open-crate-btn pixel-btn mt-auto bg-rose-400 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 12K</button>
           </div>
 
           <div class="pixel-box-soft p-3 flex flex-col gap-2 border-teal-400 rarity-relic">
             <div class="flex items-center justify-between gap-1">
               <span class="font-silk text-[10px] font-bold text-teal-200">ANCIENT</span>
-              <span class="font-silk text-[10px] font-bold text-amber-200">2500</span>
+              <span class="font-silk text-[10px] font-bold text-amber-200">25K</span>
             </div>
             <button type="button" data-odds="ancient" class="crate-odds-btn pixel-btn bg-[#06282e] text-teal-200 font-silk text-[9px] font-bold py-1">SHOW ODDS</button>
-            <button data-crate="ancient" class="open-crate-btn pixel-btn mt-auto bg-teal-300 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 2.5K</button>
+            <button data-crate="ancient" class="open-crate-btn pixel-btn mt-auto bg-teal-300 text-[#13111c] font-silk text-[10px] font-bold py-2">OPEN 25K</button>
           </div>
         </div>
 
@@ -829,7 +1191,7 @@
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="font-silk text-xs font-bold text-lime-300 uppercase">YOUR SKIN LOCKER</h3>
-            <span id="lockerCountLabel" class="font-silk text-[11px] text-slate-300">1 / 16 UNLOCKED</span>
+            <span id="lockerCountLabel" class="font-silk text-[11px] text-slate-300">1 / 35 UNLOCKED</span>
           </div>
           <div id="skinGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
         </div>
@@ -857,10 +1219,10 @@
             <span class="font-bold text-blue-600">G</span> SIGN IN WITH GOOGLE
           </button>
           <div id="googleSetupGuide" class="text-[11px] text-slate-300 text-left bg-[#0e0c16] border-2 border-[#4d4669] p-3 space-y-2 max-w-lg mx-auto">
-            <div class="font-silk text-[10px] text-sky-300">REAL GMAIL SIGN-IN SETUP (FOR EXPIREDTRIVIA.NETLIFY.APP):</div>
+            <div class="font-silk text-[10px] text-sky-300">REAL GMAIL SIGN-IN SETUP (FOR EXPIREDTRIVIA.GITHUB.IO):</div>
             <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300">
               <li>Create a free Web OAuth 2.0 Client ID in Google Cloud Console.</li>
-              <li>Add <code class="text-lime-300">https://expiredtrivia.netlify.app</code> to Authorized JS origins.</li>
+              <li>Add <code class="text-lime-300">https://expiredtrivia.github.io</code> to Authorized JS origins.</li>
               <li>Paste your Client ID below (or in <code class="text-amber-300">GOOGLE_CLIENT_ID</code> in the file):</li>
             </ol>
             <div class="flex gap-2 pt-1">
@@ -954,7 +1316,7 @@
       <div class="px-5 py-4 border-b-4 border-[#3f3959] flex items-center justify-between gap-2">
         <div>
           <h2 class="font-pixel text-sm text-lime-300">FULL ANSWER ARCHIVE</h2>
-          <p class="text-xs text-slate-300 mt-1">Search all 108+ questions &amp; answers, or import/export JSON.</p>
+          <p class="text-xs text-slate-300 mt-1">Search all 132+ questions &amp; answers, or import/export JSON.</p>
         </div>
         <button id="closeDbBtn" class="pixel-btn bg-rose-400 text-[#13111c] font-silk text-xs font-bold px-2.5 py-1">X</button>
       </div>
@@ -1254,6 +1616,74 @@
   <!-- Toast -->
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200 pixel-box-soft border-lime-300 text-lime-200 font-silk text-xs px-4 py-2.5"></div>
 
+  <!-- ==================== MY PANTRY CUSTOMIZATION MODAL (V33) ==================== -->
+  <div id="pantryModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85">
+    <div class="pixel-box w-full max-w-3xl max-h-[92vh] flex flex-col border-amber-300">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 border-b-4 border-[#13111c] bg-[#2a2140]">
+        <div>
+          <h2 class="font-pixel text-xs sm:text-sm text-amber-300">🧊 MY PANTRY</h2>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span id="pantryFlexRank" class="font-silk text-[9px] font-bold px-1.5 py-0.5 bg-[#13111c] text-lime-300 border border-lime-400/70">EMPTY FRIDGE</span>
+            <span id="pantryValueLabel" class="font-silk text-[9px] text-amber-200">VALUE: 0 CR</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="pantryCreditsLabel" class="font-silk text-[10px] font-bold text-lime-300 bg-[#13111c] border-2 border-lime-400 px-2 py-1">0 CR</span>
+          <button id="closePantryBtn" type="button" class="pixel-btn bg-rose-400 text-[#13111c] font-silk text-xs font-bold px-2.5 py-1">X</button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 bg-[#191529]">
+        <!-- Living 2-Shelf Display Room -->
+        <div id="pantryRoomBox" class="pantry-room pantry-theme-midnight p-3.5 sm:p-4 space-y-3">
+          <div class="pantry-light-beam"></div>
+          <div id="pantryParticles" class="absolute inset-0 pointer-events-none"></div>
+
+          <div class="relative z-10 flex items-center justify-between gap-2 font-silk text-[10px] text-amber-200">
+            <div class="flex items-center gap-2">
+              <div id="pantryMascotSlot" class="pantry-mascot-bob w-10 h-10 flex items-center justify-center bg-[#13111c]/50 border-2 border-white/20"></div>
+              <div class="leading-tight">
+                <div id="pantryThemeBadge" class="text-white font-bold">MIDNIGHT FRIDGE</div>
+                <div id="pantryPlacedCount" class="text-[9px] text-slate-300">0 / 6 PLACED</div>
+              </div>
+            </div>
+            <button id="pantryEditToggleBtn" type="button" class="pixel-btn bg-[#2b2542] text-amber-200 font-silk text-[9px] font-bold px-2.5 py-1.5">✎ EDIT: OFF</button>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-3 gap-3 pt-1">
+            <div class="pantry-slot" data-slot="0"></div>
+            <div class="pantry-slot" data-slot="1"></div>
+            <div class="pantry-slot" data-slot="2"></div>
+          </div>
+          <div class="relative z-10 pantry-shelf-board"></div>
+          <div class="relative z-10 grid grid-cols-3 gap-3 pt-1">
+            <div class="pantry-slot" data-slot="3"></div>
+            <div class="pantry-slot" data-slot="4"></div>
+            <div class="pantry-slot" data-slot="5"></div>
+          </div>
+          <div class="relative z-10 pantry-shelf-board"></div>
+          <div class="relative z-10 text-center font-silk text-[8px] text-slate-300/80">
+            TAP PROPS TO POKE THEM · TURN ON EDIT TO CLEAR SLOTS
+          </div>
+        </div>
+
+        <!-- Tabs: Props vs Themes -->
+        <div class="flex items-center gap-2">
+          <button id="pantryTabPropsBtn" type="button" class="pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2">PROPS (14)</button>
+          <button id="pantryTabThemesBtn" type="button" class="pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold px-3.5 py-2">THEMES (5)</button>
+          <span id="pantryOwnedCount" class="ml-auto font-silk text-[10px] text-slate-300">0 / 14 OWNED</span>
+        </div>
+
+        <!-- Props Shop Grid -->
+        <div id="pantryShopGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"></div>
+
+        <!-- Themes Shop Grid -->
+        <div id="pantryThemesGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+
   <script>
     // =========================================================================
     // GOOGLE OAUTH CONFIG HOOK (paste your Client ID when hosting live!)
@@ -1329,13 +1759,13 @@
     ];
 
     const CRATE_CONFIG = {
-      pantry:    { name: 'Pantry Crate',    cost: 150,  weights: { common: 60, rare: 26, epic: 9,  legendary: 4,  mythic: 0.8, relic: 0.2 } },
-      freezer:   { name: 'Freezer Crate',   cost: 350,  weights: { common: 25, rare: 38, epic: 23, legendary: 10, mythic: 3,   relic: 1 } },
-      capsule:   { name: 'Time Capsule',    cost: 700,  weights: { common: 0,  rare: 30, epic: 36, legendary: 22, mythic: 9,   relic: 3 } },
-      biohazard: { name: 'Biohazard Vault', cost: 1200, weights: { common: 0,  rare: 12, epic: 33, legendary: 34, mythic: 16,  relic: 5 } },
-      ancient:   { name: 'Ancient Freezer', cost: 2500, weights: { common: 0,  rare: 0,  epic: 20, legendary: 35, mythic: 30,  relic: 15 } },
+      pantry:    { name: 'Pantry Crate',    cost: 1500,  weights: { common: 60, rare: 26, epic: 9,  legendary: 4,  mythic: 0.8, relic: 0.2 } },
+      freezer:   { name: 'Freezer Crate',   cost: 3500,  weights: { common: 25, rare: 38, epic: 23, legendary: 10, mythic: 3,   relic: 1 } },
+      capsule:   { name: 'Time Capsule',    cost: 7000,  weights: { common: 0,  rare: 30, epic: 36, legendary: 22, mythic: 9,   relic: 3 } },
+      biohazard: { name: 'Biohazard Vault', cost: 12000, weights: { common: 0,  rare: 12, epic: 33, legendary: 34, mythic: 16,  relic: 5 } },
+      ancient:   { name: 'Ancient Freezer', cost: 25000, weights: { common: 0,  rare: 0,  epic: 20, legendary: 35, mythic: 30,  relic: 15 } },
     };
-    const DUP_REFUND = { common: 50, rare: 100, epic: 180, legendary: 320, mythic: 600, relic: 1000, starter: 250 };
+    const DUP_REFUND = { common: 500, rare: 1000, epic: 1800, legendary: 3200, mythic: 6000, relic: 10000, starter: 2500 };
 
     function skinSvg(skinId, sizeClass = "w-full h-full") {
       const s = SKINS.find(x => x.id === skinId) || SKINS[0];
@@ -1426,7 +1856,7 @@
     }
 
     // =========================================================================
-    // 120 CURATED PROMPTS DATABASE
+    // 132 CURATED PROMPTS DATABASE
     // =========================================================================
     const BASE_PROMPTS = [
       pack('landlocked', 'geography', 'Geography', 'Name a landlocked country', [
@@ -1796,7 +2226,19 @@
       pack("shoe-type", "misc", "Everyday", "Name a type of shoe or footwear", [["Sneakers", 10, ["trainers"]], ["Boots", 10], ["Sandals", 10], ["Flip-Flops", 10, ["thongs", "slides"]], ["Heels", 10, ["high heels", "stilettos"]], ["Loafers", 10], ["Flats", 10, ["ballet flats"]], ["Crocs", 10], ["Slippers", 10], ["Oxfords", 30], ["Derby", 60, ["derby shoes"]], ["Brogues", 30], ["Monk Strap", 85], ["Moccasins", 30], ["Espadrilles", 60], ["Wedges", 30], ["Platforms", 15], ["Clogs", 30], ["Chelsea Boots", 15], ["Combat Boots", 15], ["Cowboy Boots", 15], ["Rain Boots", 15, ["wellingtons", "wellies"]], ["Snow Boots", 15], ["Hiking Boots", 15], ["Cleats", 15, ["football boots"]], ["Running Shoes", 10], ["Skate Shoes", 15], ["Boat Shoes", 30], ["Mary Janes", 30], ["Mules", 30], ["Kitten Heels", 60], ["Pumps", 30], ["Chukka Boots", 60], ["Jodhpur Boots", 100], ["Geta", 85], ["Tabi", 85], ["Zori", 100], ["Birkenstocks", 15], ["Snowshoes", 60], ["Pointe Shoes", 60], ["Mukluks", 100], ["Saddle Shoes", 85], ["Huache", 100, ["huaraches"]]]),
       pack("toy-classic", "culture", "Culture", "Name a classic toy or playground fad", [["Lego", 10, ["legos"]], ["Barbie", 10], ["Hot Wheels", 10], ["Action Figure", 10], ["Teddy Bear", 10], ["Yo-Yo", 10, ["yoyo"]], ["Slinky", 10], ["Rubik's Cube", 10, ["rubiks cube"]], ["Frisbee", 10], ["Hula Hoop", 10], ["Play-Doh", 10], ["Nerf Gun", 10, ["nerf"]], ["Tamagotchi", 15], ["Beyblade", 15], ["Furby", 15], ["Fidget Spinner", 10], ["Slime", 10], ["Beanie Babies", 15], ["Cabbage Patch Kids", 30], ["Etch A Sketch", 15], ["Mr. Potato Head", 15], ["Easy-Bake Oven", 30], ["Lite-Brite", 60], ["View-Master", 60], ["Kaleidoscope", 30], ["Spinning Top", 15], ["Jacks", 30], ["Marbles", 15], ["Kite", 10], ["Paper Airplane", 10], ["Rocking Horse", 15], ["Pogo Stick", 30], ["Jump Rope", 10], ["Kendama", 60], ["Diabolo", 85], ["Polly Pocket", 30], ["G.I. Joe", 30], ["Transformers", 15], ["My Little Pony", 15], ["Bionicle", 60], ["Bakugan", 30], ["Silly Putty", 30], ["Magic 8-Ball", 30], ["Stretch Armstrong", 60], ["Bop It", 30], ["Furreal Friends", 85], ["Tickle Me Elmo", 60], ["Lincoln Logs", 60], ["K'NEX", 60]]),
       pack("space-object", "nature", "Science", "Name a type of space object or celestial body", [["Planet", 10], ["Star", 10], ["Moon", 10], ["Sun", 10], ["Asteroid", 10], ["Comet", 10], ["Meteor", 10], ["Meteorite", 15], ["Black Hole", 10], ["Galaxy", 10], ["Nebula", 15], ["Dwarf Planet", 15], ["Supernova", 15], ["Neutron Star", 30], ["Pulsar", 60], ["Quasar", 60], ["White Dwarf", 30], ["Red Giant", 30], ["Red Dwarf", 30], ["Brown Dwarf", 60], ["Exoplanet", 30], ["Gas Giant", 15], ["Ice Giant", 30], ["Magnetar", 85], ["Blazar", 100], ["Protostar", 85], ["Hypergiant", 85], ["Binary Star", 30], ["Star Cluster", 30], ["Globular Cluster", 60], ["Kuiper Belt Object", 60], ["Oort Cloud", 60], ["Accretion Disk", 85], ["Planetary Nebula", 60], ["Rogue Planet", 60], ["Trojan Asteroid", 85], ["Wormhole", 60], ["Event Horizon", 30], ["Dark Matter Halo", 85], ["Herbig-Haro Object", 100], ["Wolf-Rayet Star", 100], ["Thorne-Zytkow Object", 100], ["Centaur", 100]]),
-      pack("fast-food-chain", "food", "Food", "Name a fast-food or coffee chain", [["McDonald's", 10, ["mcdonalds", "maccas"]], ["KFC", 10], ["Burger King", 10], ["Subway", 10], ["Starbucks", 10], ["Wendy's", 10], ["Taco Bell", 10], ["Domino's", 10], ["Pizza Hut", 10], ["Popeyes", 15], ["Chick-fil-A", 15], ["Dunkin'", 15, ["dunkin donuts"]], ["Five Guys", 15], ["In-N-Out", 15], ["Chipotle", 15], ["Panda Express", 15], ["Shake Shack", 15], ["Sonic", 15], ["Arby's", 30], ["Dairy Queen", 15, ["dq"]], ["Krispy Kreme", 15], ["Tim Hortons", 30], ["Nando's", 15], ["Jollibee", 15], ["Marrybrown", 60], ["Tealive", 60], ["Mixue", 60], ["Chagee", 60], ["Luckin Coffee", 60], ["Costa Coffee", 30], ["Pret a Manger", 60], ["Greggs", 60], ["Culver's", 60], ["Raising Cane's", 30], ["Wingstop", 15], ["Zaxby's", 60], ["Bojangles", 60], ["White Castle", 30], ["Jack in the Box", 30], ["Carl's Jr.", 30], ["Hardee's", 60], ["Whataburger", 30], ["Del Taco", 60], ["El Pollo Loco", 60], ["A&W", 15], ["Lotteria", 85], ["MOS Burger", 85], ["Yoshinoya", 60], ["Sukiya", 85], ["CoCo Ichibanya", 85], ["Supermac's", 100], ["Hesburger", 100], ["Quick", 100]])
+      pack("fast-food-chain", "food", "Food", "Name a fast-food or coffee chain", [["McDonald's", 10, ["mcdonalds", "maccas"]], ["KFC", 10], ["Burger King", 10], ["Subway", 10], ["Starbucks", 10], ["Wendy's", 10], ["Taco Bell", 10], ["Domino's", 10], ["Pizza Hut", 10], ["Popeyes", 15], ["Chick-fil-A", 15], ["Dunkin'", 15, ["dunkin donuts"]], ["Five Guys", 15], ["In-N-Out", 15], ["Chipotle", 15], ["Panda Express", 15], ["Shake Shack", 15], ["Sonic", 15], ["Arby's", 30], ["Dairy Queen", 15, ["dq"]], ["Krispy Kreme", 15], ["Tim Hortons", 30], ["Nando's", 15], ["Jollibee", 15], ["Marrybrown", 60], ["Tealive", 60], ["Mixue", 60], ["Chagee", 60], ["Luckin Coffee", 60], ["Costa Coffee", 30], ["Pret a Manger", 60], ["Greggs", 60], ["Culver's", 60], ["Raising Cane's", 30], ["Wingstop", 15], ["Zaxby's", 60], ["Bojangles", 60], ["White Castle", 30], ["Jack in the Box", 30], ["Carl's Jr.", 30], ["Hardee's", 60], ["Whataburger", 30], ["Del Taco", 60], ["El Pollo Loco", 60], ["A&W", 15], ["Lotteria", 85], ["MOS Burger", 85], ["Yoshinoya", 60], ["Sukiya", 85], ["CoCo Ichibanya", 85], ["Supermac's", 100], ["Hesburger", 100], ["Quick", 100]]),
+      pack("movie-genre", "culture", "Culture", "Name a movie genre or subgenre", [["Action", 10], ["Comedy", 10], ["Horror", 10], ["Drama", 10], ["Sci-Fi", 10, ["science fiction"]], ["Romance", 10], ["Thriller", 10], ["Fantasy", 10], ["Mystery", 10], ["Animation", 10], ["Documentary", 10], ["Musical", 10], ["Western", 10], ["Rom-Com", 10, ["romantic comedy"]], ["Superhero", 10], ["Noir", 15, ["film noir"]], ["Slasher", 15], ["Cyberpunk", 15], ["Heist", 15], ["Disaster", 15], ["Psychological Thriller", 15], ["Mockumentary", 30], ["Found Footage", 30], ["Biopic", 15], ["Dark Comedy", 15], ["Space Opera", 30], ["Steampunk", 30], ["Dystopian", 15], ["Sports", 15], ["War", 10], ["Spy", 15, ["espionage"]], ["Martial Arts", 15], ["Kaiju", 30], ["Body Horror", 30], ["Folk Horror", 60], ["Neo-Noir", 60], ["Spaghetti Western", 60], ["Giallo", 85], ["Mumblecore", 100], ["Wuxia", 60], ["Mecha", 30], ["Isekai", 30], ["Screwball Comedy", 85], ["Tech Noir", 100]]),
+      pack("supervillain", "culture", "Culture", "Name a comic book or movie supervillain", [["Joker", 10, ["the joker"]], ["Thanos", 10], ["Darth Vader", 10], ["Voldemort", 10], ["Loki", 10], ["Magneto", 10], ["Green Goblin", 10], ["Venom", 10], ["Lex Luthor", 10], ["Doctor Octopus", 15, ["doc ock"]], ["Harley Quinn", 10], ["Bane", 15], ["Ultron", 15], ["Doctor Doom", 15], ["Red Skull", 15], ["Penguin", 15], ["Riddler", 15], ["Two-Face", 15], ["Scarecrow", 15], ["Catwoman", 15], ["Poison Ivy", 15], ["Kingpin", 15], ["Sandman", 15], ["Mysterio", 15], ["Carnage", 15], ["Galactus", 30], ["Darkseid", 30], ["Brainiac", 30], ["Deathstroke", 30], ["General Zod", 30], ["Reverse-Flash", 30], ["Kang", 30], ["Apocalypse", 30], ["Hela", 30], ["Killmonger", 15], ["Mister Sinister", 60], ["Modok", 60], ["Taskmaster", 30], ["Dormammu", 60], ["Mandarin", 60], ["Kite Man", 85], ["Polka-Dot Man", 85], ["Annihilus", 100], ["Mephisto", 60]]),
+      pack("camping-gear", "misc", "Everyday", "Name an item you pack for camping", [["Tent", 10], ["Sleeping Bag", 10], ["Flashlight", 10, ["torch"]], ["Backpack", 10], ["Water Bottle", 10], ["Matches", 10], ["Lighter", 10], ["Compass", 10], ["Map", 10], ["First Aid Kit", 10], ["Cooler", 10], ["Lantern", 10], ["Camp Chair", 10, ["folding chair"]], ["Sunscreen", 10], ["Bug Spray", 10, ["insect repellent"]], ["Rope", 10, ["paracord"]], ["Pocket Knife", 10, ["swiss army knife"]], ["Hammock", 15], ["Sleeping Pad", 15], ["Pillow", 10], ["Tarp", 15], ["Camp Stove", 15], ["Cooler Box", 15], ["Headlamp", 15], ["Whistle", 15], ["Thermos", 15], ["Mess Kit", 30], ["Canteen", 30], ["Fire Starter", 15], ["Hatchet", 30, ["axe"]], ["Multi-Tool", 15], ["Duct Tape", 15], ["Dry Bag", 30], ["Bear Spray", 60], ["Water Filter", 30], ["Stakes", 30, ["tent pegs"]], ["Carabiner", 30], ["Bivy Sack", 85], ["Trekking Poles", 30], ["Mallet", 30], ["Spork", 30], ["Jetboil", 60], ["Tinderbox", 85], ["Dutch Oven", 60]]),
+      pack("bathroom-item", "misc", "Everyday", "Name an item you find in a bathroom", [["Toothbrush", 10], ["Toothpaste", 10], ["Soap", 10], ["Shampoo", 10], ["Conditioner", 10], ["Towel", 10], ["Toilet Paper", 10], ["Mirror", 10], ["Sink", 10], ["Shower", 10], ["Bathtub", 10, ["tub"]], ["Toilet", 10], ["Comb", 10], ["Brush", 10, ["hairbrush"]], ["Razor", 10], ["Shaving Cream", 10], ["Deodorant", 10], ["Perfume", 10], ["Lotion", 10], ["Moisturizer", 15], ["Mouthwash", 10], ["Floss", 10], ["Plunger", 10], ["Bath Mat", 10], ["Scale", 15], ["Hair Dryer", 10], ["Loofah", 15], ["Sponge", 10], ["Cotton Swabs", 15, ["q-tips"]], ["Nail Clippers", 15], ["Tweezers", 15], ["Tissue Box", 10], ["Hand Wash", 10], ["Body Wash", 10], ["Shower Curtain", 10], ["Toilet Brush", 15], ["Bidet", 15], ["Bath Bomb", 15], ["Pumice Stone", 60], ["Tongue Scraper", 60], ["Robe", 15, ["bathrobe"]], ["Shower Cap", 30], ["Epsom Salt", 60], ["Washcloth", 30]]),
+      pack("ocean-creature", "nature", "Nature", "Name a creature that lives in the ocean", [["Shark", 10], ["Whale", 10], ["Dolphin", 10], ["Octopus", 10], ["Squid", 10], ["Jellyfish", 10], ["Crab", 10], ["Lobster", 10], ["Shrimp", 10, ["prawn"]], ["Starfish", 10, ["sea star"]], ["Sea Turtle", 10, ["turtle"]], ["Seahorse", 10], ["Clownfish", 10], ["Eel", 10, ["moray eel"]], ["Stingray", 10], ["Manta Ray", 15], ["Seal", 10], ["Sea Lion", 10], ["Walrus", 15], ["Narwhal", 15], ["Orca", 10, ["killer whale"]], ["Manatee", 30], ["Swordfish", 15], ["Tuna", 10], ["Salmon", 10], ["Pufferfish", 15], ["Anglerfish", 15], ["Hammerhead", 15], ["Barracuda", 30], ["Coral", 15], ["Sea Urchin", 30], ["Clam", 15], ["Oyster", 15], ["Mussel", 30], ["Scallop", 30], ["Anemone", 30], ["Barnacle", 60], ["Krill", 30], ["Plankton", 15], ["Nautilus", 60], ["Coelacanth", 85], ["Giant Squid", 30], ["Blobfish", 30], ["Dugong", 60], ["Sea Cucumber", 60], ["Vampire Squid", 85], ["Oarfish", 85], ["Axolotl", 15]]),
+      pack("winter-sport", "misc", "Sports", "Name a winter sport or snow activity", [["Skiing", 10], ["Snowboarding", 10], ["Ice Skating", 10, ["skating"]], ["Ice Hockey", 10, ["hockey"]], ["Figure Skating", 10], ["Curling", 15], ["Bobsled", 15, ["bobsleigh"]], ["Luge", 30], ["Skeleton", 30], ["Cross-Country Skiing", 30], ["Speed Skating", 15], ["Biathlon", 30], ["Sledding", 10, ["tobogganing"]], ["Snowshoeing", 30], ["Snowmobiling", 30], ["Ice Climbing", 60], ["Ice Fishing", 30], ["Snowball Fight", 15], ["Ski Jumping", 15], ["Freestyle Skiing", 30], ["Slalom", 30], ["Downhill Skiing", 15], ["Short Track", 30], ["Nordic Combined", 60], ["Bandy", 85], ["Skijoring", 100], ["Snow Polo", 85], ["Ice Yachting", 100], ["Ringette", 100], ["Synchronized Skating", 60], ["Telemark Skiing", 85], ["Snowkiting", 85], ["Ice Stock Sport", 100]]),
+      pack("pastry-sweet", "food", "Food", "Name a pastry or bakery item", [["Croissant", 10], ["Donut", 10, ["doughnut"]], ["Muffin", 10], ["Cupcake", 10], ["Cinnamon Roll", 10], ["Danish", 15], ["Eclair", 15], ["Scone", 15], ["Bagel", 10], ["Pretzel", 10], ["Brownie", 10], ["Macaron", 15], ["Meringue", 30], ["Cannoli", 30], ["Churro", 15], ["Apple Pie", 10], ["Tart", 15, ["egg tart"]], ["Turnover", 30], ["Strudel", 30], ["Baklava", 30], ["Pain au Chocolat", 15], ["Brioche", 30], ["Profiterole", 60], ["Palmier", 85], ["Madeleine", 60], ["Biscotti", 30], ["Kolache", 85], ["Puff Pastry", 15], ["Mille-Feuille", 60, ["napoleon"]], ["Kouign-Amann", 85], ["Beignet", 30], ["Sufganiyah", 85], ["Sfogliatella", 100], ["Galette", 60], ["Financier", 85], ["Canelé", 85], ["Babka", 60], ["Stollen", 85], ["Panettone", 60], ["Curry Puff", 30], ["Pineapple Bun", 60]]),
+      pack("pasta-sauce", "food", "Food", "Name a pasta sauce or pizza sauce", [["Marinara", 10, ["tomato sauce"]], ["Alfredo", 10], ["Pesto", 10], ["Bolognese", 10], ["Carbonara", 10], ["Arrabbiata", 30], ["Vodka Sauce", 15, ["alla vodka"]], ["Cheese Sauce", 10, ["mac and cheese"]], ["Garlic Butter", 15], ["Aglio e Olio", 30], ["Puttanesca", 60], ["Ragu", 30], ["Meat Sauce", 10], ["White Sauce", 10, ["bechamel"]], ["Pink Sauce", 30], ["Mushroom Sauce", 15], ["Lemon Butter", 30], ["Clam Sauce", 30], ["Truffle Cream", 30], ["Brown Butter Sage", 60], ["Cacio e Pepe", 30], ["Amatriciana", 60], ["Genovese", 85], ["Norma", 85], ["Napolitana", 30], ["Pomodoro", 30], ["Fra Diavolo", 60], ["Caponata", 85], ["Salsa Verde", 30], ["BBQ Sauce", 10], ["Buffalo Sauce", 15], ["Ranch", 15], ["Red Pesto", 60], ["Walnut Sauce", 85]]),
+      pack("famous-landmark", "geography", "Geography", "Name a famous world landmark", [["Eiffel Tower", 10], ["Statue of Liberty", 10], ["Great Wall of China", 10, ["great wall"]], ["Pyramids of Giza", 10, ["pyramids"]], ["Colosseum", 10], ["Taj Mahal", 10], ["Big Ben", 10], ["Machu Picchu", 10], ["Sydney Opera House", 10], ["Petronas Towers", 10, ["klcc"]], ["Burj Khalifa", 10], ["Christ the Redeemer", 10], ["Golden Gate Bridge", 10], ["Tower of Pisa", 10, ["leaning tower of pisa"]], ["Stonehenge", 10], ["Mount Rushmore", 10], ["Acropolis", 15, ["parthenon"]], ["Sagrada Familia", 15], ["Notre-Dame", 15], ["Petra", 15], ["Angkor Wat", 15], ["Chichen Itza", 15], ["Niagara Falls", 10], ["Grand Canyon", 10], ["Empire State Building", 10], ["Space Needle", 15], ["Brandenburg Gate", 30], ["Kremlin", 15], ["Forbidden City", 15], ["Mount Fuji", 10], ["Sphinx", 10], ["Louvre", 10], ["Buckingham Palace", 10], ["Versailles", 15], ["Tower Bridge", 10], ["Neuschwanstein Castle", 60], ["Moai", 30, ["easter island heads"]], ["Alhambra", 60], ["Hagia Sophia", 30], ["CN Tower", 15], ["Merlion", 30], ["Batu Caves", 30], ["Borobudur", 60], ["Potala Palace", 85], ["Mont-Saint-Michel", 60], ["Sigiriya", 85], ["Salar de Uyuni", 60]]),
+      pack("arcade-classic", "culture", "Culture", "Name a classic arcade game", [["Pac-Man", 10, ["pacman"]], ["Tetris", 10], ["Space Invaders", 10], ["Donkey Kong", 10], ["Street Fighter", 10, ["street fighter 2"]], ["Mortal Kombat", 10], ["Galaga", 15], ["Pong", 10], ["Asteroids", 15], ["Frogger", 15], ["Centipede", 30], ["Pinball", 10], ["Ms. Pac-Man", 15], ["Dig Dug", 30], ["Q*bert", 30], ["Joust", 60], ["Defender", 60], ["Bubble Bobble", 30], ["Metal Slug", 30], ["Tekken", 15], ["Time Crisis", 30], ["House of the Dead", 30], ["Dance Dance Revolution", 15, ["ddr"]], ["Air Hockey", 10], ["Skee-Ball", 15], ["Claw Machine", 10], ["Mario Kart Arcade", 15], ["Crazy Taxi", 15], ["Daytona USA", 60], ["OutRun", 60], ["Gauntlet", 30], ["Rampage", 30], ["Double Dragon", 30], ["Final Fight", 60], ["NBA Jam", 30], ["Dragon's Lair", 60], ["Polybius", 85], ["Tapper", 85], ["Tempest", 60], ["Missile Command", 30], ["Robotron 2084", 85], ["Zaxxon", 85], ["Berzerk", 85]]),
+      pack("musical-term", "culture", "Music", "Name a musical term or tempo marking", [["Tempo", 10], ["Beat", 10], ["Rhythm", 10], ["Melody", 10], ["Harmony", 10], ["Chord", 10], ["Scale", 10], ["Key", 10], ["Octave", 10], ["Pitch", 10], ["Solo", 10], ["Chorus", 10], ["Verse", 10], ["Bridge", 10], ["Crescendo", 15], ["Forte", 15], ["Piano", 10], ["Staccato", 30], ["Legato", 30], ["Allegro", 30], ["Andante", 30], ["Adagio", 30], ["Presto", 30], ["Vibrato", 30], ["Falsetto", 15], ["Arpeggio", 30], ["Tremolo", 60], ["Glissando", 60], ["Syncopation", 60], ["Counterpoint", 60], ["Cadence", 60], ["Fermata", 60], ["Sforzando", 85], ["Rubato", 85], ["Pizzicato", 60], ["Ostinato", 85], ["Polyphony", 85], ["Modulation", 60], ["Dissonance", 30], ["Harmonics", 30], ["Coda", 30], ["Encore", 15], ["A Cappella", 15]]),
+      pack("kitchen-appliance", "misc", "Everyday", "Name a kitchen appliance or gadget", [["Microwave", 10], ["Toaster", 10], ["Blender", 10], ["Oven", 10], ["Fridge", 10, ["refrigerator"]], ["Freezer", 10], ["Dishwasher", 10], ["Coffee Maker", 10], ["Kettle", 10, ["electric kettle"]], ["Air Fryer", 10], ["Rice Cooker", 10], ["Slow Cooker", 15, ["crockpot"]], ["Pressure Cooker", 15, ["instant pot"]], ["Food Processor", 15], ["Stand Mixer", 15, ["mixer"]], ["Hand Mixer", 15], ["Waffle Maker", 15], ["Sandwich Maker", 15, ["panini press"]], ["Juicer", 15], ["Ice Maker", 15], ["Garbage Disposal", 30], ["Range Hood", 30], ["Espresso Machine", 15], ["Grinder", 15, ["coffee grinder"]], ["Deep Fryer", 15], ["Bread Maker", 30], ["Dehydrator", 60], ["Sous Vide", 60], ["Mandoline", 60], ["Toaster Oven", 15], ["Induction Cooktop", 30], ["Warming Drawer", 85], ["Immersion Blender", 30], ["Electric Grill", 15], ["Popcorn Maker", 30], ["Pasta Maker", 30], ["Ice Cream Maker", 30], ["Vacuum Sealer", 60], ["Egg Boiler", 60], ["SodaStream", 30]])
     ];
 
     // =========================================================================
@@ -1817,9 +2259,6 @@
       friends: [],
       friendRequests: []
     };
-
-    const MAX_ARCADE_BET = 50000;
-    const OVERFLOW_CREDITS_LIMIT = 5000000000; // 5B CR — catches 10^108 compounding runs!
     const REBALANCE_RESET_CREDITS = 1000000;   // Resets overflowed accounts to a clean 1M CR
     function clampCreditsOverflow() {
       // Never wipe a player's earned credits — only protect against NaN / Infinity corruption!
@@ -1881,48 +2320,13 @@
 
     // Procedural Infinite Question Generator (creates thousands of real, accurately-scored prompts!)
     function generateInfinitePrompts(baseList, count = 3) {
-      const generated = [];
-      const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-      const tried = new Set();
-      let attempts = 0;
-
-      while (generated.length < count && attempts < 140) {
-        attempts++;
-        const src = baseList[Math.floor(Math.random() * baseList.length)];
-        const valid = src.answers.filter(a => a.score > 0);
-        if (valid.length < 10) continue;
-
-        const kind = Math.floor(Math.random() * 2); // 0: starts with, 1: ends with (no tedious letter-count rules)
-        let subset = [], promptText = '', key = '';
-
-        if (kind === 0) {
-          const ltr = letters[Math.floor(Math.random() * letters.length)];
-          key = `${src.id}-start-${ltr}`;
-          if (tried.has(key)) continue;
-          tried.add(key);
-          subset = valid.filter(a => a.name.trim().toUpperCase().startsWith(ltr));
-          promptText = `${src.prompt} that starts with "${ltr}"`;
-        } else {
-          const endings = ['A', 'E', 'I', 'O', 'N', 'R', 'S', 'T', 'Y'];
-          const ltr = endings[Math.floor(Math.random() * endings.length)];
-          key = `${src.id}-end-${ltr}`;
-          if (tried.has(key)) continue;
-          tried.add(key);
-          subset = valid.filter(a => a.name.replace(/[^a-zA-Z]/g, '').toUpperCase().endsWith(ltr));
-          promptText = `${src.prompt} that ends with "${ltr}"`;
-        }
-
-        if (subset.length >= 4) {
-          generated.push({
-            id: `gen-${key}-${Date.now()}`,
-            pack: src.pack,
-            category: `${src.category} · ∞`,
-            prompt: promptText,
-            answers: subset
-          });
-        }
-      }
-      return generated;
+      // V38: Pure open-ended prompt selection — no forced "starts with / ends with" letter rules!
+      const pool = [...baseList].sort(() => Math.random() - 0.5);
+      return pool.slice(0, count).map(src => ({
+        ...src,
+        id: `gen-${src.id}-${Date.now()}-${Math.floor(Math.random() * 999)}`,
+        category: `${src.category} · ∞`
+      }));
     }
 
     let game = {
@@ -2255,7 +2659,7 @@
       }
 
       // Step 1: Search Wikipedia for the exact entity typed (strictly disambiguated!)
-      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(queryInput)}&srlimit=5&format=json&origin=*`;
+      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(queryInput)}&srlimit=50&format=json&origin=*`;
       const sRes = await fetch(searchUrl);
       if (!sRes.ok) throw new Error('Network error');
       const sData = await sRes.json();
@@ -2306,8 +2710,8 @@
       }
 
       // Step 2: Inspect up to 3 matching articles with richer context (4 intro sentences + 40 categories)
-      const pageids = matchedHits.slice(0, 3).map(h => h.pageid).join('|');
-      const exUrl = `https://en.wikipedia.org/w/api.php?action=query&pageids=${pageids}&prop=extracts|categories|info&exintro=1&explaintext=1&exsentences=4&cllimit=40&format=json&origin=*`;
+      const pageids = matchedHits.slice(0, 15).map(h => h.pageid).join('|');
+      const exUrl = `https://en.wikipedia.org/w/api.php?action=query&pageids=${pageids}&prop=extracts|categories|info&redirects=1&exintro=1&explaintext=1&exsentences=5&cllimit=50&format=json&origin=*`;
       const eRes = await fetch(exUrl);
       const eData = await eRes.json();
       const pages = eData?.query?.pages || {};
@@ -2316,7 +2720,7 @@
       const promptTokens = norm(prompt.prompt + ' ' + prompt.category).split(' ').filter(w => w.length >= 4 && !STOP.has(w));
 
       let bestReject = '';
-      for (const hit of matchedHits.slice(0, 3)) {
+      for (const hit of matchedHits.slice(0, 15)) {
         const page = pages[hit.pageid];
         if (!page) continue;
         const extract = (page.extract || '').replace(/<[^>]+>/g, '').trim();
@@ -2382,12 +2786,53 @@
         }
 
         const firstSentence = extract.split('.')[0].slice(0, 90);
-        bestReject = `Wiki AI Judge rejected "${hit.title}" (${firstSentence}...) — doesn't match "${prompt.prompt}".`;
+        bestReject = `"${rawInput}" didn't clearly match "${prompt.prompt}".`;
       }
 
+      // V38 Disambiguation Retry: If plain search hit the wrong person/thing (e.g. Anthony Russo mobster vs director),
+      // re-search Wikipedia with a prompt keyword (e.g. "Anthony Russo director")!
+      if (promptTokens.length > 0) {
+        const hintWord = promptTokens[promptTokens.length - 1];
+        try {
+          const hRes = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(queryInput + ' ' + hintWord)}&srlimit=20&format=json&origin=*`);
+          if (hRes.ok) {
+            const hData = await hRes.json();
+            const qWords = q.split(' ').filter(w => w.length > 2);
+            const hHits = (hData?.query?.search || []).filter(h =>
+              cleanTitle(h.title).includes(q) || (qWords.length > 0 && qWords.every(w => norm(h.title + ' ' + (h.snippet || '')).includes(w)))
+            );
+            if (hHits.length > 0) {
+              const hpids = hHits.slice(0, 10).map(h => h.pageid).join('|');
+              const heRes = await fetch(`https://en.wikipedia.org/w/api.php?action=query&pageids=${hpids}&prop=extracts|categories|info&exintro=1&explaintext=1&exsentences=4&cllimit=40&format=json&origin=*`);
+              const heData = await heRes.json();
+              const hPages = heData?.query?.pages || {};
+              for (const hh of hHits.slice(0, 10)) {
+                const hp = hPages[hh.pageid];
+                if (!hp) continue;
+                const hExtract = (hp.extract || '').replace(/<[^>]+>/g, '').trim();
+                const hCats = (hp.categories || []).map(c => c.title.replace(/^Category:/i, '')).join(' | ');
+                const hComb = (hh.title + ' | ' + hExtract + ' | ' + hCats).toLowerCase();
+                const okAllow = !rule || rule.allow.some(k => hasWholePhrase(hComb, k) || (k.length >= 5 && hComb.includes(k)));
+                const hitDeny = rule && rule.deny.some(k => hasWholePhrase(hExtract.toLowerCase(), k));
+                const okTok = promptTokens.some(tok => hasWholePhrase(hComb, tok));
+                if (okAllow && !hitDeny && okTok) {
+                  const artLen = hp.length || hExtract.length * 4;
+                  const autoScore = artLen < 6000 ? 85 : artLen < 18000 ? 60 : artLen < 45000 ? 30 : 15;
+                  return {
+                    name: hh.title.replace(/\s*\([^)]*\)\s*$/, ''),
+                    score: autoScore,
+                    note: `${translatedNote}VERIFIED VIA WIKIPEDIA`,
+                    extract: hExtract.slice(0, 120)
+                  };
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      }
       return {
         rejected: true,
-        reason: bestReject || `Wiki AI Judge couldn't confirm "${rawInput}" belongs to "${prompt.prompt}".`
+        reason: bestReject || `"${rawInput}" didn't clearly match "${prompt.prompt}".`
       };
     }
 
@@ -2484,6 +2929,7 @@
       const _hmc = document.getElementById('homeCredits'); if (_hmc) { _hmc.textContent = `${formatCR(stats.credits)} CR`; _hmc.title = `${stats.credits.toLocaleString()} CR`; }
       document.getElementById('homeSkinsCount').textContent = `${stats.ownedSkins.length}/${SKINS.length}`;
       document.getElementById('homePromptCountText').textContent = all.length.toLocaleString();
+      const _sab = document.getElementById('scopeAllBtn'); if (_sab) _sab.textContent = `ALL (${all.length})`;
       document.getElementById('homeAnswerCountTop').textContent = `${totalAns.toLocaleString()}`;
       document.getElementById('homeAnswerCount').textContent = totalAns.toLocaleString();
       document.getElementById('homeBestScore').textContent = `${(stats.bestScore || 0).toLocaleString()}d`;
@@ -2606,6 +3052,8 @@
       document.getElementById('currentCreditsRun').textContent = `+${game.runCredits} CR`;
       document.getElementById('promptCategory').textContent = prompt.category;
       document.getElementById('promptText').textContent = prompt.prompt;
+      if (typeof resetInlineScannerIdle === 'function') resetInlineScannerIdle();
+      const _pc = document.getElementById('promptCard'); if (_pc) { _pc.classList.remove('prompt-pop', 'card-shake', 'card-glow-rare'); void _pc.offsetWidth; _pc.classList.add('prompt-pop'); }
       document.getElementById('retryNotice').classList.add('hidden');
       document.getElementById('verifyHint').classList.add('hidden');
       document.getElementById('feedbackPanel').classList.add('hidden');
@@ -2695,6 +3143,853 @@
       finalizeAnswer(raw, 0, null, window._lastWikiReject || `"${raw}" wasn't matched this round.`, 'miss');
     }
 
+
+    function triggerTriviaFx(score, daysGain, credGain) {
+      const card = document.getElementById('promptCard');
+      if (!card) return;
+      // Remove any leftover FX layer
+      card.querySelectorAll('.trivia-fx-layer').forEach(el => el.remove());
+
+      const layer = document.createElement('div');
+      layer.className = 'trivia-fx-layer';
+      card.appendChild(layer);
+
+      // Card reaction (glow for rare+, shake for miss)
+      card.classList.remove('card-shake', 'card-glow-rare');
+      void card.offsetWidth;
+      if (score >= 85) card.classList.add('card-glow-rare');
+      else if (score === 0) card.classList.add('card-shake');
+
+      // Floating big score popup
+      const pop = document.createElement('div');
+      pop.className = 'trivia-float-pop text-center';
+      if (score === 0) {
+        pop.innerHTML = `<div class="text-sm sm:text-base text-rose-400">SPOILED!</div><div class="text-[10px] text-rose-200 mt-1">+0d</div>`;
+      } else {
+        const col = score === 100 ? 'text-lime-300' : score === 85 ? 'text-amber-300' : score === 60 ? 'text-sky-300' : 'text-white';
+        const tag = score === 100 ? 'EXPIRED!' : score === 85 ? 'FOSSIL!' : score === 60 ? 'VINTAGE!' : `+${daysGain}d`;
+        pop.innerHTML = `<div class="text-sm sm:text-base ${col}">${tag}</div><div class="text-[10px] text-amber-300 mt-1">+${daysGain}d · +${credGain} CR</div>`;
+      }
+      layer.appendChild(pop);
+
+      // Pixel particle burst themed to EXPIRED (sparkles / tags / mold spores)
+      const count = score >= 100 ? 22 : score >= 85 ? 16 : score >= 60 ? 12 : score > 0 ? 8 : 10;
+      const palette = score === 100 ? ['#a3e635', '#facc15', '#fef08a', '#38bdf8']
+                    : score === 85  ? ['#facc15', '#fb923c', '#fef08a', '#f4f1ea']
+                    : score === 60  ? ['#38bdf8', '#a5f3fc', '#c084fc', '#f4f1ea']
+                    : score > 0     ? ['#a3e635', '#f4f1ea', '#86efac']
+                    : ['#4ade80', '#166534', '#fb7185', '#365314'];
+      const glyphs = score === 0 ? ['●', '▪', '×'] : score >= 85 ? ['★', '◆', '■', '✦'] : ['■', '◆', '●'];
+
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'trivia-pixel-bit font-silk font-bold';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const dist = (score >= 85 ? 78 : 52) + Math.random() * 88;
+        const dx = Math.round(Math.cos(angle) * dist);
+        const dy = Math.round(Math.sin(angle) * dist - (score === 0 ? -15 : 22));
+        bit.style.setProperty('--dx', `${dx}px`);
+        bit.style.setProperty('--dy', `${dy}px`);
+        bit.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 320)}deg`);
+        bit.style.setProperty('--dur', `${(0.58 + Math.random() * 0.42).toFixed(2)}s`);
+        bit.style.color = palette[i % palette.length];
+        bit.style.fontSize = `${score >= 85 ? 11 + Math.floor(Math.random() * 7) : 9 + Math.floor(Math.random() * 5)}px`;
+        bit.textContent = glyphs[i % glyphs.length];
+        layer.appendChild(bit);
+      }
+
+      // Bump score counter
+      if (score > 0) {
+        const cs = document.getElementById('currentScore');
+        if (cs) { cs.classList.remove('score-bump'); void cs.offsetWidth; cs.classList.add('score-bump'); }
+      }
+
+      setTimeout(() => { layer.remove(); }, 1150);
+    }
+
+
+    // =========================================================================
+    // V37: ZERO-SPOILER INLINE SCANNER + 7 UNIQUE RARITY REVEAL ANIMATIONS
+    // =========================================================================
+    const _scanState = {
+      mode: 'idle', // 'idle' | 'scanning' | 'hold'
+      rafId: null,
+      startTime: 0,
+      score: 10,
+      daysGain: 0,
+      credGain: 0,
+      onDone: null,
+      particles: [],
+      sfx: { scan: false, charge: false, slam: false }
+    };
+
+    const NEUTRAL_THEME = { col: '#38bdf8', accent: '#cbd5e1', bg1: '#1a1730', bg2: '#0d0b18', siren: '#64748b' };
+
+    const SCAN_TIERS = {
+      0:   { dur: 5200, label: 'SPOILED!',  sub: 'SHORT-CIRCUIT',  col: '#fb7185', accent: '#4ade80', bg1: '#2a0b14', bg2: '#12060a', siren: '#ef4444' },
+      10:  { dur: 5000, label: 'FRESH',     sub: 'CHECKOUT OK',    col: '#e2e8f0', accent: '#a3e635', bg1: '#1e293b', bg2: '#0f172a', siren: '#cbd5e1' },
+      15:  { dur: 5400, label: 'CHILLED',   sub: 'FRIDGE BREEZE',  col: '#7dd3fc', accent: '#e0f2fe', bg1: '#102840', bg2: '#081624', siren: '#38bdf8' },
+      30:  { dur: 5800, label: 'AGED',      sub: 'CELLAR DUST',    col: '#fcd34d', accent: '#d97706', bg1: '#2b1e10', bg2: '#140d06', siren: '#f59e0b' },
+      60:  { dur: 6500, label: 'VINTAGE!',  sub: 'DEEP FREEZE',    col: '#38bdf8', accent: '#a5f3fc', bg1: '#0a2544', bg2: '#041126', siren: '#38bdf8' },
+      85:  { dur: 7500, label: 'FOSSIL!!',  sub: 'RELIC VAULT',    col: '#facc15', accent: '#fb923c', bg1: '#3a2406', bg2: '#160d02', siren: '#f59e0b' },
+      100: { dur: 9000, label: 'EXPIRED!!', sub: 'VAULT BREACH!',  col: '#a3e635', accent: '#facc15', bg1: '#1b2e08', bg2: '#0b1403', siren: '#a3e635' },
+    };
+
+    function spawnScanBurst(cx, cy, count, colors, speed = 2.6, size = 4) {
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const sp = speed * (0.45 + Math.random() * 0.95);
+        _scanState.particles.push({
+          x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.1,
+          life: 1, decay: 0.013 + Math.random() * 0.018,
+          col: colors[i % colors.length], sz: size + Math.floor(Math.random() * 3)
+        });
+      }
+    }
+
+    function drawScanCarton(g, cx, cy, visual, revealed, score, wobble, now) {
+      g.save();
+      g.translate(Math.round(cx), Math.round(cy + wobble));
+      const isSpoiled = revealed && score === 0;
+
+      // Ground shadow
+      g.fillStyle = 'rgba(0,0,0,0.48)';
+      g.fillRect(-30, 38, 60, 7);
+
+      // Detailed pixel milk / mystery carton
+      g.fillStyle = '#09080f'; g.fillRect(-26, -38, 52, 78);
+      g.fillStyle = isSpoiled ? '#65a30d' : (revealed && score >= 85) ? '#fef08a' : (revealed && score === 60) ? '#e0f2fe' : '#f8fafc';
+      g.fillRect(-22, -32, 44, 14);
+      g.fillStyle = '#cbd5e1'; g.fillRect(4, -32, 18, 14);
+      // Top ridge stays NEUTRAL until reveal!
+      g.fillStyle = revealed ? visual.col : '#64748b';
+      g.fillRect(-24, -38, 48, 6);
+      g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(-22, -34, 44, 2);
+
+      // Body
+      const bodyCol = isSpoiled ? '#84cc16'
+        : (revealed && score === 100) ? '#ecfccb'
+        : (revealed && score === 85)  ? '#fef08a'
+        : (revealed && score === 60)  ? '#e0f2fe'
+        : (revealed && score === 30)  ? '#fde68a'
+        : (revealed && score === 15)  ? '#f0f9ff'
+        : '#f4f1ea';
+      const sideCol = isSpoiled ? '#4d7c0f'
+        : (revealed && score === 100) ? '#a3e635'
+        : (revealed && score === 85)  ? '#eab308'
+        : (revealed && score === 60)  ? '#7dd3fc'
+        : (revealed && score === 30)  ? '#d97706'
+        : (revealed && score === 15)  ? '#bae6fd'
+        : '#d6d3c4';
+      g.fillStyle = bodyCol; g.fillRect(-22, -18, 44, 54);
+      g.fillStyle = sideCol; g.fillRect(8, -18, 14, 54);
+
+      // Front label band + eyes
+      g.fillStyle = isSpoiled ? '#1e293b' : '#1e1b4b';
+      g.fillRect(-18, -4, 36, 24);
+      g.fillStyle = revealed ? visual.col : '#38bdf8';
+      g.fillRect(-16, -2, 32, 4);
+      g.fillStyle = isSpoiled ? '#ef4444' : '#ffffff';
+      g.fillRect(-10, 8, 5, 5);
+      g.fillRect(5, 8, 5, 5);
+      g.fillStyle = '#09080f';
+      if (isSpoiled) {
+        g.fillRect(-8, 10, 2, 2); g.fillRect(7, 10, 2, 2);
+      } else {
+        g.fillRect(-8, 9, 2, 3); g.fillRect(7, 9, 2, 3);
+      }
+
+      // Barcode stripes
+      for (let bx = -16; bx < 16; bx += 4) {
+        g.fillStyle = '#13111c';
+        g.fillRect(bx, 25, (bx % 8 === 0 ? 3 : 2), 8);
+      }
+
+      // UNIQUE post-reveal overlays per rarity!
+      if (revealed) {
+        if (score === 0) {
+          // Mold blobs & orbiting flies
+          g.fillStyle = '#166534'; g.fillRect(-20, -16, 11, 9); g.fillRect(9, 18, 11, 11);
+          g.fillStyle = '#4ade80'; g.fillRect(-18, -14, 7, 5); g.fillRect(11, 20, 7, 6);
+          const ft = now / 115;
+          for (let f = 0; f < 4; f++) {
+            const fx = Math.cos(ft + f * 1.57) * 44;
+            const fy = -16 + Math.sin(ft * 1.4 + f * 1.9) * 16;
+            g.fillStyle = '#09080f'; g.fillRect(Math.round(fx), Math.round(fy), 5, 4);
+            g.fillStyle = '#e2e8f0'; g.fillRect(Math.round(fx + 1), Math.round(fy - 2), 3, 2);
+          }
+        } else if (score === 10) {
+          // Crisp fresh check sheen
+          g.fillStyle = '#ffffff';
+          const sx = Math.floor(((now / 6) % 52) - 26);
+          g.fillRect(sx, -16, 3, 50);
+        } else if (score === 15) {
+          // Light frosty rim
+          g.fillStyle = 'rgba(224,242,254,0.85)';
+          g.fillRect(-24, -18, 5, 16); g.fillRect(19, 10, 5, 18);
+        } else if (score === 30) {
+          // Peeling vintage label corner
+          g.fillStyle = '#92400e'; g.fillRect(8, -18, 12, 10);
+          g.fillStyle = '#fcd34d'; g.fillRect(6, -16, 10, 8);
+        } else if (score === 60) {
+          // Thick crystal ice encasing
+          g.fillStyle = 'rgba(186,230,253,0.82)';
+          g.fillRect(-26, -24, 11, 14); g.fillRect(16, -12, 11, 18); g.fillRect(-24, 18, 13, 18);
+          g.fillStyle = '#ffffff'; g.fillRect(-24, -22, 4, 5); g.fillRect(19, -8, 3, 5);
+        } else if (score === 85) {
+          // Ancient fossil cracks + gold aura
+          g.fillStyle = '#78350f'; g.fillRect(-14, -16, 2, 11); g.fillRect(-12, -8, 7, 2); g.fillRect(10, 12, 2, 14);
+          g.strokeStyle = '#facc15'; g.lineWidth = 3; g.strokeRect(-28, -40, 56, 82);
+        } else if (score === 100) {
+          // Radioactive halo + tiny floating pixel crown!
+          const pulse = 0.5 + 0.5 * Math.sin(now / 80);
+          g.strokeStyle = pulse > 0.5 ? '#a3e635' : '#facc15';
+          g.lineWidth = 4;
+          g.strokeRect(-30 - pulse * 4, -42 - pulse * 4, 60 + pulse * 8, 86 + pulse * 8);
+          // Pixel crown above carton
+          g.fillStyle = '#facc15';
+          g.fillRect(-14, -52 - Math.round(pulse * 4), 28, 7);
+          g.fillRect(-14, -58 - Math.round(pulse * 4), 5, 6);
+          g.fillRect(-3, -60 - Math.round(pulse * 4), 6, 8);
+          g.fillRect(9, -58 - Math.round(pulse * 4), 5, 6);
+        }
+      }
+      g.restore();
+    }
+
+    function ensureInlineScannerLoop() {
+      if (_scanState.rafId) return;
+      const loop = (now) => {
+        const canvas = document.getElementById('expiryCutsceneCanvas');
+        const view = document.getElementById('gameView');
+        if (!canvas || !view || view.classList.contains('hidden')) {
+          _scanState.rafId = null;
+          return;
+        }
+        const g = canvas.getContext('2d');
+        g.imageSmoothingEnabled = false;
+
+        const isIdle = _scanState.mode === 'idle';
+        const isHold = _scanState.mode === 'hold';
+        const realTier = SCAN_TIERS[_scanState.score] || SCAN_TIERS[10];
+
+        // Act timeline — ZERO spoilers before act3Slam!
+        const act1End = 0.28;   // Neutral barcode scan
+        const act2End = 0.66;   // Neutral suspenseful aging chamber
+        const act3Start = 0.66; // Mechanical arm slams & reveals unique rarity FX!
+        const elapsed = now - _scanState.startTime;
+        const t = isIdle ? 0 : isHold ? 1 : Math.min(1, elapsed / realTier.dur);
+
+        const revealed = isHold || (!isIdle && t >= act3Start + 0.08);
+        const visual = (isIdle || !revealed) ? NEUTRAL_THEME : realTier;
+
+        // Shake only during mystery suspense rumble OR after reveal slam!
+        let shX = 0, shY = 0;
+        if (_scanState.mode === 'scanning') {
+          if (revealed && t < act3Start + 0.26) {
+            const mag = _scanState.score >= 85 ? 9 : _scanState.score === 0 ? 7 : _scanState.score === 60 ? 5 : 2;
+            shX = Math.round((Math.random() - 0.5) * mag * 2);
+            shY = Math.round((Math.random() - 0.5) * mag * 2);
+          } else if (t > act1End && t < act3Start) {
+            // Identical neutral rumble for ALL rarities so nothing is spoiled!
+            shX = Math.round((Math.random() - 0.5) * 2.5);
+            shY = Math.round((Math.random() - 0.5) * 2.5);
+          }
+        }
+
+        g.save();
+        g.translate(shX, shY);
+
+        // Background wall (stays NEUTRAL until reveal!)
+        const grad = g.createLinearGradient(0, 0, 0, 210);
+        grad.addColorStop(0, visual.bg1);
+        grad.addColorStop(1, visual.bg2);
+        g.fillStyle = grad;
+        g.fillRect(-10, -10, 500, 230);
+
+        g.strokeStyle = 'rgba(255,255,255,0.055)';
+        g.lineWidth = 1;
+        for (let tx = 0; tx < 480; tx += 24) { g.beginPath(); g.moveTo(tx, 0); g.lineTo(tx, 210); g.stroke(); }
+        for (let ty = 0; ty < 210; ty += 24) { g.beginPath(); g.moveTo(0, ty); g.lineTo(480, ty); g.stroke(); }
+
+        // V39: 7 COMPLETELY UNIQUE CUTSCENE WORLDS & COLOR PALETTES AFTER REVEAL!
+        if (revealed) {
+          if (_scanState.score === 0) {
+            // 0d SPOILED — Crimson & Toxic Green ALLEY DUMPSTER
+            const ag = g.createLinearGradient(0, 0, 0, 210);
+            ag.addColorStop(0, '#450a0a'); ag.addColorStop(0.65, '#1c1917'); ag.addColorStop(1, '#09090b');
+            g.fillStyle = ag; g.fillRect(0, 0, 480, 210);
+            // Brick alley pattern
+            g.fillStyle = 'rgba(239,68,68,0.09)';
+            for (let by = 24; by < 160; by += 14) {
+              const off = (by / 14) % 2 === 0 ? 0 : 14;
+              for (let bx = off; bx < 480; bx += 28) g.fillRect(bx, by, 24, 10);
+            }
+            // Flashing red siren vignette
+            if (Math.sin(now / 100) > 0) { g.fillStyle = 'rgba(239,68,68,0.16)'; g.fillRect(0, 0, 480, 210); }
+            // Animated rattling green dumpster with flipping lid
+            g.fillStyle = '#14532d'; g.fillRect(36, 106, 62, 54);
+            g.fillStyle = '#16a34a'; g.fillRect(36, 106, 62, 7);
+            const lidLift = Math.abs(Math.sin(now / 130)) * 14;
+            g.fillStyle = '#0f172a'; g.fillRect(32, 96 - lidLift, 70, 9);
+            g.fillStyle = '#4ade80'; g.fillRect(42, 120, 12, 6); g.fillRect(68, 134, 18, 6);
+            // Toxic slime puddle
+            g.fillStyle = '#4ade80'; g.fillRect(28, 158, 80, 5);
+            if (Math.random() < 0.42) {
+              _scanState.particles.push({ x: 42 + Math.random()*54, y: 112, vx: (Math.random()-0.5)*1.2, vy: -1.4-Math.random()*1.4, life: 1, decay: 0.02, col: '#4ade80', sz: 5 });
+            }
+          } else if (_scanState.score === 10) {
+            // 10d FRESH — Bright Mint & White SUPERMARKET CHECKOUT
+            const mg = g.createLinearGradient(0, 0, 0, 210);
+            mg.addColorStop(0, '#064e3b'); mg.addColorStop(1, '#022c22');
+            g.fillStyle = mg; g.fillRect(0, 0, 480, 210);
+            g.fillStyle = 'rgba(167,243,208,0.12)';
+            for (let rx = 0; rx < 480; rx += 32) g.fillRect(rx, 24, 16, 138);
+            // Animated printing checkout receipt ribbon
+            const recH = Math.min(98, 22 + ((now / 14) % 90));
+            g.fillStyle = '#f8fafc'; g.fillRect(256, 152 - recH, 36, recH);
+            g.fillStyle = '#10b981';
+            for (let ry = 158 - recH; ry < 146; ry += 10) g.fillRect(262, ry, 24, 3);
+            if (Math.random() < 0.25) {
+              _scanState.particles.push({ x: 130 + Math.random()*110, y: 140, vx: (Math.random()-0.5)*1.2, vy: -1.6, life: 1, decay: 0.025, col: '#a7f3d0', sz: 4 });
+            }
+          } else if (_scanState.score === 15) {
+            // 15d CHILLED — Frost Cyan & Glacier Blue WALK-IN COOLER
+            const cg = g.createLinearGradient(0, 0, 0, 210);
+            cg.addColorStop(0, '#0c4a6e'); cg.addColorStop(1, '#082f49');
+            g.fillStyle = cg; g.fillRect(0, 0, 480, 210);
+            // Metal cooler wire rack bars
+            g.fillStyle = 'rgba(186,230,253,0.14)';
+            for (let wy = 44; wy < 160; wy += 24) g.fillRect(0, wy, 480, 2);
+            // Gusty cold air streaks + gentle snow
+            for (let w = 0; w < 6; w++) {
+              const wx = ((now / 3.2 + w * 86) % 520) - 40;
+              g.fillStyle = 'rgba(224,242,254,0.42)';
+              g.fillRect(wx, 40 + w * 20, 56, 3);
+            }
+            if (Math.random() < 0.42) {
+              _scanState.particles.push({ x: Math.random()*300, y: 24, vx: 0.7, vy: 1.5 + Math.random(), life: 1, decay: 0.012, col: '#e0f2fe', sz: 3 });
+            }
+          } else if (_scanState.score === 30) {
+            // 30d AGED — Warm Sepia & Terracotta WINE CELLAR
+            const wg = g.createLinearGradient(0, 0, 0, 210);
+            wg.addColorStop(0, '#451a03'); wg.addColorStop(1, '#1c0f06');
+            g.fillStyle = wg; g.fillRect(0, 0, 480, 210);
+            // Wooden barrel silhouettes
+            g.fillStyle = '#78350f';
+            g.fillRect(26, 98, 44, 62); g.fillRect(244, 98, 44, 62);
+            g.fillStyle = '#1c0f06';
+            g.fillRect(26, 114, 44, 4); g.fillRect(26, 140, 44, 4);
+            g.fillRect(244, 114, 44, 4); g.fillRect(244, 140, 44, 4);
+            // Warm glowing Edison bulb cone
+            g.fillStyle = 'rgba(252,211,77,0.12)';
+            g.beginPath(); g.moveTo(185, 24); g.lineTo(75, 165); g.lineTo(295, 165); g.closePath(); g.fill();
+            if (Math.random() < 0.35) {
+              _scanState.particles.push({ x: 30 + Math.random()*260, y: 158, vx: (Math.random()-0.5)*0.6, vy: -0.9-Math.random()*0.9, life: 1, decay: 0.013, col: '#fcd34d', sz: 3 });
+            }
+          } else if (_scanState.score === 60) {
+            // 60d VINTAGE — Royal Sapphire & Diamond Ice ARCTIC ARCHIVE
+            const vg = g.createLinearGradient(0, 0, 0, 210);
+            vg.addColorStop(0, '#1e3a8a'); vg.addColorStop(0.5, '#0c4a6e'); vg.addColorStop(1, '#020617');
+            g.fillStyle = vg; g.fillRect(0, 0, 480, 210);
+            g.save();
+            g.translate(185, 112); g.rotate(now / 1100);
+            g.fillStyle = 'rgba(56,189,248,0.22)';
+            for (let r = 0; r < 10; r++) { g.rotate((Math.PI * 2) / 10); g.beginPath(); g.moveTo(0,0); g.lineTo(-12,-220); g.lineTo(12,-220); g.closePath(); g.fill(); }
+            g.restore();
+            // Thick ceiling icicles & diagonal blizzard
+            g.fillStyle = '#bae6fd';
+            for (let ic = 0; ic < 9; ic++) {
+              const ix = 8 + ic * 34; const ih = 16 + (ic % 3) * 12;
+              g.fillRect(ix, 24, 14, ih); g.fillRect(ix + 4, 24 + ih, 6, 9);
+            }
+            if (Math.random() < 0.45) {
+              _scanState.particles.push({ x: Math.random()*320, y: 24, vx: -1.4, vy: 2.2 + Math.random()*1.2, life: 1, decay: 0.013, col: '#e0f2fe', sz: 4 });
+            }
+          } else if (_scanState.score === 85) {
+            // 85d FOSSIL — Molten Gold & Obsidian ANCIENT EXCAVATION
+            const fg = g.createLinearGradient(0, 0, 0, 210);
+            fg.addColorStop(0, '#451a03'); fg.addColorStop(0.55, '#78350f'); fg.addColorStop(1, '#1c1917');
+            g.fillStyle = fg; g.fillRect(0, 0, 480, 210);
+            // Layered dig-site rock strata
+            g.fillStyle = 'rgba(251,146,60,0.14)';
+            g.fillRect(0, 62, 480, 14); g.fillRect(0, 108, 480, 18); g.fillRect(0, 142, 480, 10);
+            g.save();
+            g.translate(185, 112); g.rotate(now / 850);
+            g.fillStyle = 'rgba(250,204,21,0.22)';
+            for (let r = 0; r < 12; r++) { g.rotate((Math.PI * 2) / 12); g.beginPath(); g.moveTo(0,0); g.lineTo(-13,-230); g.lineTo(13,-230); g.closePath(); g.fill(); }
+            g.restore();
+            // Golden floor fissures
+            g.fillStyle = '#facc15';
+            g.fillRect(58, 159, 44, 4); g.fillRect(256, 159, 38, 4);
+            if (Math.random() < 0.55) {
+              _scanState.particles.push({ x: 60 + Math.random()*240, y: 158, vx: (Math.random()-0.5)*2.0, vy: -2.2-Math.random()*2.2, life: 1, decay: 0.018, col: Math.random() > 0.5 ? '#facc15' : '#fb923c', sz: 4 });
+            }
+          } else if (_scanState.score === 100) {
+            // 100d EXPIRED — Radioactive Lime, Magenta & Gold COSMIC VAULT BREACH!
+            const eg = g.createLinearGradient(0, 0, 480, 210);
+            eg.addColorStop(0, '#1a2e05'); eg.addColorStop(0.5, '#3b0764'); eg.addColorStop(1, '#09090b');
+            g.fillStyle = eg; g.fillRect(0, 0, 480, 210);
+            // Perspective neon laser floor grid
+            g.strokeStyle = 'rgba(163,230,53,0.28)'; g.lineWidth = 1;
+            for (let gx = 0; gx <= 480; gx += 40) { g.beginPath(); g.moveTo(185, 80); g.lineTo(gx, 210); g.stroke(); }
+            g.save();
+            g.translate(185, 112); g.rotate(now / 480);
+            for (let r = 0; r < 16; r++) {
+              g.rotate((Math.PI * 2) / 16);
+              g.fillStyle = r % 3 === 0 ? 'rgba(163,230,53,0.25)' : r % 3 === 1 ? 'rgba(250,204,21,0.22)' : 'rgba(232,121,249,0.2)';
+              g.beginPath(); g.moveTo(0,0); g.lineTo(-13,-240); g.lineTo(13,-240); g.closePath(); g.fill();
+            }
+            g.restore();
+            // Dual expanding shockwave rings
+            const rProg = (now / 1000) % 1;
+            g.strokeStyle = `rgba(163,230,53,${(1 - rProg) * 0.78})`; g.lineWidth = 4;
+            g.beginPath(); g.arc(185, 112, 18 + rProg * 160, 0, Math.PI * 2); g.stroke();
+            const rProg2 = ((now / 1000) + 0.5) % 1;
+            g.strokeStyle = `rgba(232,121,249,${(1 - rProg2) * 0.7})`; g.lineWidth = 3;
+            g.beginPath(); g.arc(185, 112, 18 + rProg2 * 160, 0, Math.PI * 2); g.stroke();
+            // Twin crackling ceiling lightning arcs
+            if (Math.sin(now / 55) > 0.05) {
+              g.strokeStyle = '#fef08a'; g.lineWidth = 2;
+              g.beginPath();
+              g.moveTo(118, 24); g.lineTo(134, 62); g.lineTo(122, 84); g.lineTo(156, 118);
+              g.moveTo(252, 24); g.lineTo(234, 58); g.lineTo(246, 86); g.lineTo(214, 118);
+              g.stroke();
+            }
+            if (Math.random() < 0.65) {
+              const pCols = ['#a3e635', '#facc15', '#e879f9', '#38bdf8'];
+              _scanState.particles.push({ x: 95 + Math.random()*180, y: 158, vx: (Math.random()-0.5)*2.8, vy: -2.8-Math.random()*2.8, life: 1, decay: 0.017, col: pCols[Math.floor(Math.random()*4)], sz: 4 });
+            }
+          }
+        }
+
+        // Top bar + fluorescent light + sirens (neutral blinking during scan!)
+        g.fillStyle = '#0f172a'; g.fillRect(0, 0, 480, 24);
+        g.fillStyle = '#334155'; g.fillRect(0, 22, 480, 3);
+        const flicker = Math.sin(now / 420) > -0.92 ? 1 : 0.4;
+        g.fillStyle = `rgba(248,250,252,${0.25 * flicker})`;
+        g.fillRect(110, 6, 150, 8);
+        const blink = Math.sin(now / (revealed && _scanState.score >= 85 ? 85 : 190)) > 0;
+        const sCol = (!isIdle && blink) ? (revealed ? realTier.siren : '#38bdf8') : '#475569';
+        g.fillStyle = sCol;
+        g.fillRect(12, 6, 18, 12); g.fillRect(450, 6, 18, 12);
+
+        g.fillStyle = revealed ? realTier.col : '#cbd5e1';
+        g.font = 'bold 8px "Silkscreen", monospace';
+        g.textAlign = 'center';
+        g.fillText(
+          isIdle ? 'AISLE 7 · STANDBY'
+            : revealed ? `VERDICT: ${realTier.label}`
+            : (t < act1End ? 'SCANNING BARCODE...' : 'ANALYZING AGE...'),
+          185, 16
+        );
+
+        // Conveyor belt
+        g.fillStyle = '#1e293b'; g.fillRect(0, 162, 480, 32);
+        g.fillStyle = '#475569'; g.fillRect(0, 159, 480, 4);
+        g.fillStyle = '#0f172a'; g.fillRect(0, 192, 480, 18);
+        const beltSpd = isIdle ? now / 35 : (t < act1End ? now / 11 : 0);
+        const beltOff = Math.floor(beltSpd % 24);
+        g.fillStyle = '#334155';
+        for (let bx = -24 + beltOff; bx < 500; bx += 24) g.fillRect(bx, 165, 10, 26);
+
+        g.fillStyle = isIdle ? '#38bdf8' : revealed ? realTier.col : (t < act1End ? '#ef4444' : '#38bdf8');
+        g.fillRect(128, 160, 114, 5);
+
+        // Item draw
+        const itemX = isIdle ? 185 : (t < act1End ? -40 + 225 * (1 - Math.pow(1 - Math.min(1, t / (act1End * 0.72)), 3)) : 185);
+        const wobble = isIdle ? Math.sin(now / 380) * 2.5 : (!revealed && t > act1End) ? Math.sin(now / 52) * 2.2 : 0;
+        drawScanCarton(g, itemX, 118, visual, revealed, _scanState.score, wobble, now);
+
+        // Act 1 laser scan
+        if (!isIdle && !revealed && t < act1End) {
+          if (!_scanState.sfx.scan) { _scanState.sfx.scan = true; chipTone(680, 0.08, 'square', 0.03); }
+          const lx = 185 + Math.sin(now / 62) * 48;
+          g.fillStyle = 'rgba(239,68,68,0.88)'; g.fillRect(lx, 46, 3, 114);
+          g.fillStyle = 'rgba(239,68,68,0.22)'; g.fillRect(lx - 9, 46, 21, 114);
+        }
+
+        // Act 2 NEUTRAL mystery containment chamber (zero rarity leak!)
+        if (!isIdle && t >= act1End && !revealed) {
+          if (!_scanState.sfx.charge) { _scanState.sfx.charge = true; chipTone(300, 0.22, 'sawtooth', 0.03); }
+          g.strokeStyle = '#38bdf8'; g.lineWidth = 3;
+          g.strokeRect(122, 40, 126, 120);
+          g.fillStyle = 'rgba(255,255,255,0.06)'; g.fillRect(126, 44, 14, 112);
+          if (Math.random() < 0.25) {
+            _scanState.particles.push({ x: 130 + Math.random()*110, y: 152, vx: (Math.random()-0.5)*1.2, vy: -1.5-Math.random()*2, life: 1, decay: 0.025, col: '#cbd5e1', sz: 3 });
+          }
+        }
+
+        // Act 3 Mechanical Stamp Arm SLAM (color reveals ONLY upon impact!)
+        if (!isIdle && t >= act3Start) {
+          const st = Math.min(1, (t - act3Start) / 0.12);
+          const armY = -80 + 150 * (1 - Math.pow(1 - st, 3));
+          g.fillStyle = '#64748b'; g.fillRect(171, 0, 28, Math.max(0, armY - 10));
+          g.fillStyle = '#cbd5e1'; g.fillRect(176, 0, 7, Math.max(0, armY - 10));
+          g.fillStyle = '#13111c'; g.fillRect(130, armY - 10, 110, 20);
+          g.fillStyle = revealed ? realTier.col : '#94a3b8';
+          g.fillRect(134, armY - 6, 102, 12);
+
+          if (_scanState.mode === 'scanning' && !_scanState.sfx.slam && st >= 0.95) {
+            _scanState.sfx.slam = true;
+            chipTone(_scanState.score === 0 ? 110 : _scanState.score >= 85 ? 880 : 520, 0.18, 'square', 0.05);
+            spawnScanBurst(185, 112, _scanState.score >= 100 ? 44 : _scanState.score >= 85 ? 30 : 18, [realTier.col, realTier.accent, '#ffffff'], _scanState.score >= 85 ? 4.4 : 2.9, 4);
+          }
+        }
+
+        // Right-side CRT Readout Monitor (displays ???d & ??? CR until reveal!)
+        g.fillStyle = '#09080f'; g.fillRect(306, 36, 160, 116);
+        g.strokeStyle = visual.col; g.lineWidth = 3; g.strokeRect(306, 36, 160, 116);
+        g.fillStyle = '#94a3b8'; g.font = 'bold 8px "Silkscreen", monospace';
+        g.fillText('EXPIRY MONITOR', 386, 52);
+
+        const flickerDays = Math.floor(100 + ((now * 1.7) % 899));
+        g.fillStyle = revealed ? realTier.col : '#e2e8f0';
+        g.font = 'bold 20px "Press Start 2P", monospace';
+        g.fillText(
+          isIdle ? '---'
+            : revealed ? (_scanState.score === 0 ? 'ERR!' : `${_scanState.daysGain}d`)
+            : (t < act1End ? 'SCAN' : `${flickerDays}d`),
+          386, 86
+        );
+
+        g.fillStyle = revealed ? '#fef08a' : '#38bdf8';
+        g.font = 'bold 10px "Silkscreen", monospace';
+        g.fillText(isIdle ? 'WAITING...' : revealed ? realTier.label : 'ANALYZING...', 386, 112);
+
+        g.fillStyle = '#cbd5e1'; g.font = 'bold 9px "Silkscreen", monospace';
+        g.fillText(isIdle ? 'SUBMIT TO SCAN' : revealed ? `+${_scanState.credGain} CR` : '+??? CR', 386, 134);
+
+        // Update & draw particles
+        for (let i = _scanState.particles.length - 1; i >= 0; i--) {
+          const p = _scanState.particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.life -= p.decay;
+          if (p.life <= 0) { _scanState.particles.splice(i, 1); continue; }
+          g.globalAlpha = Math.max(0, p.life);
+          g.fillStyle = p.col;
+          g.fillRect(Math.round(p.x), Math.round(p.y), p.sz, p.sz);
+        }
+        g.globalAlpha = 1;
+
+        // Subtle CRT scanlines
+        g.fillStyle = 'rgba(0,0,0,0.12)';
+        for (let sy = 0; sy < 210; sy += 4) g.fillRect(0, sy, 480, 1);
+
+        g.restore();
+
+        if (_scanState.mode === 'scanning' && elapsed >= realTier.dur) {
+          finishInlineScan();
+        }
+        _scanState.rafId = requestAnimationFrame(loop);
+      };
+      _scanState.rafId = requestAnimationFrame(loop);
+    }
+
+    function finishInlineScan() {
+      if (_scanState.mode !== 'scanning') return;
+      _scanState.mode = 'hold';
+      const skipBtn = document.getElementById('skipDiveBtn');
+      if (skipBtn) skipBtn.classList.add('hidden');
+      const stTxt = document.getElementById('scannerStatusText');
+      const cfg = SCAN_TIERS[_scanState.score] || SCAN_TIERS[10];
+      if (stTxt) stTxt.textContent = `VERDICT: ${cfg.label} (+${_scanState.daysGain}d)`;
+      const led = document.getElementById('scannerLed');
+      if (led) led.className = 'inline-block w-2 h-2 border border-[#13111c] ' + (_scanState.score === 0 ? 'bg-rose-400' : 'bg-lime-400');
+      const cb = _scanState.onDone;
+      _scanState.onDone = null;
+      if (typeof cb === 'function') cb();
+    }
+
+    function resetInlineScannerIdle() {
+      _scanState.mode = 'idle';
+      _scanState.onDone = null;
+      _scanState.particles = [];
+      const skipBtn = document.getElementById('skipDiveBtn');
+      if (skipBtn) skipBtn.classList.add('hidden');
+      const stTxt = document.getElementById('scannerStatusText');
+      if (stTxt) stTxt.textContent = 'AISLE 7 · EXPIRY SCANNER READY';
+      const led = document.getElementById('scannerLed');
+      if (led) led.className = 'inline-block w-2 h-2 bg-lime-400 border border-[#13111c]';
+      ensureInlineScannerLoop();
+    }
+
+    function playExpiryDive(score, daysGain, credGain, onDone) {
+      _scanState.mode = 'scanning';
+      _scanState.score = score;
+      _scanState.daysGain = daysGain;
+      _scanState.credGain = credGain;
+      _scanState.startTime = performance.now();
+      _scanState.particles = [];
+      _scanState.sfx = { scan: false, charge: false, slam: false };
+      _scanState.onDone = onDone;
+      const skipBtn = document.getElementById('skipDiveBtn');
+      if (skipBtn) skipBtn.classList.remove('hidden');
+      const stTxt = document.getElementById('scannerStatusText');
+      if (stTxt) stTxt.textContent = 'SCANNING... RESULT HIDDEN';
+      const led = document.getElementById('scannerLed');
+      if (led) led.className = 'inline-block w-2 h-2 bg-sky-300 border border-[#13111c]';
+      ensureInlineScannerLoop();
+    }
+
+    document.getElementById('skipDiveBtn')?.addEventListener('click', () => finishInlineScan());
+    document.getElementById('expiryCutsceneCanvas')?.addEventListener('click', () => {
+      if (_scanState.mode === 'scanning') finishInlineScan();
+    });
+
+    // =========================================================================
+    // V33: LIVING MY PANTRY (14 PROPS + 5 THEMES + MASCOT + QUIPS + FLEX RANK)
+    // =========================================================================
+    const PANTRY_PROPS = [
+      { id: 'pantry_plant',  name: 'Wilted Plant',      rarity: 'common',    cost: 25000,         quip: 'Still alive... probably.', svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="5" y="10" width="6" height="5" fill="#b45309"/><rect x="4" y="9" width="8" height="2" fill="#d97706"/><rect x="7" y="5" width="2" height="5" fill="#16a34a"/><rect x="4" y="4" width="3" height="2" fill="#4ade80"/><rect x="9" y="3" width="3" height="2" fill="#22c55e"/><rect x="6" y="2" width="3" height="2" fill="#86efac"/></svg>' },
+      { id: 'pantry_jam',    name: 'Vintage Jam',       rarity: 'common',    cost: 75000,         quip: 'Aged since 2012!',         svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="5" y="2" width="6" height="2" fill="#fbbf24"/><rect x="4" y="4" width="8" height="10" fill="#e11d48"/><rect x="5" y="6" width="6" height="4" fill="#fef3c7"/><rect x="6" y="7" width="4" height="2" fill="#9f1239"/><rect x="5" y="4" width="1" height="8" fill="#fda4af"/></svg>' },
+      { id: 'pantry_milk',   name: 'Retro Milk Crate',  rarity: 'rare',      cost: 250000,        quip: 'Best before Tuesday.',     svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="2" y="5" width="12" height="9" fill="#0284c7"/><rect x="3" y="6" width="10" height="7" fill="#0c4a6e"/><rect x="4" y="7" width="3" height="5" fill="#f8fafc"/><rect x="9" y="7" width="3" height="5" fill="#e0f2fe"/><rect x="4" y="6" width="3" height="1" fill="#ef4444"/><rect x="9" y="6" width="3" height="1" fill="#38bdf8"/></svg>' },
+      { id: 'pantry_soda',   name: 'Fizz-O-Matic Soda', rarity: 'rare',      cost: 500000,        quip: '*PSST!* Extra fizzy!',     svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="4" y="3" width="8" height="10" fill="#ec4899"/><rect x="5" y="2" width="6" height="1" fill="#e2e8f0"/><rect x="4" y="13" width="8" height="1" fill="#94a3b8"/><rect x="5" y="6" width="6" height="3" fill="#fdf2f8"/><rect x="6" y="7" width="4" height="1" fill="#0284c7"/><rect x="10" y="4" width="1" height="8" fill="#fbcfe8"/></svg>' },
+      { id: 'pantry_cheese', name: 'Aged Cheese Wheel', rarity: 'rare',      cost: 750000,        quip: 'Certified tangy.',         svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="2" y="6" width="12" height="7" fill="#facc15"/><rect x="3" y="5" width="10" height="2" fill="#fde047"/><rect x="4" y="8" width="2" height="2" fill="#ca8a04"/><rect x="10" y="9" width="2" height="2" fill="#ca8a04"/><rect x="7" y="10" width="1" height="1" fill="#a16207"/><rect x="9" y="6" width="1" height="1" fill="#eab308"/></svg>' },
+      { id: 'pantry_lamp',   name: 'Mold Glow Lamp',    rarity: 'epic',      cost: 2500000,       quip: 'Warm radioactive vibes.',  glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="5" y="12" width="6" height="2" fill="#475569"/><rect x="7" y="9" width="2" height="3" fill="#94a3b8"/><rect x="4" y="3" width="8" height="6" fill="#a3e635"/><rect x="5" y="4" width="6" height="4" fill="#ecfccb"/><rect x="6" y="5" width="2" height="2" fill="#4d7c0f"/></svg>' },
+      { id: 'pantry_ramen',  name: 'Eternal Ramen Cup', rarity: 'epic',      cost: 5000000,       quip: 'Still steaming? How?!',    svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="4" y="6" width="8" height="8" fill="#fef3c7"/><rect x="3" y="5" width="10" height="2" fill="#ef4444"/><rect x="5" y="9" width="6" height="2" fill="#f97316"/><rect x="6" y="2" width="1" height="3" fill="#e2e8f0"/><rect x="9" y="1" width="1" height="4" fill="#e2e8f0"/><rect x="4" y="13" width="8" height="1" fill="#d97706"/></svg>' },
+      { id: 'pantry_micro',  name: 'Chrome Microwave',  rarity: 'legendary', cost: 10000000,      quip: 'DON’T press 99:99.',       svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="9" fill="#cbd5e1"/><rect x="2" y="5" width="8" height="7" fill="#0f172a"/><rect x="3" y="6" width="6" height="5" fill="#1e293b"/><rect x="4" y="7" width="4" height="3" fill="#38bdf8"/><rect x="11" y="6" width="3" height="2" fill="#a3e635"/><rect x="11" y="9" width="3" height="2" fill="#64748b"/></svg>' },
+      { id: 'pantry_neon',   name: 'Neon 24H Sign',     rarity: 'legendary', cost: 50000000,      quip: 'Buzzes at 3 AM.',          glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="1" y="4" width="14" height="8" fill="#1e1b4b"/><rect x="2" y="5" width="12" height="6" fill="#f43f5e"/><rect x="3" y="6" width="10" height="4" fill="#1e1b4b"/><rect x="4" y="7" width="2" height="2" fill="#38bdf8"/><rect x="7" y="7" width="2" height="2" fill="#facc15"/><rect x="10" y="7" width="2" height="2" fill="#a3e635"/></svg>' },
+      { id: 'pantry_trophy', name: 'Freezer Trophy',    rarity: 'legendary', cost: 250000000,     quip: '#1 Expired Curator.',      glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="6" fill="#facc15"/><rect x="2" y="3" width="2" height="3" fill="#eab308"/><rect x="12" y="3" width="2" height="3" fill="#eab308"/><rect x="6" y="8" width="4" height="2" fill="#f59e0b"/><rect x="5" y="10" width="6" height="2" fill="#fde047"/><rect x="4" y="12" width="8" height="2" fill="#78350f"/></svg>' },
+      { id: 'pantry_relic',  name: '1998 Time-Can',     rarity: 'mythic',    cost: 1000000000,    quip: 'Do NOT open.',             glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="2" fill="#2dd4bf"/><rect x="4" y="4" width="8" height="9" fill="#0f766e"/><rect x="5" y="6" width="6" height="4" fill="#fef08a"/><rect x="6" y="7" width="4" height="2" fill="#0d9488"/><rect x="4" y="13" width="8" height="1" fill="#2dd4bf"/></svg>' },
+      { id: 'pantry_portal', name: 'Freezer Portal',    rarity: 'mythic',    cost: 5000000000,    quip: 'Cold wind from 2099.',     glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="3" y="2" width="10" height="12" fill="#38bdf8"/><rect x="4" y="3" width="8" height="10" fill="#1e1b4b"/><rect x="5" y="4" width="6" height="8" fill="#a855f7"/><rect x="6" y="5" width="4" height="6" fill="#2dd4bf"/><rect x="7" y="7" width="2" height="2" fill="#fef08a"/></svg>' },
+      { id: 'pantry_crown',  name: 'Expiry Crown',      rarity: 'relic',     cost: 25000000000,   quip: 'Royalty of the aisle!',    glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="2" y="9" width="12" height="4" fill="#facc15"/><rect x="2" y="5" width="3" height="4" fill="#f43f5e"/><rect x="6" y="3" width="4" height="6" fill="#38bdf8"/><rect x="11" y="5" width="3" height="4" fill="#a3e635"/><rect x="7" y="10" width="2" height="2" fill="#fef08a"/></svg>' },
+      { id: 'pantry_safe',   name: 'Infinity Vault',    rarity: 'relic',     cost: 1000000000000, quip: 'Ultimate big-CR flex.',    glow: true, svg: '<svg viewBox="0 0 16 16" class="w-10 h-10" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#facc15"/><rect x="3" y="3" width="10" height="10" fill="#451a03"/><rect x="5" y="5" width="6" height="6" fill="#fbbf24"/><rect x="7" y="7" width="2" height="2" fill="#fef08a"/><rect x="12" y="5" width="1" height="6" fill="#fef08a"/></svg>' },
+    ];
+
+    const PANTRY_THEMES = [
+      { id: 'midnight', name: 'Midnight Fridge', cost: 0,          desc: 'Classic dark indigo cool glow', dot: '#818cf8' },
+      { id: 'diner',    name: 'Retro 90s Diner', cost: 500000,     desc: 'Warm cherry-red booth vibes',   dot: '#fb7185' },
+      { id: 'bio',      name: 'Biohazard Lab',   cost: 5000000,    desc: 'Toxic radioactive lime tint',   dot: '#a3e635' },
+      { id: 'frost',    name: 'Deep Freeze',     cost: 50000000,   desc: 'Arctic blue mist & ice dust',   dot: '#38bdf8' },
+      { id: 'gold',     name: 'Golden Bunker',   cost: 1000000000, desc: 'Pure 24K vault prestige',       dot: '#facc15' },
+    ];
+
+    let _pantryTab = 'props';
+    let _pantryEditMode = false;
+
+    function ensurePantryState() {
+      if (!Array.isArray(stats.pantryOwned)) stats.pantryOwned = [];
+      if (!Array.isArray(stats.pantrySlots) || stats.pantrySlots.length !== 6) stats.pantrySlots = [null, null, null, null, null, null];
+      if (!Array.isArray(stats.pantryThemesOwned)) stats.pantryThemesOwned = ['midnight'];
+      if (!stats.pantryTheme) stats.pantryTheme = 'midnight';
+    }
+
+    function getPantryFlexRank(val) {
+      if (val >= 1e12) return 'MYTHIC VAULT LORD';
+      if (val >= 1e9)  return 'EXPIRED BILLIONAIRE';
+      if (val >= 1e8)  return 'VAULT CURATOR';
+      if (val >= 1e7)  return 'BIO-COLLECTOR';
+      if (val >= 1e6)  return 'VINTAGE HOARDER';
+      if (val > 0)     return 'MIDNIGHT SNACKER';
+      return 'EMPTY FRIDGE';
+    }
+
+    function renderPantryParticles(themeId) {
+      const box = document.getElementById('pantryParticles');
+      if (!box) return;
+      const th = PANTRY_THEMES.find(t => t.id === themeId) || PANTRY_THEMES[0];
+      box.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const left = 6 + ((i * 19) % 88);
+        const top = 14 + ((i * 23) % 72);
+        const delay = (i * 0.45).toFixed(2);
+        return `<span class="pantry-particle" style="left:${left}%; top:${top}%; background:${th.dot}; animation-delay:${delay}s;"></span>`;
+      }).join('');
+    }
+
+    function renderPantryModal() {
+      ensurePantryState();
+      const crEl = document.getElementById('pantryCreditsLabel');
+      if (crEl) crEl.textContent = `${formatCR(stats.credits || 0)} CR`;
+
+      const activeTh = PANTRY_THEMES.find(t => t.id === stats.pantryTheme) || PANTRY_THEMES[0];
+      const room = document.getElementById('pantryRoomBox');
+      if (room) room.className = `pantry-room pantry-theme-${activeTh.id} p-3.5 sm:p-4 space-y-3`;
+      const tb = document.getElementById('pantryThemeBadge');
+      if (tb) tb.textContent = activeTh.name.toUpperCase();
+      renderPantryParticles(activeTh.id);
+
+      const mSlot = document.getElementById('pantryMascotSlot');
+      if (mSlot) mSlot.innerHTML = skinSvg(stats.equippedSkin, 'w-9 h-9');
+
+      const placedIds = stats.pantrySlots.filter(Boolean);
+      const totalVal = placedIds.reduce((sum, id) => sum + ((PANTRY_PROPS.find(p => p.id === id) || {}).cost || 0), 0) + (activeTh.cost || 0);
+      const frEl = document.getElementById('pantryFlexRank');
+      if (frEl) frEl.textContent = getPantryFlexRank(totalVal);
+      const vlEl = document.getElementById('pantryValueLabel');
+      if (vlEl) vlEl.textContent = `VALUE: ${formatCR(totalVal)} CR`;
+
+      const pcEl = document.getElementById('pantryPlacedCount');
+      if (pcEl) pcEl.textContent = `${placedIds.length} / 6 PLACED`;
+      const ocEl = document.getElementById('pantryOwnedCount');
+      if (ocEl) ocEl.textContent = _pantryTab === 'props'
+        ? `${stats.pantryOwned.length} / ${PANTRY_PROPS.length} OWNED`
+        : `${stats.pantryThemesOwned.length} / ${PANTRY_THEMES.length} OWNED`;
+
+      const editBtn = document.getElementById('pantryEditToggleBtn');
+      if (editBtn) {
+        editBtn.textContent = _pantryEditMode ? '✓ EDIT: ON' : '✎ EDIT: OFF';
+        editBtn.className = `pixel-btn font-silk text-[9px] font-bold px-2.5 py-1.5 ${_pantryEditMode ? 'bg-rose-400 text-[#13111c]' : 'bg-[#2b2542] text-amber-200'}`;
+      }
+
+      document.querySelectorAll('#pantryModal .pantry-slot').forEach(slotEl => {
+        const idx = Number(slotEl.dataset.slot);
+        const propId = stats.pantrySlots[idx];
+        const prop = PANTRY_PROPS.find(p => p.id === propId);
+        if (prop) {
+          slotEl.className = `pantry-slot filled rarity-${prop.rarity}`;
+          slotEl.innerHTML = `<div class="${prop.glow ? 'pantry-glow-pulse' : ''}">${prop.svg}</div><span class="font-silk text-[8px] text-amber-100 mt-1 text-center leading-tight px-1">${prop.name}</span>${_pantryEditMode ? '<span class="font-silk text-[7px] text-rose-300 mt-0.5">[TAP CLEAR]</span>' : ''}`;
+          slotEl.title = _pantryEditMode ? 'Tap to remove from shelf' : prop.quip;
+        } else {
+          slotEl.className = 'pantry-slot';
+          slotEl.innerHTML = `<span class="font-silk text-[9px] text-slate-500">EMPTY</span>`;
+          slotEl.title = 'Empty shelf slot';
+        }
+      });
+
+      const pGrid = document.getElementById('pantryShopGrid');
+      const tGrid = document.getElementById('pantryThemesGrid');
+      const tabP = document.getElementById('pantryTabPropsBtn');
+      const tabT = document.getElementById('pantryTabThemesBtn');
+      if (pGrid && tGrid) {
+        pGrid.classList.toggle('hidden', _pantryTab !== 'props');
+        tGrid.classList.toggle('hidden', _pantryTab !== 'themes');
+        if (tabP) tabP.className = `pixel-btn font-silk text-[10px] font-bold px-3.5 py-2 ${_pantryTab === 'props' ? 'bg-amber-300 text-[#13111c]' : 'bg-[#342e4f] text-slate-200'}`;
+        if (tabT) tabT.className = `pixel-btn font-silk text-[10px] font-bold px-3.5 py-2 ${_pantryTab === 'themes' ? 'bg-amber-300 text-[#13111c]' : 'bg-[#342e4f] text-slate-200'}`;
+      }
+
+      if (pGrid && _pantryTab === 'props') {
+        pGrid.innerHTML = PANTRY_PROPS.map(p => {
+          const owned = stats.pantryOwned.includes(p.id);
+          const placedNow = stats.pantrySlots.includes(p.id);
+          const canBuy = (stats.credits || 0) >= p.cost;
+          return `
+            <div class="pixel-box-soft p-2.5 flex flex-col items-center gap-1.5 text-center rarity-${p.rarity}">
+              <span class="font-silk text-[7px] uppercase tracking-wider opacity-85">${p.rarity}</span>
+              <div class="${p.glow ? 'pantry-glow-pulse' : ''}">${p.svg}</div>
+              <div class="font-silk text-[9px] font-bold text-white leading-tight">${p.name}</div>
+              ${owned
+                ? `<button type="button" data-pantry-place="${p.id}" class="pixel-btn w-full ${placedNow ? 'bg-slate-600 text-white' : 'bg-lime-400 text-[#13111c]'} font-silk text-[9px] font-bold py-1.5 mt-auto">${placedNow ? 'PLACED' : 'PLACE'}</button>`
+                : `<button type="button" data-pantry-buy="${p.id}" class="pixel-btn w-full ${canBuy ? 'bg-amber-300 text-[#13111c]' : 'bg-[#2b2542] text-slate-400'} font-silk text-[9px] font-bold py-1.5 mt-auto">${formatCR(p.cost)}</button>`
+              }
+            </div>
+          `;
+        }).join('');
+
+        pGrid.querySelectorAll('[data-pantry-buy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = PANTRY_PROPS.find(x => x.id === btn.dataset.pantryBuy);
+            if (!p) return;
+            if ((stats.credits || 0) < p.cost) { showToast(`NEED ${formatCR(p.cost - (stats.credits || 0))} MORE CR!`); return; }
+            stats.credits -= p.cost;
+            stats.pantryOwned.push(p.id);
+            const emptyIdx = stats.pantrySlots.indexOf(null);
+            if (emptyIdx !== -1) stats.pantrySlots[emptyIdx] = p.id;
+            saveState(); refreshGlobalUI(); renderPantryModal();
+            playScoreSfx(['relic','mythic'].includes(p.rarity) ? 100 : 85);
+            showToast(`BOUGHT ${p.name.toUpperCase()}!`);
+          });
+        });
+
+        pGrid.querySelectorAll('[data-pantry-place]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.pantryPlace;
+            const cur = stats.pantrySlots.indexOf(id);
+            if (cur !== -1) stats.pantrySlots[cur] = null;
+            else {
+              const emptyIdx = stats.pantrySlots.indexOf(null);
+              if (emptyIdx === -1) { showToast('SHELF FULL! TURN ON EDIT TO CLEAR A SLOT'); return; }
+              stats.pantrySlots[emptyIdx] = id;
+            }
+            saveState(); renderPantryModal();
+          });
+        });
+      }
+
+      if (tGrid && _pantryTab === 'themes') {
+        tGrid.innerHTML = PANTRY_THEMES.map(th => {
+          const owned = stats.pantryThemesOwned.includes(th.id);
+          const active = stats.pantryTheme === th.id;
+          const canBuy = (stats.credits || 0) >= th.cost;
+          return `
+            <div class="pixel-box-soft p-3 flex flex-col gap-2 border-2" style="border-color:${th.dot}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-silk text-[10px] font-bold text-white">${th.name}</span>
+                <span class="w-4 h-4 border-2 border-[#13111c]" style="background:${th.dot}"></span>
+              </div>
+              <div class="font-silk text-[8px] text-slate-300">${th.desc}</div>
+              ${owned
+                ? `<button type="button" data-theme-equip="${th.id}" class="pixel-btn w-full ${active ? 'bg-lime-400 text-[#13111c]' : 'bg-[#342e4f] text-white'} font-silk text-[9px] font-bold py-1.5 mt-auto">${active ? '✓ EQUIPPED' : 'EQUIP THEME'}</button>`
+                : `<button type="button" data-theme-buy="${th.id}" class="pixel-btn w-full ${canBuy ? 'bg-amber-300 text-[#13111c]' : 'bg-[#2b2542] text-slate-400'} font-silk text-[9px] font-bold py-1.5 mt-auto">BUY ${formatCR(th.cost)}</button>`
+              }
+            </div>
+          `;
+        }).join('');
+
+        tGrid.querySelectorAll('[data-theme-buy]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const th = PANTRY_THEMES.find(x => x.id === btn.dataset.themeBuy);
+            if (!th) return;
+            if ((stats.credits || 0) < th.cost) { showToast(`NEED ${formatCR(th.cost - (stats.credits || 0))} MORE CR!`); return; }
+            stats.credits -= th.cost;
+            stats.pantryThemesOwned.push(th.id);
+            stats.pantryTheme = th.id;
+            saveState(); refreshGlobalUI(); renderPantryModal();
+            playScoreSfx(85);
+            showToast(`UNLOCKED ${th.name.toUpperCase()}!`);
+          });
+        });
+
+        tGrid.querySelectorAll('[data-theme-equip]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            stats.pantryTheme = btn.dataset.themeEquip;
+            saveState(); renderPantryModal();
+            chipTone(520, 0.08, 'triangle', 0.03);
+          });
+        });
+      }
+    }
+
+    document.querySelectorAll('#pantryModal .pantry-slot').forEach(slotEl => {
+      slotEl.addEventListener('click', () => {
+        ensurePantryState();
+        const idx = Number(slotEl.dataset.slot);
+        const propId = stats.pantrySlots[idx];
+        if (!propId) return;
+        if (_pantryEditMode) {
+          stats.pantrySlots[idx] = null;
+          saveState(); renderPantryModal();
+          chipTone(220, 0.08, 'square', 0.03);
+          return;
+        }
+        const prop = PANTRY_PROPS.find(p => p.id === propId);
+        if (!prop) return;
+        slotEl.classList.remove('pantry-prop-hop');
+        void slotEl.offsetWidth;
+        slotEl.classList.add('pantry-prop-hop');
+        chipTone(620, 0.07, 'triangle', 0.03);
+        slotEl.querySelectorAll('.pantry-bubble').forEach(b => b.remove());
+        const b = document.createElement('div');
+        b.className = 'pantry-bubble';
+        b.textContent = prop.quip;
+        slotEl.appendChild(b);
+        setTimeout(() => b.remove(), 1450);
+      });
+    });
+
+    document.getElementById('pantryEditToggleBtn')?.addEventListener('click', () => {
+      _pantryEditMode = !_pantryEditMode;
+      renderPantryModal();
+    });
+    document.getElementById('pantryTabPropsBtn')?.addEventListener('click', () => { _pantryTab = 'props'; renderPantryModal(); });
+    document.getElementById('pantryTabThemesBtn')?.addEventListener('click', () => { _pantryTab = 'themes'; renderPantryModal(); });
+    document.getElementById('homePantryBtn')?.addEventListener('click', () => {
+      renderPantryModal();
+      document.getElementById('pantryModal')?.classList.remove('hidden');
+    });
+    document.getElementById('closePantryBtn')?.addEventListener('click', () => {
+      document.getElementById('pantryModal')?.classList.add('hidden');
+    });
+
     function finalizeAnswer(rawInput, score, matchedName, note, source, wikiExtract = '') {
       game.locked = true;
       document.getElementById('answerInput').disabled = true;
@@ -2714,15 +4009,9 @@
 
       game.results.push({ prompt, input: rawInput || '—', matchedName: matchedName || rawInput || '—', score, credits: credGain, note, source });
 
-      updateMeter(game.totalScore);
-      document.getElementById('currentScore').textContent = `${game.totalScore.toLocaleString()}d`;
-      document.getElementById('currentCreditsRun').textContent = `+${game.runCredits} CR`;
-      const _hc = document.getElementById('headerCredits'); if (_hc) { _hc.textContent = formatCR(stats.credits); _hc.title = `${stats.credits.toLocaleString()} CR`; }
-      renderRoundBlocks(); playScoreSfx(score);
-
       const tierEl = document.getElementById('feedbackTier');
       tierEl.textContent = tier.label;
-      tierEl.className = `stamp-in font-silk text-xs font-bold uppercase px-2.5 py-1 border-2 ${tier.cls}`;
+      tierEl.className = `stamp-slam font-silk text-xs font-bold uppercase px-2.5 py-1 border-2 ${tier.cls}`;
       document.getElementById('feedbackPoints').textContent = `+${daysGain.toLocaleString()}d`;
       document.getElementById('feedbackCredits').textContent = `+${credGain} CR`;
       document.getElementById('feedbackMatchNote').textContent = note || '';
@@ -2734,8 +4023,21 @@
         return `<span class="px-2 py-0.5 border-2 ${cls}">${escapeHtml(g.name)} (${g.score * 10}d)</span>`;
       }).join('');
 
-      document.getElementById('feedbackPanel').classList.remove('hidden');
-      document.getElementById('nextBtn').focus();
+      // Keep rarity & score completely secret until the scanner stamp slams!
+      playExpiryDive(score, daysGain, credGain, () => {
+        updateMeter(game.totalScore);
+        document.getElementById('currentScore').textContent = `${game.totalScore.toLocaleString()}d`;
+        document.getElementById('currentCreditsRun').textContent = `+${game.runCredits} CR`;
+        const _hc = document.getElementById('headerCredits'); if (_hc) { _hc.textContent = formatCR(stats.credits); _hc.title = `${stats.credits.toLocaleString()} CR`; }
+        renderRoundBlocks();
+        playScoreSfx(score);
+        const _fbp = document.getElementById('feedbackPanel');
+        _fbp.classList.remove('hidden', 'feedback-pop');
+        void _fbp.offsetWidth;
+        _fbp.classList.add('feedback-pop');
+        triggerTriviaFx(score, daysGain, credGain);
+        document.getElementById('nextBtn').focus();
+      });
     }
 
     function nextRound() {
@@ -2936,11 +4238,21 @@
     let crateSpinning = false;
     function pickSkinFromCrate(crateKey) {
       const cfg = CRATE_CONFIG[crateKey];
-      const roll = Math.random() * 100;
-      let acc = 0, chosenRarity = 'common';
-      for (const [r, w] of Object.entries(cfg.weights)) {
-        acc += w;
-        if (roll <= acc) { chosenRarity = r; break; }
+      const pLeg = Number(stats.pityLeg) || 0;
+      const pMyth = Number(stats.pityMythic) || 0;
+      let chosenRarity = 'common';
+      if (pMyth >= 24) {
+        chosenRarity = Math.random() < 0.35 ? 'relic' : 'mythic';
+      } else if (pLeg >= 9) {
+        const r = Math.random();
+        chosenRarity = r < 0.12 ? 'relic' : r < 0.35 ? 'mythic' : 'legendary';
+      } else {
+        const roll = Math.random() * 100;
+        let acc = 0;
+        for (const [r, w] of Object.entries(cfg.weights)) {
+          acc += w;
+          if (roll <= acc) { chosenRarity = r; break; }
+        }
       }
       const pool = SKINS.filter(s => s.rarity === chosenRarity);
       return pool[Math.floor(Math.random() * pool.length)] || SKINS[0];
@@ -3013,11 +4325,126 @@
       }
     });
 
+
+    const CRATE_MODELS = {
+      pantry: {
+        body: `<svg viewBox="0 0 32 22" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="1" y="1" width="30" height="20" fill="#13111c"/>
+          <rect x="2" y="2" width="28" height="18" fill="#b45309"/>
+          <rect x="2" y="6" width="28" height="2" fill="#78350f"/>
+          <rect x="2" y="12" width="28" height="2" fill="#78350f"/>
+          <rect x="2" y="18" width="28" height="2" fill="#78350f"/>
+          <rect x="4" y="2" width="3" height="18" fill="#d97706"/>
+          <rect x="25" y="2" width="3" height="18" fill="#d97706"/>
+          <rect x="11" y="8" width="10" height="6" fill="#0284c7"/>
+          <rect x="12" y="9" width="8" height="4" fill="#38bdf8"/>
+          <rect x="3" y="3" width="2" height="2" fill="#cbd5e1"/>
+          <rect x="27" y="3" width="2" height="2" fill="#cbd5e1"/>
+          <rect x="3" y="17" width="2" height="2" fill="#cbd5e1"/>
+          <rect x="27" y="17" width="2" height="2" fill="#cbd5e1"/>
+        </svg>`,
+        lid: `<svg viewBox="0 0 34 8" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="0" y="1" width="34" height="7" fill="#13111c"/>
+          <rect x="1" y="2" width="32" height="5" fill="#d97706"/>
+          <rect x="1" y="2" width="32" height="2" fill="#f59e0b"/>
+          <rect x="14" y="1" width="6" height="7" fill="#38bdf8"/>
+        </svg>`
+      },
+      freezer: {
+        body: `<svg viewBox="0 0 32 22" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="1" y="1" width="30" height="20" fill="#13111c"/>
+          <rect x="2" y="2" width="28" height="18" fill="#3b0764"/>
+          <rect x="3" y="3" width="26" height="16" fill="#581c87"/>
+          <rect x="4" y="5" width="24" height="12" fill="#1e1b4b"/>
+          <rect x="6" y="7" width="20" height="2" fill="#c084fc"/>
+          <rect x="6" y="11" width="20" height="2" fill="#38bdf8"/>
+          <rect x="6" y="15" width="20" height="2" fill="#c084fc"/>
+          <rect x="1" y="8" width="3" height="6" fill="#94a3b8"/>
+          <rect x="28" y="8" width="3" height="6" fill="#94a3b8"/>
+          <rect x="10" y="2" width="3" height="5" fill="#bae6fd"/>
+          <rect x="19" y="2" width="3" height="4" fill="#e0f2fe"/>
+        </svg>`,
+        lid: `<svg viewBox="0 0 34 8" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="0" y="1" width="34" height="7" fill="#13111c"/>
+          <rect x="1" y="2" width="32" height="5" fill="#a855f7"/>
+          <rect x="2" y="2" width="30" height="2" fill="#e9d5ff"/>
+          <rect x="12" y="4" width="10" height="3" fill="#e2e8f0"/>
+        </svg>`
+      },
+      capsule: {
+        body: `<svg viewBox="0 0 32 22" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="2" y="1" width="28" height="20" fill="#13111c"/>
+          <rect x="3" y="2" width="26" height="18" fill="#78350f"/>
+          <rect x="4" y="3" width="24" height="16" fill="#b45309"/>
+          <rect x="4" y="6" width="24" height="3" fill="#facc15"/>
+          <rect x="4" y="13" width="24" height="3" fill="#facc15"/>
+          <rect x="11" y="6" width="10" height="10" fill="#13111c"/>
+          <rect x="12" y="7" width="8" height="8" fill="#0f172a"/>
+          <rect x="13" y="9" width="6" height="4" fill="#38bdf8"/>
+          <rect x="15" y="10" width="2" height="2" fill="#fef08a"/>
+          <rect x="5" y="4" width="2" height="2" fill="#fef08a"/>
+          <rect x="25" y="4" width="2" height="2" fill="#fef08a"/>
+        </svg>`,
+        lid: `<svg viewBox="0 0 34 8" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="2" y="1" width="30" height="7" fill="#13111c"/>
+          <rect x="3" y="2" width="28" height="5" fill="#f59e0b"/>
+          <rect x="5" y="2" width="24" height="2" fill="#fef08a"/>
+          <rect x="13" y="0" width="8" height="3" fill="#eab308"/>
+        </svg>`
+      },
+      biohazard: {
+        body: `<svg viewBox="0 0 32 22" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="1" y="1" width="30" height="20" fill="#13111c"/>
+          <rect x="2" y="2" width="28" height="18" fill="#18181b"/>
+          <rect x="2" y="2" width="28" height="4" fill="#facc15"/>
+          <rect x="5" y="2" width="4" height="4" fill="#18181b"/>
+          <rect x="13" y="2" width="4" height="4" fill="#18181b"/>
+          <rect x="21" y="2" width="4" height="4" fill="#18181b"/>
+          <rect x="2" y="16" width="28" height="4" fill="#facc15"/>
+          <rect x="7" y="16" width="4" height="4" fill="#18181b"/>
+          <rect x="15" y="16" width="4" height="4" fill="#18181b"/>
+          <rect x="23" y="16" width="4" height="4" fill="#18181b"/>
+          <rect x="11" y="7" width="10" height="8" fill="#4c0519"/>
+          <rect x="13" y="8" width="6" height="6" fill="#f43f5e"/>
+          <rect x="15" y="10" width="2" height="2" fill="#fef08a"/>
+        </svg>`,
+        lid: `<svg viewBox="0 0 34 8" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="0" y="1" width="34" height="7" fill="#13111c"/>
+          <rect x="1" y="2" width="32" height="5" fill="#9f1239"/>
+          <rect x="2" y="2" width="30" height="2" fill="#fb7185"/>
+          <rect x="12" y="2" width="10" height="5" fill="#facc15"/>
+          <rect x="15" y="3" width="4" height="3" fill="#13111c"/>
+        </svg>`
+      },
+      ancient: {
+        body: `<svg viewBox="0 0 32 22" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="1" y="1" width="30" height="20" fill="#13111c"/>
+          <rect x="2" y="2" width="28" height="18" fill="#134e4a"/>
+          <rect x="3" y="3" width="26" height="16" fill="#0f766e"/>
+          <rect x="3" y="3" width="4" height="16" fill="#facc15"/>
+          <rect x="25" y="3" width="4" height="16" fill="#facc15"/>
+          <rect x="9" y="6" width="14" height="10" fill="#042f2e"/>
+          <rect x="11" y="8" width="3" height="6" fill="#2dd4bf"/>
+          <rect x="15" y="7" width="2" height="8" fill="#fef08a"/>
+          <rect x="18" y="8" width="3" height="6" fill="#2dd4bf"/>
+          <rect x="1" y="9" width="2" height="4" fill="#2dd4bf"/>
+          <rect x="29" y="9" width="2" height="4" fill="#2dd4bf"/>
+        </svg>`,
+        lid: `<svg viewBox="0 0 34 8" class="w-full h-full" shape-rendering="crispEdges">
+          <rect x="0" y="1" width="34" height="7" fill="#13111c"/>
+          <rect x="1" y="2" width="32" height="5" fill="#115e59"/>
+          <rect x="2" y="2" width="30" height="2" fill="#2dd4bf"/>
+          <rect x="13" y="0" width="8" height="8" fill="#facc15"/>
+          <rect x="15" y="2" width="4" height="4" fill="#2dd4bf"/>
+        </svg>`
+      }
+    };
+
     function openCrate(crateKey) {
       if (crateSpinning) return;
       const cfg = CRATE_CONFIG[crateKey];
       if (stats.credits < cfg.cost) {
-        showToast(`NEED ${cfg.cost - stats.credits} MORE CR!`);
+        showToast(`NEED ${formatCR(cfg.cost - stats.credits)} MORE CR!`);
         chipTone(200, 0.12, 'sawtooth', 0.035);
         return;
       }
@@ -3032,34 +4459,55 @@
       const winner = pickSkinFromCrate(crateKey);
       const wrap = document.getElementById('rouletteWrap');
       const dropStage = document.getElementById('crateDropStage');
-      const svgBox = document.getElementById('crateSvgBox');
-      const burstRing = document.getElementById('crateBurstRing');
-      const stageHint = document.getElementById('crateStageHint');
       const rFrame = document.getElementById('crateRouletteFrame');
-      const laser = document.getElementById('crateLaserLine');
-      const strip = document.getElementById('rouletteStrip');
       const reveal = document.getElementById('crateRevealCard');
       const status = document.getElementById('rouletteStatus');
       const skipBtn = document.getElementById('skipCrateBtn');
 
-      const isHigh = ['epic', 'legendary', 'mythic', 'relic'].includes(winner.rarity);
+      const caseColors = {
+        pantry:    { body: '#0284c7', lid: '#38bdf8', badge: 'PANTRY CASE' },
+        freezer:   { body: '#6b21a8', lid: '#c084fc', badge: 'FREEZER CASE' },
+        capsule:   { body: '#b45309', lid: '#facc15', badge: 'TIME CAPSULE' },
+        biohazard: { body: '#9f1239', lid: '#fb7185', badge: 'BIOHAZARD VAULT' },
+        ancient:   { body: '#0f766e', lid: '#2dd4bf', badge: 'ANCIENT FREEZER' },
+      };
+      const cc = caseColors[crateKey] || caseColors.pantry;
       const rarColors = {
         common: '#60a5fa', rare: '#34d399', epic: '#c084fc',
         legendary: '#facc15', mythic: '#f43f5e', relic: '#2dd4bf'
       };
       const glowCol = rarColors[winner.rarity] || '#a3e635';
+      const isHigh = ['epic', 'legendary', 'mythic', 'relic'].includes(winner.rarity);
 
       wrap.classList.remove('hidden', 'cutscene-epic', 'cutscene-legendary', 'cutscene-mythic', 'cutscene-relic');
       reveal.classList.add('hidden');
       rFrame.classList.add('hidden');
       dropStage.classList.remove('hidden');
       skipBtn?.classList.remove('hidden');
-      burstRing.classList.add('hidden');
-      burstRing.classList.remove('burst-ring');
-      svgBox.className = 'crate-rattle';
-      svgBox.innerHTML = getCratePixelSvg(crateKey);
-      stageHint.textContent = 'BREAKING THE SEAL...';
       status.textContent = `OPENING ${cfg.name.toUpperCase()}...`;
+
+      // Render the BIG Avatar Scavenge Stage right inside #crateDropStage
+      dropStage.innerHTML = `
+        <div id="scavStage" class="scav-stage">
+          <div class="scav-floor-line"></div>
+          <div id="scavRays" class="hidden crate-cutscene-rays" style="--ray-col:${glowCol}88"></div>
+          <div id="scavAvatar" class="scav-avatar hop">${skinSvg(stats.equippedSkin, 'w-16 h-16')}</div>
+          <div id="scavCrateLid" class="scav-crate-lid">${(CRATE_MODELS[crateKey] || CRATE_MODELS.pantry).lid}</div>
+          <div id="scavCrateBody" class="scav-crate-body">${(CRATE_MODELS[crateKey] || CRATE_MODELS.pantry).body}</div>
+          <div id="scavPulledSkin" class="hidden scav-pulled-skin" style="--pull-col:${glowCol}"></div>
+          <div id="scavStageLabel" class="absolute top-2 left-2 font-silk text-[9px] font-bold text-amber-200 bg-[#13111c]/85 px-2 py-0.5 z-10">APPROACHING CASE...</div>
+        </div>
+        <div id="crateStageHint" class="font-silk text-[10px] text-slate-300 mt-2">YOUR AVATAR IS HEADING IN...</div>
+      `;
+
+      const stage = dropStage.querySelector('#scavStage');
+      const avatar = dropStage.querySelector('#scavAvatar');
+      const lid = dropStage.querySelector('#scavCrateLid');
+      const body = dropStage.querySelector('#scavCrateBody');
+      const rays = dropStage.querySelector('#scavRays');
+      const pulled = dropStage.querySelector('#scavPulledSkin');
+      const lbl = dropStage.querySelector('#scavStageLabel');
+      const hint = dropStage.querySelector('#crateStageHint');
 
       let finished = false;
       const finishReveal = () => {
@@ -3071,20 +4519,42 @@
         const isDup = stats.ownedSkins.includes(winner.id);
         let refund = 0;
         if (isDup) {
-          refund = DUP_REFUND[winner.rarity] || 50;
+          refund = DUP_REFUND[winner.rarity] || 500;
           stats.credits += refund;
         } else {
           stats.ownedSkins.push(winner.id);
-          stats.equippedSkin = winner.id;
+          // Do NOT auto-overwrite equipped skin — player chooses Keep Current or Equip New!
         }
+
+        // Real pity reset on pulling that rarity (or higher)!
+        stats.crateOpens = (Number(stats.crateOpens) || 0) + 1;
+        if (winner.rarity === 'mythic' || winner.rarity === 'relic') {
+          stats.pityMythic = 0;
+          stats.pityLeg = 0;
+        } else if (winner.rarity === 'legendary') {
+          stats.pityLeg = 0;
+          stats.pityMythic = Math.min(25, (Number(stats.pityMythic) || 0) + 1);
+        } else {
+          stats.pityLeg = Math.min(10, (Number(stats.pityLeg) || 0) + 1);
+          stats.pityMythic = Math.min(25, (Number(stats.pityMythic) || 0) + 1);
+        }
+        crateSpinning = false;
         saveState();
         refreshGlobalUI();
         renderSkinLocker();
+        if (typeof updatePityDisplay === 'function') updatePityDisplay();
 
-        dropStage.classList.add('hidden');
-        rFrame.classList.remove('hidden');
-        laser.style.background = glowCol;
-        laser.style.boxShadow = `0 0 14px ${glowCol}`;
+        // Keep avatar triumphant holding the pulled skin aloft!
+        avatar.className = 'scav-avatar triumph';
+        lid.style.opacity = '0';
+        body.classList.remove('scav-crate-rumble');
+        rays.classList.remove('hidden');
+        pulled.innerHTML = skinSvg(winner.id, 'w-16 h-16');
+        pulled.classList.remove('hidden');
+        lbl.textContent = `★ ${winner.rarity.toUpperCase()} PULL! ★`;
+        lbl.style.color = glowCol;
+        hint.textContent = '';
+
         if (isHigh) wrap.classList.add(`cutscene-${winner.rarity}`);
         burstCrateSparkles(winner.rarity);
         playScoreSfx(['relic','mythic','legendary'].includes(winner.rarity) ? 100 : winner.rarity === 'epic' ? 85 : winner.rarity === 'rare' ? 60 : 30);
@@ -3092,64 +4562,115 @@
         status.textContent = isDup
           ? 'DUPLICATE REFUNDED!'
           : (winner.rarity === 'relic' || winner.rarity === 'mythic' ? `★ ${winner.rarity.toUpperCase()} PULL!! ★` : 'NEW SKIN UNLOCKED & EQUIPPED!');
+
+        const bannerTitle = winner.rarity === 'relic' ? '★★ RELIC PULL!! ★★'
+          : winner.rarity === 'mythic' ? '★ MYTHIC PULL! ★'
+          : winner.rarity === 'legendary' ? '★ LEGENDARY PULL! ★'
+          : winner.rarity === 'epic' ? 'EPIC PULL!'
+          : isDup ? 'DUPLICATE FOUND'
+          : 'NEW SKIN!';
+
         reveal.classList.remove('hidden');
         reveal.innerHTML = `
-          <div class="inline-flex flex-col items-center gap-2 p-3.5 border-4 rarity-${winner.rarity} stamp-in">
-            ${skinSvg(winner.id, 'w-16 h-16')}
-            <div class="font-pixel text-xs">${escapeHtml(winner.name)}</div>
-            <div class="font-silk text-[10px] uppercase">${winner.rarity}${isDup ? ` · +${refund} CR REFUND` : ' · EQUIPPED!'}</div>
+          <div class="scav-announce border-4 rarity-${winner.rarity} bg-[#13111c]/95 p-3.5 text-center space-y-1.5">
+            <div class="font-pixel text-xs sm:text-sm" style="color:${glowCol}">${bannerTitle}</div>
+            <div class="font-pixel text-sm text-white">${escapeHtml(winner.name).toUpperCase()}</div>
+            <div id="crateEquipStatus" class="font-silk text-[10px] uppercase text-amber-200">
+              ${winner.rarity}${isDup ? ` · +${formatCR(refund)} CR REFUND` : ' · ADDED TO YOUR LOCKER'}
+            </div>
+            ${(!isDup && stats.equippedSkin !== winner.id) ? `
+            <div id="crateEquipChoiceRow" class="pt-1.5 flex flex-wrap items-center justify-center gap-2">
+              <button type="button" id="equipNewSkinBtn" class="pixel-btn bg-amber-300 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2">EQUIP NEW</button>
+              <button type="button" id="keepCurSkinBtn" class="pixel-btn bg-[#27213d] text-slate-200 border-slate-400 font-silk text-[10px] font-bold px-3.5 py-2">KEEP CURRENT</button>
+            </div>` : ''}
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
+              <button type="button" id="openAnotherCrateBtn" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2" ${stats.credits < cfg.cost ? 'disabled' : ''}>OPEN ANOTHER (${formatCR(cfg.cost)})</button>
+              <button type="button" id="hideCrateRevealBtn" class="pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[10px] font-bold px-3 py-2">PICK OTHER CRATE</button>
+            </div>
           </div>
         `;
         crateSpinning = false;
+        document.getElementById('equipNewSkinBtn')?.addEventListener('click', () => {
+          stats.equippedSkin = winner.id;
+          saveState(); refreshGlobalUI(); renderSkinLocker();
+          const st = document.getElementById('crateEquipStatus');
+          if (st) st.textContent = `${winner.rarity.toUpperCase()} · EQUIPPED ON YOUR AVATAR!`;
+          document.getElementById('crateEquipChoiceRow')?.remove();
+          showToast(`EQUIPPED ${winner.name.toUpperCase()}!`);
+        });
+        document.getElementById('keepCurSkinBtn')?.addEventListener('click', () => {
+          const st = document.getElementById('crateEquipStatus');
+          if (st) st.textContent = `${winner.rarity.toUpperCase()} · SAVED IN LOCKER`;
+          document.getElementById('crateEquipChoiceRow')?.remove();
+          showToast('KEPT CURRENT SKIN');
+        });
+        document.getElementById('openAnotherCrateBtn')?.addEventListener('click', () => openCrate(crateKey));
+        document.getElementById('hideCrateRevealBtn')?.addEventListener('click', () => {
+          clearCrateTimers();
+          crateSpinning = false;
+          wrap.classList.add('hidden');
+          reveal.classList.add('hidden');
+          renderSkinLocker();
+        });
       };
       _activeCrateFinish = finishReveal;
 
-      // Stage 1: Crack open rattle (650ms)
-      _crateTimers.push(setTimeout(() => chipTone(260, 0.08, 'square', 0.03), 120));
-      _crateTimers.push(setTimeout(() => chipTone(360, 0.08, 'square', 0.035), 340));
+      // Helper to toss random pixel junk out while avatar digs!
+      const tossJunk = (count) => {
+        const items = ['🥫', '🧊', '✦', '●', '🧀', '★', '◆'];
+        for (let i = 0; i < count; i++) {
+          const j = document.createElement('span');
+          j.className = 'scav-junk';
+          j.textContent = items[i % items.length];
+          j.style.setProperty('--jx', `${Math.round((Math.random() - 0.5) * 220)}px`);
+          j.style.setProperty('--jy', `${-60 - Math.round(Math.random() * 65)}px`);
+          j.style.setProperty('--jr', `${Math.round((Math.random() - 0.5) * 520)}deg`);
+          j.style.color = Math.random() > 0.5 ? '#fef08a' : glowCol;
+          stage.appendChild(j);
+          setTimeout(() => j.remove(), 900);
+        }
+      };
+
+      // ACT 1 (0ms -> 900ms): Avatar hops up to the case & pops the lid flying!
       _crateTimers.push(setTimeout(() => {
-        svgBox.className = 'crate-pop-open';
-        burstRing.style.borderColor = glowCol;
-        burstRing.classList.remove('hidden');
-        burstRing.classList.add('burst-ring');
-        stageHint.textContent = isHigh ? 'WAIT... SOMETHING GLOWS INSIDE!' : 'SPINNING THE ROULETTE!';
-        chipTone(isHigh ? 660 : 520, 0.14, 'triangle', 0.05);
-      }, 650));
+        avatar.style.left = '34%';
+        chipTone(220, 0.08, 'square', 0.03);
+      }, 120));
+      _crateTimers.push(setTimeout(() => {
+        lid.classList.add('scav-lid-fly');
+        lbl.textContent = 'CRACKING OPEN...';
+        hint.textContent = 'POPPING THE LATCH!';
+        chipTone(440, 0.12, 'triangle', 0.04);
+      }, 620));
 
-      // Stage 2: Build & launch roulette strip (1000ms)
-      const items = [];
-      for (let i = 0; i < 32; i++) items.push(SKINS[Math.floor(Math.random() * SKINS.length)]);
-      items[26] = winner;
-
-      strip.style.transition = 'none';
-      strip.style.transform = 'translateX(0px)';
-      strip.innerHTML = items.map(s => `
-        <div class="shrink-0 w-24 h-24 border-2 rarity-${s.rarity} flex flex-col items-center justify-center p-2">
-          ${skinSvg(s.id, 'w-14 h-14')}
-          <span class="font-silk text-[8px] text-center leading-tight mt-1 truncate w-full">${escapeHtml(s.name)}</span>
-        </div>
-      `).join('');
+      // ACT 2 (980ms -> 3050ms): Avatar dives INSIDE the case and scavenges wildly!
+      _crateTimers.push(setTimeout(() => {
+        avatar.className = 'scav-avatar dig';
+        body.classList.add('scav-crate-rumble');
+        lbl.textContent = 'SCAVENGING INSIDE...';
+        hint.textContent = 'DIGGING THROUGH THE STASH...';
+        tossJunk(4);
+        chipTone(180, 0.09, 'sawtooth', 0.03);
+      }, 980));
 
       _crateTimers.push(setTimeout(() => {
-        dropStage.classList.add('hidden');
-        rFrame.classList.remove('hidden');
-        laser.style.background = '#a3e635';
-        const itemW = 106;
-        const containerW = strip.parentElement.clientWidth || 320;
-        const targetX = -(26 * itemW - containerW / 2 + 48);
-        _crateTimers.push(setTimeout(() => {
-          chipTone(440, 0.06, 'square', 0.025);
-          strip.style.transition = 'transform 2.4s cubic-bezier(0.12, 0.8, 0.16, 1)';
-          strip.style.transform = `translateX(${targetX}px)`;
-        }, 30));
-        [150, 320, 520, 760, 1040, 1380, 1780, 2150].forEach((ms, i) => {
-          _crateTimers.push(setTimeout(() => chipTone(480 + i * 35, 0.03, 'square', 0.016), ms));
-        });
-      }, 1020));
+        tossJunk(5);
+        chipTone(260, 0.09, 'square', 0.032);
+      }, 1580));
 
-      // Stage 3: Dramatic pause + burst reveal (longer tease for Epic+)
-      const revealAt = isHigh ? 3780 : 3520;
-      _crateTimers.push(setTimeout(finishReveal, revealAt));
+      _crateTimers.push(setTimeout(() => {
+        lbl.textContent = isHigh ? 'WAIT... SOMETHING GLOWS!!' : 'FOUND SOMETHING!!';
+        hint.textContent = isHigh ? 'PULLING OUT SOMETHING RARE...' : 'GRABBING THE LOOT!';
+        tossJunk(isHigh ? 7 : 4);
+        body.style.boxShadow = `0 0 24px ${isHigh ? '#fef08a' : '#38bdf8'}`;
+        chipTone(isHigh ? 620 : 380, 0.14, 'sawtooth', 0.04);
+      }, 2250));
+
+      // ACT 3 (3100ms): Avatar LEAPS out holding the pulled skin + full announcement!
+      _crateTimers.push(setTimeout(() => {
+        body.style.boxShadow = '';
+        finishReveal();
+      }, 3100));
     }
 
     function renderSkinLocker() {
@@ -3285,7 +4806,7 @@
               <span class="w-8 h-8 shrink-0 flex items-center justify-center bg-[#0e0c16] border border-[#6c648e]">${skinSvg(req.skin || 'milk', 'w-7 h-7')}</span>
               <div class="min-w-0">
                 <div class="font-silk text-[11px] font-bold text-white truncate">${escapeHtml(req.name)}</div>
-                <div class="font-silk text-[9px] text-amber-300">${escapeHtml(req.code)} · ${(req.credits || 0).toLocaleString()} CR</div>
+                <div class="font-silk text-[9px] text-amber-300">${escapeHtml(req.code)} · ${formatCR(req.credits || 0)} CR</div>
               </div>
             </div>
             <div class="flex gap-1.5 shrink-0">
@@ -3323,7 +4844,7 @@
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span class="font-silk text-xs font-bold ${lbMode === 'credits' ? 'text-amber-300' : 'text-lime-300'} tabular-nums">${lbMode === 'credits' ? `${(r.credits || 0).toLocaleString()} CR` : `${(r.todayScore || 0).toLocaleString()}d`}</span>
+            <span class="font-silk text-xs font-bold ${lbMode === 'credits' ? 'text-amber-300' : 'text-lime-300'} tabular-nums">${lbMode === 'credits' ? `${formatCR(r.credits || 0)} CR` : `${(r.todayScore || 0).toLocaleString()}d`}</span>
             ${r.isYou ? '' : `<button data-remove-idx="${r.idx}" class="remove-friend-btn text-[10px] font-silk text-rose-300 hover:text-rose-200 px-1.5 py-0.5 border border-rose-400/40">DEL</button>`}
           </div>
         </div>
@@ -3857,10 +5378,7 @@
     }
 
     const openDumpsterModal = () => {
-      renderDumpsterOdds();
-      renderIdleAlley();
-      document.getElementById('dumpsterCreditsLabel').textContent = `${formatCR(stats.credits)} CR`;
-      document.getElementById('dumpsterModal').classList.remove('hidden');
+      openArcadeModal('dumpster');
     };
     const openCratesModal = () => {
       renderSkinLocker();
@@ -3868,18 +5386,8 @@
       document.getElementById('cratesModal').classList.remove('hidden');
     };
 
-    document.getElementById('dumpsterNavBtn').addEventListener('click', openDumpsterModal);
-    document.getElementById('homeDumpsterBtn').addEventListener('click', openDumpsterModal);
-    document.getElementById('closeDumpsterBtn').addEventListener('click', () => {
-      cutsceneSkipFlag = true;
-      document.getElementById('dumpsterModal').classList.add('hidden');
-    });
-    document.getElementById('dumpsterModal').addEventListener('click', e => {
-      if (e.target.id === 'dumpsterModal') {
-        cutsceneSkipFlag = true;
-        document.getElementById('dumpsterModal').classList.add('hidden');
-      }
-    });
+    document.getElementById('dumpsterNavBtn')?.addEventListener('click', openDumpsterModal);
+    document.getElementById('homeDumpsterBtn')?.addEventListener('click', openDumpsterModal);
     document.getElementById('skipCutsceneBtn').addEventListener('click', () => { cutsceneSkipFlag = true; });
 
     document.getElementById('toggleOddsBtn').addEventListener('click', () => {
@@ -3985,7 +5493,7 @@
     document.getElementById('exportDbBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(getAllPrompts(), null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'expired-database-108.json'; a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'expired-database-132.json'; a.click();
       URL.revokeObjectURL(url); showToast('EXPORTED JSON!');
     });
     document.getElementById('importFileInput').addEventListener('change', async e => {
@@ -4313,7 +5821,7 @@
         renderSkinLocker();
         const rebal = clampCreditsOverflow();
         if (rebal) saveState();
-        showToast(`✓ RESTORED! ${stats.credits.toLocaleString()} CR & ${stats.ownedSkins.length} SKINS`);
+        showToast(`✓ RESTORED! ${formatCR(stats.credits)} CR & ${stats.ownedSkins.length} SKINS`);
         return true;
       } catch (err) {
         showToast('BAD OR CORRUPTED SAVE CODE');
@@ -5059,11 +6567,10 @@
 
     // Clickable Crate Odds buttons + Pity Meter
     function updatePityDisplay() {
-      const n = Number(stats.crateOpens) || 0;
       const lEl = document.getElementById('pityLegText');
       const mEl = document.getElementById('pityMythicText');
-      if (lEl) lEl.textContent = `${n % 10}/10`;
-      if (mEl) mEl.textContent = `${n % 25}/25`;
+      if (lEl) lEl.textContent = `${Number(stats.pityLeg) || 0}/10`;
+      if (mEl) mEl.textContent = `${Number(stats.pityMythic) || 0}/25`;
     }
     document.querySelectorAll('.crate-odds-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -5152,6 +6659,14 @@
         const active = b.dataset.arcadeTab === tab;
         b.className = `arcade-tab-btn pixel-btn font-silk text-[10px] font-bold py-2.5 ${active ? 'bg-emerald-400 text-[#13111c]' : 'bg-[#342e4f] text-slate-200'}`;
       });
+      if (tab === 'dumpster') {
+        const dcl = document.getElementById('dumpsterCreditsLabel');
+        if (dcl) { dcl.textContent = `${formatCR(stats.credits || 0)} CR`; dcl.title = `${(stats.credits || 0).toLocaleString()} CR`; }
+        renderDumpsterOdds();
+        renderIdleAlley();
+      } else {
+        cutsceneSkipFlag = true;
+      }
       if (tab === 'claw') { const sp = document.getElementById('ecItemEmoji'); if (sp && !sp.innerHTML.trim()) sp.innerHTML = ecPixelSprite('milk', false); ecUpdateHud(); } else { ecStopTimer(); }
       if (tab === 'microwave') drawMwScene();
       if (tab === 'plinko') { drawMdScene(); } else { mdStopLoop(); }
@@ -5160,14 +6675,12 @@
       refreshArcadeCredits();
       switchArcadeTab(tab);
       showView('arcade');
+      if (typeof setOstTrack === 'function') setOstTrack('arcade');
     }
     document.getElementById('arcadeNavBtn')?.addEventListener('click', () => openArcadeModal('dumpster'));
     document.getElementById('homeArcadeBtn')?.addEventListener('click', () => openArcadeModal('dumpster'));
-    document.getElementById('backToTriviaBtn')?.addEventListener('click', () => { ecStopTimer(); mdStopLoop(); showView('home'); });
+    document.getElementById('backToTriviaBtn')?.addEventListener('click', () => { cutsceneSkipFlag = true; ecStopTimer(); mdStopLoop(); showView('home'); });
     document.querySelectorAll('.arcade-tab-btn').forEach(btn => btn.addEventListener('click', () => switchArcadeTab(btn.dataset.arcadeTab)));
-    document.getElementById('arcadeLaunchDumpsterBtn')?.addEventListener('click', () => {
-      document.getElementById('dumpsterNavBtn')?.click();
-    });
 
     // Preset wager buttons
     document.querySelectorAll('.claw-bet-preset').forEach(btn => btn.addEventListener('click', () => {
@@ -5177,7 +6690,7 @@
     }));
     document.querySelectorAll('.mw-bet-preset').forEach(btn => btn.addEventListener('click', () => {
       const inp = document.getElementById('mwBetInput');
-      if (inp) inp.value = btn.dataset.mwBet;
+      if (inp) inp.value = btn.dataset.mwBet === 'max' ? Math.max(10, Math.floor(stats.credits || 0)) : Math.max(10, Number(btn.dataset.mwBet) || 100);
     }));
 
     // ---- MINI-GAME 1: EXPIRY CHECK (Original Midnight Grocery Stamp Rush!) ----
@@ -6089,14 +7602,22 @@
     document.getElementById('summaryOpenCratesBtn')?.addEventListener('click', () => setOstTrack('crates'));
     document.getElementById('closeCratesBtn')?.addEventListener('click', () => setOstTrack('home'));
     document.getElementById('dumpsterNavBtn')?.addEventListener('click', () => setOstTrack('arcade'));
-    document.getElementById('closeDumpsterBtn')?.addEventListener('click', () => {
-      const inArc = !document.getElementById('arcadeView')?.classList.contains('hidden');
-      setOstTrack(inArc ? 'arcade' : 'home');
-    });
     document.getElementById('homeSwellBtn')?.addEventListener('click', () => setOstTrack('party'));
     document.getElementById('closeSwellBtn')?.addEventListener('click', () => setOstTrack('home'));
 
     refreshOstBtn();
+
+
+    // Unified quick-bet handlers for Mold Dodge (.md-bet-preset)
+    document.querySelectorAll('.md-bet-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById('plinkoBetInput');
+        if (!inp) return;
+        const v = btn.dataset.mdBet;
+        inp.value = v === 'max' ? Math.max(10, Math.floor(stats.credits || 0)) : Math.max(10, Number(v) || 100);
+        chipTone(420, 0.05, 'triangle', 0.025);
+      });
+    });
 
     // Apply UI mode & pity display on startup
     applyUiMode();
@@ -6229,5 +7750,7 @@
     });
 
   </script>
+
+
 </body>
 </html>
