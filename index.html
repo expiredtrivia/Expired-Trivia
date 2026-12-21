@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EXPIRED — Pixel Rarity Trivia</title>
-  <meta name="description" content="EXPIRED is a free retro pixel-art rarity trivia game! Answer daily and endless prompts with the rarest valid picks to score more Days Expired and Credits. Play Puffed Panic online with friends, dive into The Arcade (Dumpster Dive, Freezer Claw, Microwave Meltdown &amp; Fridge Plinko), and collect 35 pixel skins up to Mythic &amp; Relic!" />
+  <meta name="description" content="EXPIRED is a free retro pixel-art rarity trivia game! Answer daily and endless prompts with the rarest valid picks to score more Days Expired and Credits. Play Puffed Panic online with friends, dive into The Arcade (Dumpster Dive, Expiry Check, Microwave Meltdown &amp; Mold Dodge), and collect 35 pixel skins up to Mythic &amp; Relic!" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://expiredtrivia.netlify.app/" />
+  <meta property="og:url" content="https://expiredtrivia.github.io/" />
   <meta property="og:title" content="EXPIRED — Retro Pixel Rarity Trivia" />
   <meta property="og:description" content="Think rare, score deep! Play daily rarity trivia (resets 12 AM MYT), online Puffed Panic hot-potato multiplayer, 4 arcade mini-games, and collect 35 pixel-art skins." />
   <meta name="twitter:card" content="summary" />
@@ -191,7 +191,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v20</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">108+ PROMPTS · v22</div>
       </div>
     </button>
 
@@ -291,7 +291,7 @@
         <button id="homeArcadeBtn" class="pixel-btn bg-emerald-400 text-[#13111c] px-4 py-3 flex items-center justify-between gap-2 text-left">
           <div>
             <div class="font-pixel text-[11px] sm:text-xs">🕹 THE ARCADE</div>
-            <div class="text-[10px] font-semibold text-[#0e2a1e] mt-0.5">Dumpster, Claw, Microwave &amp; Plinko!</div>
+            <div class="text-[10px] font-semibold text-[#0e2a1e] mt-0.5">Dumpster, Expiry Check, Microwave &amp; Mold Dodge!</div>
           </div>
           <span class="font-silk text-[10px] font-bold bg-[#13111c] text-emerald-300 px-2 py-1 whitespace-nowrap">OPEN →</span>
         </button>
@@ -4223,12 +4223,33 @@
       }
     });
 
-    document.getElementById('importSaveCodeForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const raw = document.getElementById('importSaveCodeInput').value.trim();
-      if (!raw.startsWith('EXPSAVE:')) { showToast('INVALID SAVE CODE'); return; }
+    function restoreSaveFromCode(rawInput) {
+      // Strip invisible chars, zero-width spaces, quotes, and line breaks from mobile copy/paste
+      const cleaned = String(rawInput || '')
+        .replace(/[\u200B-\u200D\uFEFF\s]+/g, '')
+        .replace(/^["'`]+|["'`]+$/g, '');
+      const markerIdx = cleaned.toUpperCase().indexOf('EXPSAVE:');
+      if (markerIdx === -1) {
+        showToast('INVALID SAVE CODE (MUST INCLUDE EXPSAVE:)');
+        return false;
+      }
+      const b64 = cleaned.slice(markerIdx + 8);
+      if (!b64 || b64.length < 10) {
+        showToast('SAVE CODE LOOKS CUT OFF');
+        return false;
+      }
       try {
-        const decoded = JSON.parse(decodeURIComponent(escape(atob(raw.slice(8)))));
+        // Normalize URL-safe base64 and missing padding just in case
+        let normB64 = b64.replace(/-/g, '+').replace(/_/g, '/');
+        while (normB64.length % 4 !== 0) normB64 += '=';
+        const bin = atob(normB64);
+        let jsonStr;
+        try {
+          jsonStr = decodeURIComponent(escape(bin));
+        } catch (e) {
+          jsonStr = bin;
+        }
+        const decoded = JSON.parse(jsonStr);
         if (Number.isFinite(Number(decoded.c))) stats.credits = Math.max(0, Math.floor(Number(decoded.c)));
         if (Array.isArray(decoded.o) && decoded.o.length) {
           stats.ownedSkins = Array.from(new Set([...(stats.ownedSkins || ['milk']), ...decoded.o]));
@@ -4243,10 +4264,19 @@
         refreshGlobalUI();
         renderAccountModal();
         renderSkinLocker();
-        document.getElementById('importSaveCodeInput').value = '';
-        showToast(`RESTORED! ${stats.credits.toLocaleString()} CR`);
+        showToast(`✓ RESTORED! ${stats.credits.toLocaleString()} CR & ${stats.ownedSkins.length} SKINS`);
+        return true;
       } catch (err) {
-        showToast('BAD SAVE CODE');
+        showToast('BAD OR CORRUPTED SAVE CODE');
+        return false;
+      }
+    }
+
+    document.getElementById('importSaveCodeForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inp = document.getElementById('importSaveCodeInput');
+      if (restoreSaveFromCode(inp ? inp.value : '')) {
+        if (inp) inp.value = '';
       }
     });
 
@@ -4255,14 +4285,9 @@
     });
     document.getElementById('settingsImportSaveForm')?.addEventListener('submit', e => {
       e.preventDefault();
-      const val = document.getElementById('settingsImportSaveInput')?.value.trim() || '';
-      const target = document.getElementById('importSaveCodeInput');
-      const form = document.getElementById('importSaveCodeForm');
-      if (!target || !form) return;
-      target.value = val;
-      form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-      if (val.startsWith('EXPSAVE:')) {
-        document.getElementById('settingsImportSaveInput').value = '';
+      const inp = document.getElementById('settingsImportSaveInput');
+      if (restoreSaveFromCode(inp ? inp.value : '')) {
+        if (inp) inp.value = '';
       }
     });
 
@@ -5828,7 +5853,7 @@
       },
       {
         title: 'THE STANDALONE ARCADE 🕹',
-        body: 'Spend your Credits inside <strong>THE ARCADE</strong>—featuring <strong>Dumpster Dive</strong>, <strong>Freezer Claw</strong>, <strong>Microwave Meltdown</strong>, and <strong>Fridge Plinko</strong>. Hit rare+ skins for wager refunds!',
+        body: 'Spend your Credits inside <strong>THE ARCADE</strong>—featuring <strong>Dumpster Dive</strong>, <strong>Expiry Check</strong>, <strong>Microwave Meltdown</strong>, and <strong>Mold Dodge</strong>. Hit rare+ skins for wager refunds!',
         extra: '<div class="font-silk text-[10px] text-emerald-300 bg-[#120f1e] border border-emerald-300/60 p-2">Tip: Tap SHOW ODDS on any crate or mini-game anytime.</div>'
       },
       {
