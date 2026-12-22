@@ -580,6 +580,7 @@
       <!-- Compact Mobile Menu Drawer Trigger -->
       <button id="mobileMenuBtn" class="pixel-btn bg-[#342e4f] text-amber-200 font-silk text-[11px] font-bold px-2.5 py-2" aria-label="More menu">☰</button>
       <button id="ostBtn" type="button" class="pixel-btn bg-[#2b2542] text-amber-200 font-silk text-[10px] font-bold px-2.5 py-2 whitespace-nowrap" title="Toggle retro OST music">♫ ON</button>
+      <button id="cozyTrackBtn" type="button" onclick="window.cycleCozyTrack && window.cycleCozyTrack()" class="pixel-btn bg-[#2b2542] text-lime-200 font-silk text-[10px] font-bold px-2 py-2 whitespace-nowrap" title="Cycle cozy chiptune track">CAFÉ</button>
         <button id="muteBtn" class="pixel-btn bg-[#342e4f] text-[#f4f1ea] font-silk text-[10px] font-bold px-2 py-2" aria-label="Toggle sound" title="Toggle sound">
         <span id="muteLabel">SFX</span>
       </button>
@@ -775,7 +776,7 @@
         </div>
 
         <form id="answerForm" class="flex flex-col sm:flex-row gap-2.5" autocomplete="off">
-          <input id="answerInput" type="text" placeholder="Type an answer (any language & typos welcome!)..." class="pixel-input flex-1 px-4 py-3.5 text-base font-semibold" spellcheck="false" autofocus />
+          <input id="answerInput" type="text" placeholder="Type an answer (any language & typos welcome!)..." class="pixel-input flex-1 px-4 py-3.5 text-sm sm:text-base font-silk tracking-wide" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" autofocus />
           <button id="submitBtn" type="submit" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-sm font-bold px-6 py-3.5 whitespace-nowrap">CHECK →</button>
         </form>
 
@@ -2206,7 +2207,7 @@
       pack("shark", "nature", "Nature", "Name a species of shark", [["Great White", 10, ["great white shark"]], ["Hammerhead", 10], ["Tiger Shark", 10], ["Bull Shark", 10], ["Whale Shark", 10], ["Mako", 15, ["mako shark"]], ["Nurse Shark", 15], ["Lemon Shark", 30], ["Leopard Shark", 30], ["Goblin Shark", 30], ["Basking Shark", 30], ["Greenland Shark", 30], ["Thresher Shark", 30], ["Megalodon", 15], ["Reef Shark", 15], ["Sand Tiger", 60], ["Blue Shark", 30], ["Zebra Shark", 60], ["Wobbegong", 60], ["Cookiecutter Shark", 60], ["Megamouth Shark", 85], ["Frilled Shark", 85], ["Sixgill Shark", 85], ["Porbeagle", 85], ["Spinner Shark", 60], ["Silky Shark", 85], ["Oceanic Whitetip", 60], ["Epaulette Shark", 85], ["Port Jackson Shark", 85], ["Pygmy Shark", 100], ["Viper Dogfish", 100], ["Ninja Lanternshark", 100], ["Horn Shark", 85], ["Angel Shark", 60], ["Bramble Shark", 100]]),
       pack("whale-dolphin", "nature", "Nature", "Name a species of whale, dolphin, or porpoise", [["Blue Whale", 10], ["Humpback Whale", 10, ["humpback"]], ["Orca", 10, ["killer whale"]], ["Sperm Whale", 10], ["Beluga", 10, ["beluga whale"]], ["Narwhal", 15], ["Bottlenose Dolphin", 10], ["Gray Whale", 15, ["grey whale"]], ["Fin Whale", 30], ["Minke Whale", 30], ["Right Whale", 30], ["Bowhead Whale", 60], ["Pilot Whale", 30], ["Sei Whale", 60], ["Bryde's Whale", 85], ["False Killer Whale", 60], ["Risso's Dolphin", 85], ["Spinner Dolphin", 60], ["Common Dolphin", 30], ["Dusky Dolphin", 85], ["Amazon River Dolphin", 60, ["boto", "pink dolphin"]], ["Irrawaddy Dolphin", 85], ["Vaquita", 60], ["Harbor Porpoise", 60], ["Dall's Porpoise", 85], ["Cuvier's Beaked Whale", 85], ["Pygmy Sperm Whale", 100], ["Melon-headed Whale", 100], ["Baird's Beaked Whale", 100], ["Hector's Dolphin", 85], ["Maui Dolphin", 100], ["Hourglass Dolphin", 100], ["Commerson's Dolphin", 100], ["Tucuxi", 100]]),
       pack("dinosaur", "nature", "Nature", "Name a dinosaur", [["T-Rex", 10, ["tyrannosaurus", "tyrannosaurus rex"]], ["Velociraptor", 10], ["Triceratops", 10], ["Stegosaurus", 10], ["Brachiosaurus", 10], ["Brontosaurus", 10], ["Spinosaurus", 15], ["Ankylosaurus", 15], ["Diplodocus", 15], ["Allosaurus", 15], ["Parasaurolophus", 30], ["Iguanodon", 30], ["Dilophosaurus", 30], ["Carnotaurus", 30], ["Giganotosaurus", 30], ["Pachycephalosaurus", 30], ["Compsognathus", 60], ["Therizinosaurus", 30], ["Oviraptor", 30], ["Deinonychus", 60], ["Baryonyx", 60], ["Utahraptor", 60], ["Apatosaurus", 30], ["Archaeopteryx", 30], ["Microraptor", 60], ["Styracosaurus", 60], ["Ceratosaurus", 60], ["Megalosaurus", 60], ["Argentinosaurus", 60], ["Amargasaurus", 85], ["Dreadnoughtus", 85], ["Patagotitan", 85], ["Yi qi", 100], ["Sinosauropteryx", 100], ["Carcharodontosaurus", 85], ["Concavenator", 100], ["Cryolophosaurus", 100], ["Kosmoceratops", 100], ["Nigersaurus", 85], ["Minmi", 100], ["Incisivosaurus", 100], ["Scipionyx", 100], ["Maip", 100], ["Siamosaurus", 100]]),
-      pack("tree-species", "nature", "Nature", "Name a species of tree", [["Oak", 10], ["Pine", 10], ["Maple", 10], ["Birch", 10], ["Willow", 10], ["Redwood", 10], ["Sequoia", 15], ["Palm", 10], ["Cedar", 15], ["Cherry Blossom", 15, ["sakura"]], ["Aspen", 15], ["Spruce", 15], ["Fir", 15], ["Cypress", 15], ["Banyan", 30], ["Baobab", 30], ["Eucalyptus", 15], ["Mangrove", 30], ["Mahogany", 30], ["Teak", 30], ["Ebony", 30], ["Ginkgo", 30], ["Sycamore", 30], ["Chestnut", 15], ["Walnut", 15], ["Magnolia", 30], ["Dogwood", 30], ["Acacia", 30], ["Larch", 60], ["Yew", 60], ["Alder", 60], ["Beech", 30], ["Ash", 30], ["Elm", 15], ["Poplar", 30], ["Juniper", 30], ["Jacaranda", 60], ["Bristlecone Pine", 60], ["Dragon Blood Tree", 85], ["Monkey Puzzle", 85], ["Wollemia", 100, ["wollemi pine"]], ["Kauri", 85], ["Ironwood", 60], ["Cinchona", 100], ["Sassafras", 85], ["Tupelo", 85], ["Catalpa", 85], ["Metasequoia", 100, ["dawn redwood"]], ["Quiver Tree", 100], ["Jabuticaba", 100]]),
+      pack("tree-species", "nature", "Nature", "Name a species of tree", [["Oak", 10], ["Pine", 10], ["Maple", 10], ["Birch", 10], ["Willow", 10], ["Redwood", 10], ["Sequoia", 15], ["Palm", 10], ["Cedar", 15], ["Cherry Blossom", 15, ["sakura"]], ["Aspen", 15], ["Spruce", 15], ["Fir", 15], ["Cypress", 15], ["Banyan", 30], ["Baobab", 30], ["Eucalyptus", 15], ["Mangrove", 30], ["Mahogany", 30], ["Teak", 30], ["Ebony", 30], ["Ginkgo", 30], ["Sycamore", 30], ["Chestnut", 15], ["Walnut", 15], ["Magnolia", 30], ["Dogwood", 30], ["Acacia", 30], ["Larch", 60], ["Yew", 60], ["Alder", 60], ["Beech", 30], ["Ash", 30], ["Elm", 15], ["Poplar", 30], ["Juniper", 30], ["Jacaranda", 60], ["Bristlecone Pine", 60], ["Dragon Blood Tree", 85], ["Monkey Puzzle", 85], ["Wollemia", 100, ["wollemi pine"]], ["Kauri", 85], ["Ironwood", 60], ["Cinchona", 100], ["Sassafras", 85], ["Tupelo", 85], ["Catalpa", 85], ["Metasequoia", 100, ["dawn redwood"]], ["Quiver Tree", 100], ["Jabuticaba", 100], ["Tea Tree", 30, ["melaleuca"]]]),
       pack("flower", "nature", "Nature", "Name a flower", [["Rose", 10], ["Tulip", 10], ["Daisy", 10], ["Sunflower", 10], ["Lily", 10], ["Orchid", 10], ["Daffodil", 10], ["Lavender", 10], ["Dandelion", 10], ["Lotus", 15], ["Hibiscus", 15], ["Peony", 15], ["Poppy", 15], ["Iris", 15], ["Jasmine", 15], ["Marigold", 15], ["Carnation", 15], ["Hydrangea", 15], ["Chrysanthemum", 30], ["Dahlia", 30], ["Zinnia", 30], ["Azalea", 30], ["Camellia", 30], ["Begonia", 30], ["Petunia", 30], ["Snapdragon", 30], ["Foxglove", 60], ["Edelweiss", 60], ["Wisteria", 30], ["Plumeria", 60, ["frangipani"]], ["Bird of Paradise", 30], ["Protea", 85], ["Ranunculus", 60], ["Anemone", 60], ["Freesia", 60], ["Delphinium", 60], ["Bluebell", 30], ["Crocus", 60], ["Amaryllis", 60], ["Heliconia", 85], ["Corpse Flower", 60, ["rafflesia"]], ["Jade Vine", 100], ["Ghost Orchid", 100], ["Kadupul", 100], ["Middlemist Red", 100], ["Koki'o", 100], ["Ylang-Ylang", 85]]),
       pack("insect", "nature", "Nature", "Name an insect", [["Ant", 10], ["Bee", 10], ["Butterfly", 10], ["Mosquito", 10], ["Fly", 10], ["Beetle", 10], ["Ladybug", 10, ["ladybird"]], ["Dragonfly", 10], ["Grasshopper", 10], ["Cockroach", 10], ["Wasp", 10], ["Hornet", 15], ["Moth", 10], ["Termite", 15], ["Cricket", 10], ["Flea", 15], ["Firefly", 15], ["Praying Mantis", 15, ["mantis"]], ["Caterpillar", 10], ["Bumblebee", 10], ["Cicada", 30], ["Aphid", 30], ["Weevil", 30], ["Earwig", 30], ["Silverfish", 30], ["Stick Insect", 30], ["Leaf Insect", 60], ["Dung Beetle", 30], ["Stag Beetle", 30], ["Hercules Beetle", 60], ["Goliath Beetle", 60], ["Mayfly", 60], ["Caddisfly", 85], ["Lacewing", 60], ["Damselfly", 60], ["Tsetse Fly", 60], ["Botfly", 60], ["Katydid", 60], ["Assassin Bug", 85], ["Water Strider", 60], ["Atlas Moth", 85], ["Luna Moth", 60], ["Orchid Mantis", 85], ["Jewel Wasp", 100], ["Springtail", 100], ["Embiid", 100, ["webspinner"]], ["Scorpionfly", 100], ["Antlion", 85], ["Dobsonfly", 100]]),
       pack("dog-breed", "nature", "Nature", "Name a breed of dog", [["Golden Retriever", 10], ["Labrador", 10, ["lab"]], ["German Shepherd", 10], ["Poodle", 10], ["Bulldog", 10], ["Beagle", 10], ["Chihuahua", 10], ["Husky", 10, ["siberian husky"]], ["Corgi", 10], ["Dachshund", 10], ["Shiba Inu", 15], ["Pug", 10], ["Rottweiler", 10], ["Doberman", 15], ["Boxer", 10], ["Border Collie", 15], ["Great Dane", 15], ["Dalmatian", 10], ["Shih Tzu", 15], ["Pomeranian", 15], ["French Bulldog", 10], ["Akita", 30], ["Samoyed", 30], ["Malamute", 30], ["Chow Chow", 30], ["Basset Hound", 30], ["Greyhound", 15], ["Whippet", 30], ["Saint Bernard", 15], ["Newfoundland", 30], ["Bernese Mountain Dog", 30], ["Papillon", 60], ["Bichon Frise", 30], ["Basenji", 60], ["Saluki", 85], ["Borzoi", 60], ["Afghan Hound", 60], ["Irish Wolfhound", 60], ["Komondor", 85], ["Puli", 85], ["Xoloitzcuintli", 85, ["xolo"]], ["Schipperke", 100], ["Azawakh", 100], ["Otterhound", 100], ["Lundehund", 100, ["norwegian lundehund"]], ["Mudi", 100], ["Kooikerhondje", 100], ["Chinook", 100], ["Lagotto Romagnolo", 100], ["Bergamasco", 100]]),
@@ -2772,12 +2773,179 @@
       ['msc-time-period','misc','History','Name a historical era or art movement'],
       ['msc-architect','misc','Art','Name a famous architect']
     ];
+    const EXTRA_PROMPT_ANSWERS = {
+      'msc-cleaning': [
+        ['Windex', 10], ['Bleach', 10], ['Clorox', 10], ['Lysol', 10], ['Sponge', 10],
+        ['Mop', 10], ['Broom', 10], ['Vacuum', 10], ['Dish Soap', 10], ['Dawn', 10],
+        ['Tide', 10], ['Paper Towel', 10], ['Baking Soda', 15], ['White Vinegar', 15],
+        ['Mr. Clean', 15], ['Swiffer', 15], ['Febreze', 15], ['Pine-Sol', 30],
+        ['Pledge', 30], ['OxiClean', 30], ['Bar Keepers Friend', 30], ['Borax', 30],
+        ['Magic Eraser', 30], ['Steel Wool', 30], ['Scrub Daddy', 30], ['Comet', 30],
+        ['Pumice Stone', 60], ['Washing Soda', 60], ['Microfiber Cloth', 30], ['Brillo Pad', 60],
+        ['Lestoil', 85], ['Fels-Naptha', 85], ['Bon Ami', 85], ['Murphy Oil Soap', 60],
+        ['Trisodium Phosphate', 100], ['Sodium Percarbonate', 85], ['Fuller Brush', 100], ['Oxalic Acid', 100]
+      ],
+      'geo-desert': [
+        ['Sahara', 10], ['Gobi', 10], ['Arabian Desert', 10], ['Kalahari', 15], ['Mojave', 15],
+        ['Atacama', 15], ['Antarctica', 10], ['Sonoran', 30], ['Namib', 30], ['Thar', 30],
+        ['Great Victoria', 30], ['Chihuahuan', 60], ['Patagonian', 60], ['Taklamakan', 60],
+        ['Karakum', 85], ['Kyzylkum', 85], ['Dasht-e Lut', 85], ['Danakil', 85],
+        ['Simpson Desert', 60], ['Gibson Desert', 85], ['Sechura', 100], ['Maranhao', 100]
+      ],
+      'geo-island-nation': [
+        ['Japan', 10], ['United Kingdom', 10, ['uk', 'britain']], ['Australia', 10], ['Iceland', 10],
+        ['Philippines', 10], ['Indonesia', 10], ['New Zealand', 10], ['Singapore', 10],
+        ['Cuba', 10], ['Jamaica', 10], ['Ireland', 10], ['Madagascar', 15], ['Sri Lanka', 15],
+        ['Taiwan', 15], ['Cyprus', 30], ['Malta', 30], ['Fiji', 30], ['Maldives', 15],
+        ['Bahamas', 15], ['Barbados', 30], ['Samoa', 60], ['Tonga', 60], ['Vanuatu', 60],
+        ['Palau', 85], ['Nauru', 85], ['Tuvalu', 85], ['Kiribati', 85], ['Comoros', 85],
+        ['Sao Tome and Principe', 100], ['Dominica', 85], ['Saint Kitts and Nevis', 85]
+      ],
+      'geo-landlocked': [
+        ['Switzerland', 10], ['Austria', 10], ['Mongolia', 10], ['Nepal', 10], ['Bolivia', 15],
+        ['Paraguay', 15], ['Hungary', 15], ['Czechia', 15, ['czech republic']], ['Slovakia', 15],
+        ['Kazakhstan', 15], ['Ethiopia', 15], ['Uganda', 30], ['Rwanda', 30], ['Botswana', 30],
+        ['Zambia', 30], ['Zimbabwe', 30], ['Laos', 30], ['Bhutan', 30], ['Belarus', 30],
+        ['Luxembourg', 15], ['Andorra', 60], ['Liechtenstein', 60], ['San Marino', 60],
+        ['Vatican City', 15], ['Moldova', 60], ['Kyrgyzstan', 60], ['Tajikistan', 85],
+        ['Lesotho', 85], ['Eswatini', 85], ['Burundi', 85], ['Malawi', 60], ['Turkmenistan', 85]
+      ],
+      'geo-mountain-peak': [
+        ['Mount Everest', 10, ['everest']], ['K2', 10], ['Kilimanjaro', 10], ['Mount Fuji', 10, ['fuji']],
+        ['Matterhorn', 15], ['Mont Blanc', 15], ['Denali', 15], ['Aconcagua', 30], ['Kangchenjunga', 60],
+        ['Lhotse', 60], ['Makalu', 60], ['Annapurna', 30], ['Elbrus', 30], ['Mount Rainier', 30],
+        ['Mount Whitney', 60], ['Vinson Massif', 85], ['Puncak Jaya', 85], ['Nanga Parbat', 60],
+        ['Gasherbrum I', 100], ['Shishapangma', 100], ['Mount Logan', 85], ['Dhaulagiri', 85]
+      ],
+      'geo-capital-a': [
+        ['Tokyo', 10], ['Seoul', 10], ['Beijing', 10], ['Bangkok', 10], ['Singapore', 10],
+        ['Kuala Lumpur', 10, ['kl']], ['Jakarta', 10], ['Manila', 10], ['New Delhi', 10, ['delhi']],
+        ['Hanoi', 15], ['Taipei', 15], ['Islamabad', 15], ['Dhaka', 30], ['Kathmandu', 30],
+        ['Colombo', 30], ['Phnom Penh', 30], ['Vientiane', 60], ['Thimphu', 85], ['Ulaanbaatar', 60],
+        ['Astana', 60], ['Tashkent', 60], ['Bishkek', 85], ['Dushanbe', 85], ['Ashgabat', 100],
+        ['Bandar Seri Begawan', 60], ['Dili', 100], ['Naypyidaw', 60], ['Malé', 85]
+      ],
+      'geo-capital-eu': [
+        ['London', 10], ['Paris', 10], ['Berlin', 10], ['Rome', 10], ['Madrid', 10],
+        ['Amsterdam', 10], ['Lisbon', 10], ['Dublin', 10], ['Vienna', 10], ['Prague', 10],
+        ['Athens', 10], ['Stockholm', 15], ['Oslo', 15], ['Copenhagen', 15], ['Helsinki', 15],
+        ['Warsaw', 15], ['Budapest', 15], ['Brussels', 15], ['Bern', 30], ['Bratislava', 30],
+        ['Zagreb', 30], ['Belgrade', 30], ['Sofia', 30], ['Bucharest', 30], ['Riga', 60],
+        ['Tallinn', 60], ['Vilnius', 60], ['Ljubljana', 60], ['Skopje', 85], ['Podgorica', 85],
+        ['Chisinau', 85], ['Vaduz', 85], ['Andorra la Vella', 85], ['Valletta', 60]
+      ],
+      'geo-sea-strait': [
+        ['Mediterranean Sea', 10, ['mediterranean']], ['Red Sea', 10], ['Black Sea', 10],
+        ['Caribbean Sea', 10], ['South China Sea', 10], ['Strait of Malacca', 15, ['malacca strait']],
+        ['Strait of Gibraltar', 15], ['Bering Strait', 15], ['English Channel', 10],
+        ['Persian Gulf', 15], ['Bay of Bengal', 15], ['Baltic Sea', 15], ['North Sea', 10],
+        ['Dead Sea', 10], ['Caspian Sea', 10], ['Arabian Sea', 15], ['Aegean Sea', 30],
+        ['Adriatic Sea', 30], ['Strait of Hormuz', 30], ['Bosporus', 30, ['bosphorus']],
+        ['Dardanelles', 60], ['Andaman Sea', 30], ['Sulu Sea', 85], ['Banda Sea', 85],
+        ['Kara Sea', 85], ['Laptev Sea', 100], ['Strait of Magellan', 60], ['Bass Strait', 85]
+      ],
+      'nat-camouflage': [
+        ['Chameleon', 10], ['Octopus', 10], ['Cuttlefish', 15], ['Stick Insect', 15],
+        ['Snow Leopard', 15], ['Arctic Fox', 15], ['Leaf-Tailed Gecko', 30], ['Flounder', 30],
+        ['Praying Mantis', 15], ['Polar Bear', 15], ['Tiger', 10], ['Owl', 15],
+        ['Stonefish', 30], ['Potoo', 60], ['Mimic Octopus', 30], ['Dead Leaf Butterfly', 60],
+        ['Orchid Mantis', 60], ['Ptarmigan', 85], ['Pygmy Seahorse', 85], ['Mossy Frog', 85],
+        ['Barred Owl', 60], ['Gaboon Viper', 85], ['Tawny Frogmouth', 85], ['Baron Caterpillar', 100]
+      ],
+      'food-bean': [
+        ['Kidney Bean', 10], ['Black Bean', 10], ['Pinto Bean', 10], ['Chickpea', 10, ['garbanzo']],
+        ['Lentil', 10], ['Soybean', 10, ['edamame']], ['Green Bean', 10], ['Pea', 10],
+        ['Navy Bean', 15], ['Lima Bean', 15], ['Mung Bean', 15], ['Peanut', 10],
+        ['Cannellini Bean', 30], ['Fava Bean', 30, ['broad bean']], ['Adzuki Bean', 30],
+        ['Great Northern Bean', 60], ['Split Pea', 15], ['Black-Eyed Pea', 15],
+        ['Flageolet', 85], ['Tepary Bean', 100], ['Moth Bean', 100], ['Lupini Bean', 60],
+        ['Bambara Groundnut', 100], ['Pigeon Pea', 60], ['Cranberry Bean', 60]
+      ],
+      'geo-river-eu': [
+        ['Danube', 10], ['Rhine', 10], ['Seine', 10], ['Thames', 10], ['Volga', 10],
+        ['Loire', 15], ['Elbe', 15], ['Tiber', 15], ['Rhone', 15], ['Po', 15],
+        ['Vistula', 30], ['Tagus', 30], ['Dnieper', 30], ['Douro', 30], ['Ebro', 30],
+        ['Oder', 60], ['Drava', 60], ['Sava', 60], ['Tisza', 85], ['Guadalquivir', 60],
+        ['Meuse', 60], ['Shannon', 30], ['Severn', 30], ['Daugava', 85], ['Neman', 100], ['Bug River', 85]
+      ],
+      'geo-river-asia': [
+        ['Yangtze', 10], ['Yellow River', 10], ['Ganges', 10], ['Mekong', 10], ['Indus', 10],
+        ['Tigris', 15], ['Euphrates', 15], ['Brahmaputra', 15], ['Irrawaddy', 30], ['Jordan River', 15],
+        ['Chao Phraya', 30], ['Amur', 30], ['Lena', 30], ['Ob', 30], ['Yenisei', 30],
+        ['Red River', 30], ['Pearl River', 30], ['Salween', 60], ['Syr Darya', 85], ['Amu Darya', 85],
+        ['Godavari', 60], ['Kaveri', 85], ['Sungai Rajang', 85], ['Pahang River', 85], ['Tarim River', 100]
+      ],
+      'geo-river-af': [
+        ['Nile', 10], ['Congo River', 10, ['congo']], ['Zambezi', 15], ['Niger River', 15, ['niger']],
+        ['Limpopo', 30], ['Orange River', 30], ['Okavango', 30], ['Senegal River', 30],
+        ['Volta', 60], ['Gambia River', 60], ['Kagera', 85], ['Tana River', 85],
+        ['Ubangi', 85], ['Kasai', 85], ['Rufiji', 100], ['Ogooue', 100], ['Chari', 100]
+      ],
+      'geo-volcano': [
+        ['Mount Vesuvius', 10, ['vesuvius']], ['Mount Fuji', 10, ['fuji']], ['Mount Etna', 10, ['etna']],
+        ['Krakatoa', 10], ['Mount St. Helens', 10], ['Kilauea', 15], ['Mauna Loa', 15],
+        ['Stromboli', 30], ['Pinatubo', 30], ['Eyjafjallajokull', 30], ['Popocatepetl', 30],
+        ['Mount Kilimanjaro', 15], ['Mount Rainier', 15], ['Tambora', 30], ['Santorini', 15],
+        ['Mount Merapi', 60], ['Cotopaxi', 60], ['Bromo', 60], ['Sakurajima', 60],
+        ['Taal Volcano', 60], ['Erebus', 85], ['Nyiragongo', 85], ['Lassen Peak', 85], ['Nevado del Ruiz', 85]
+      ],
+      'geo-capital-af': [
+        ['Cairo', 10], ['Nairobi', 10], ['Abuja', 15], ['Cape Town', 10], ['Pretoria', 15],
+        ['Accra', 15], ['Addis Ababa', 15], ['Algiers', 30], ['Rabat', 30], ['Tunis', 30],
+        ['Dakar', 30], ['Kampala', 30], ['Harare', 30], ['Lusaka', 60], ['Kigali', 30],
+        ['Tripoli', 30], ['Khartoum', 30], ['Luanda', 60], ['Maputo', 60], ['Windhoek', 60],
+        ['Gaborone', 85], ['Antananarivo', 60], ['Yaounde', 85], ['Libreville', 85],
+        ['Maseru', 100], ['Mbabane', 100], ['Asmara', 85], ['Djibouti', 60]
+      ],
+      'geo-capital-sa': [
+        ['Buenos Aires', 10], ['Brasilia', 10], ['Lima', 10], ['Bogota', 10], ['Santiago', 10],
+        ['Caracas', 15], ['Quito', 15], ['Montevideo', 15], ['La Paz', 15], ['Sucre', 60],
+        ['Asuncion', 30], ['Georgetown', 60], ['Paramaribo', 85]
+      ],
+      'msc-knot': [
+        ['Square Knot', 10, ['reef knot']], ['Bowline', 10], ['Slip Knot', 10], ['Overhand Knot', 10],
+        ['Clove Hitch', 15], ['Figure-Eight Knot', 15], ['Half Hitch', 15], ['Fisherman Knot', 30],
+        ['Taut-Line Hitch', 30], ['Double Windsor', 15, ['windsor']], ['Sheet Bend', 30],
+        ['Trucker Hitch', 30], ['Granny Knot', 15], ['Timber Hitch', 60], ['Prusik', 60],
+        ['Alpine Butterfly', 85], ['Bowline on a Bight', 85], ['Zeppelin Bend', 100], ['Ashley Bend', 100]
+      ],
+      'msc-architect': [
+        ['Frank Lloyd Wright', 10], ['Zaha Hadid', 10], ['I. M. Pei', 15], ['Le Corbusier', 15],
+        ['Antoni Gaudi', 10, ['gaudi']], ['Norman Foster', 30], ['Frank Gehry', 15], ['Renzo Piano', 30],
+        ['Tadao Ando', 30], ['Mies van der Rohe', 30], ['Walter Gropius', 60], ['Oscar Niemeyer', 60],
+        ['Andrea Palladio', 60], ['Filippo Brunelleschi', 30], ['Christopher Wren', 60],
+        ['Bjarke Ingels', 60], ['Louis Kahn', 85], ['Alvar Aalto', 85], ['Kenzo Tange', 85],
+        ['Eero Saarinen', 60], ['Santiago Calatrava', 60], ['Peter Zumthor', 100]
+      ],
+      'msc-time-period': [
+        ['Renaissance', 10], ['Baroque', 15], ['Impressionism', 10], ['Cubism', 15],
+        ['Surrealism', 15], ['Art Deco', 10], ['Art Nouveau', 30], ['Gothic', 10],
+        ['Romanticism', 15], ['Victorian Era', 10], ['Medieval', 10], ['Modernism', 15],
+        ['Pop Art', 10], ['Abstract Expressionism', 30], ['Rococo', 60], ['Neoclassicism', 30],
+        ['Dadaism', 60], ['Bauhaus', 30], ['Futurism', 60], ['Fauvism', 85],
+        ['Pointillism', 60], ['Mannerism', 85], ['Brutalism', 30], ['De Stijl', 85]
+      ],
+      'msc-battle': [
+        ['Battle of Waterloo', 10, ['waterloo']], ['Battle of Hastings', 10, ['hastings']],
+        ['Pearl Harbor', 10, ['pearl harbour']], ['D-Day', 10, ['normandy']],
+        ['Battle of Gettysburg', 10, ['gettysburg']], ['Battle of Stalingrad', 15, ['stalingrad']],
+        ['Battle of Midway', 15, ['midway']], ['Battle of Thermopylae', 15, ['thermopylae']],
+        ['Battle of the Somme', 15, ['somme']], ['Battle of Trafalgar', 30, ['trafalgar']],
+        ['Battle of Verdun', 30, ['verdun']], ['Battle of Agincourt', 30, ['agincourt']],
+        ['Battle of Marathon', 30, ['marathon']], ['Battle of Cannae', 60, ['cannae']],
+        ['Battle of Austerlitz', 60, ['austerlitz']], ['Battle of Salamis', 60, ['salamis']],
+        ['Battle of Lepanto', 60], ['Battle of Sekigahara', 60], ['Battle of Dien Bien Phu', 85],
+        ['Battle of Kadesh', 85], ['Battle of Talas', 100], ['Battle of Teutoburg Forest', 85],
+        ['Battle of Red Cliffs', 60], ['Battle of Tours', 85], ['Battle of Grunwald', 85]
+      ]
+    };
+
     const EXTRA_PROMPTS = EXTRA_PROMPT_SPECS.map(([id, pk, cat, text]) => ({
       id,
       pack: pk,
       category: cat,
       prompt: text,
-      answers: []
+      answers: (EXTRA_PROMPT_ANSWERS[id] || []).map(([name, score, aliases]) => ({ name, score, aliases: aliases || [] }))
     }));
 
     function getAllPrompts() {
@@ -3021,6 +3189,7 @@
       { match: /board game/, allow: ['board game', 'tabletop game', 'tile-laying', 'dice game'], deny: ['video game', 'film'] },
       { match: /wizard|witch|sorcerer/, allow: ['wizard', 'witch', 'sorcerer', 'mage', 'magic', 'fictional character'], deny: ['river', 'species'] },
       { match: /pasta/, allow: ['pasta', 'type of pasta', 'italian noodle', 'semolina'], deny: ['film', 'song'] },
+      { match: /soup|stew/, allow: ['soup', 'stew', 'broth', 'dish', 'cuisine', 'culinary', 'food', 'bouillon', 'bisque', 'chowder'], deny: ['novel', 'film', 'movie', 'album', 'song', 'band', 'book', 'short story', 'television', 'video game'] },
       { match: /cheese/, allow: ['cheese', 'dairy', 'curd', 'fermented milk'], deny: ['film', 'song'] },
       { match: /tropical fruit/, allow: ['tropical fruit', 'edible fruit', 'fruit tree', 'fruit native to'], deny: ['film', 'company'] },
       { match: /ancient civilization|empire/, allow: ['ancient', 'civilization', 'empire', 'kingdom', 'dynasty', 'bronze age'], deny: ['video game', 'film'] },
@@ -3115,8 +3284,9 @@
         } catch (e) {}
       }
 
-      // 2) Fallback: Wikidata full-text multilingual search (matches labels/aliases in ANY language)
-      try {
+      // 2) Fallback: Wikidata full-text multilingual search ONLY for non-Latin scripts
+      //    (prevents English typos like "Tea three" from mutating into unrelated books like "Three Cups of Tea"!)
+      if (!/^[a-z0-9\s'-]+$/i.test(clean)) try {
         const srUrl = `https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(clean)}&srlimit=3&format=json&origin=*`;
         const srRes = await fetch(srUrl);
         if (!srRes.ok) return null;
@@ -3241,7 +3411,7 @@
         const maxDist = Math.max(ct.length, q.length) >= 8 ? 2 : (Math.max(ct.length, q.length) >= 4 ? 1 : 0);
         if (maxDist > 0 && Math.abs(ct.length - q.length) <= maxDist && levenshtein(ct, q) <= maxDist) return true;
         // Allow whole-word prefix/alias match (e.g. "Tyrannosaurus" for "T rex" or "New York" for "New York City")
-        if (q.length >= 4 && (hasWholePhrase(ct, q) || hasWholePhrase(q, ct)) && Math.min(ct.length, q.length) / Math.max(ct.length, q.length) >= 0.48) return true;
+        if (q.length >= 4 && hasWholePhrase(ct, q) && Math.min(ct.length, q.length) / Math.max(ct.length, q.length) >= 0.55) return true;
         return false;
       });
 
@@ -3304,8 +3474,18 @@
         const isBioLead = /\b(was|is) (?:an? |the )?(?:[a-z-]+ ){0,3}(politician|president|vice president|senator|actor|actress|singer|songwriter|rapper|musician|footballer|basketball player|athlete|businessman|entrepreneur|lawyer|attorney|journalist|writer|author|novelist|poet|painter|composer|comedian|director|producer|coach|monarch|king|queen|prince|princess)\b/.test(firstSent);
         const bioBlocked = !asksForPerson && isBioLead;
 
+        // Universal media/off-topic guard: block novels, films, albums, songs, video games unless the prompt asks for media!
+        const asksForMedia = /\b(book|novel|story|film|movie|cinema|show|series|tv|anime|manga|comic|song|track|album|band|music|singer|rapper|video game|game|franchise|magazine|newspaper|podcast|episode)\b/.test(promptLower);
+        const isMediaTitle = /\((novel|book|film|movie|song|album|band|tv series|television series|video game|comic|manga|episode|franchise|single|magazine|short story|play)\)/i.test(hit.title);
+        const isMediaLead = /\b(is|was) (?:a|an|the) (?:\d{4} )?(?:[a-z'-]+ ){0,3}(novel|book|film|movie|song|album|television series|tv series|video game|comic book|manga|short story|feature film|children's novel)\b/.test(firstSent);
+        const mediaBlocked = !asksForMedia && (isMediaTitle || isMediaLead);
+
+        // Reject overly generic title fallback when user typed a specific multi-word answer (e.g. "ABC soup" -> "Soup")
+        const ctClean = cleanTitle(hit.title);
+        const isGenericPromptWordTitle = q !== ctClean && promptTokens.includes(ctClean) && q.split(' ').length >= 2;
+
         const promptHits = promptTokens.filter(tok => hasWholePhrase(combined, tok) || (tok.length >= 5 && combined.includes(tok.slice(0, -1))));
-        const allowMatch = !bioBlocked && (rule
+        const allowMatch = !bioBlocked && !mediaBlocked && !isGenericPromptWordTitle && (rule
           ? rule.allow.some(k => hasWholePhrase(leadPlusTitle, k) || hasWholePhrase(catsLower, k))
           : (promptHits.length >= 1 && (hasWholePhrase(leadPlusTitle, promptTokens[0] || '') || (cats.length > 0 && promptHits.length >= Math.min(2, promptTokens.length)))));
         const denyMatch = bioBlocked || (rule
@@ -3336,19 +3516,22 @@
           const totalHits = sData?.query?.searchinfo?.totalhits || 1500;
           const articleLen = page?.length || 4000;
 
-          let obscurityPts = 5;
-          if (totalHits < 200) obscurityPts = 50;
-          else if (totalHits < 1000) obscurityPts = 40;
-          else if (totalHits < 3500) obscurityPts = 30;
-          else if (totalHits < 12000) obscurityPts = 20;
-          else if (totalHits < 40000) obscurityPts = 12;
+          let obscurityPts = 4;
+          if (totalHits < 40) obscurityPts = 45;
+          else if (totalHits < 180) obscurityPts = 36;
+          else if (totalHits < 700) obscurityPts = 28;
+          else if (totalHits < 2800) obscurityPts = 18;
+          else if (totalHits < 12000) obscurityPts = 10;
+
+          // Famous consumer brands / household staples should never falsely score 1000d EXPIRED!
+          const isFamousBrand = /\b(registered trademark|brand of|american brand|global brand|widely used|best-selling|household name|most popular|multinational)\b/i.test(firstSent + ' ' + extract.slice(0, 260));
+          if (isFamousBrand) obscurityPts = Math.min(obscurityPts, 12);
 
           let dustPts = 2;
-          if (articleLen < 4000) dustPts = 30;
-          else if (articleLen < 10000) dustPts = 24;
-          else if (articleLen < 22000) dustPts = 18;
-          else if (articleLen < 45000) dustPts = 12;
-          else if (articleLen < 80000) dustPts = 6;
+          if (articleLen < 2800) dustPts = 26;
+          else if (articleLen < 7500) dustPts = 20;
+          else if (articleLen < 18000) dustPts = 13;
+          else if (articleLen < 40000) dustPts = 7;
 
           const relicWords = ['extinct', 'defunct', 'discontinued', 'ancient', 'archaic', 'obsolete', 'rare', 'critically endangered', 'forgotten', 'formerly', 'historical', 'prehistoric', 'century bc', 'bce'];
           const hasRelicWord = relicWords.some(w => hasWholePhrase(combined, w));
@@ -3381,11 +3564,11 @@
           const isRareWikiFake = (!inCuratedFake && prompt._fakeExpiredSet.size < 4 && Math.abs(nameHash) % 16 === 0 && obscurityPts <= 14 && (hasRelicWord || Boolean(yearMatch)) && rawExpired >= 28 && rawExpired <= 47);
           const isElusiveFakeExpired = inCuratedFake || isRareWikiFake;
           if (isRareWikiFake) prompt._fakeExpiredSet.add(candKey);
-          if (rawExpired >= 78) score = 100;
-          else if (rawExpired >= 60) score = 85;
-          else if (rawExpired >= 44) score = 60;
+          if (rawExpired >= 86) score = 100;
+          else if (rawExpired >= 68) score = 85;
+          else if (rawExpired >= 48) score = 60;
           else if (isElusiveFakeExpired) score = 15;
-          else if (rawExpired >= 24) score = 30;
+          else if (rawExpired >= 26) score = 30;
           else score = 10;
 
           return {
@@ -5079,7 +5262,7 @@
                 <span class="text-amber-200">${gem ? `EXPIRED gem: <strong>${escapeHtml(gem.name)}</strong>` : ''}</span>
               </div>
               <div class="font-silk text-[9px] text-sky-300 flex items-center justify-between pt-0.5">
-                <span>TAP TO VIEW ALL ${allValid.length} POSSIBLE ANSWERS</span>
+                <span>${allValid.length > 0 ? `TAP TO VIEW ALL ${allValid.length} POSSIBLE ANSWERS` : 'LIVE-JUDGED PROMPT · TAP WIKIPEDIA ↗'}</span>
                 <span id="receiptArrow-${i}">▾</span>
               </div>
             </button>
@@ -8728,12 +8911,76 @@
           N.A3,N._, N.A3,N.E3, N.A3,N._, N.Eb3,N._, N.A3,N._, N.C3,N.E3, N.F3,N._, N.E3,N._,
           N.D3,N._, N.D3,N.A3, N.D3,N._, N.Ab3,N._, N.E3,N._, N.E3,N.B3, N.E3,N.E3,N.B3,N.E3
         ]
+      },
+      // Cozy Track 1: Rainy Pantry Lo-Fi (warm sleepy triangle chords)
+      rainy: {
+        bpm: 86, wave: 'triangle', vol: 0.030, drums: false,
+        mel: [
+          N.D5,N._, N._, N.F5, N.E5,N._, N.C5,N._,  N.A4,N._, N.C5,N._, N.D5,N._, N._, N._,
+          N.G5,N._, N.F5,N._, N.E5,N._, N.D5,N._,  N.C5,N._, N.E5,N._, N.D5,N._, N._, N._
+        ],
+        arp: [
+          N.D4,N.F4,N.A4,N.C5, N.C4,N.E4,N.G4,N.B4, N.A3,N.C4,N.E4,N.G4, N.D4,N.F4,N.A4,N.C5,
+          N.G3,N.Bb3,N.D4,N.F4, N.C4,N.E4,N.G4,N.Bb4, N.F3,N.A3,N.C4,N.E4, N.D4,N.F4,N.A4,N._
+        ],
+        bass: [
+          N.D3,N._, N._, N._, N.C3,N._, N._, N._, N.A3,N._, N._, N._, N.D3,N._, N._, N._,
+          N.G3,N._, N._, N._, N.C3,N._, N._, N._, N.F3,N._, N._, N._, N.D3,N._, N._, N._
+        ]
+      },
+      // Cozy Track 2: Midnight Convenience (soft music-box chimes)
+      lullaby: {
+        bpm: 92, wave: 'triangle', vol: 0.026, drums: false,
+        mel: [
+          N.G5,N._, N.E5,N._, N.C5,N._, N.D5,N._,  N.E5,N._, N.G5,N._, N.A5,N._, N._, N._,
+          N.F5,N._, N.D5,N._, N.B4,N._, N.C5,N._,  N.D5,N._, N.E5,N._, N.C5,N._, N._, N._
+        ],
+        arp: [
+          N.C4,N.E4,N.G4,N.E4, N.A3,N.C4,N.E4,N.C4, N.F3,N.A3,N.C4,N.A3, N.G3,N.B3,N.D4,N.B3,
+          N.D4,N.F4,N.A4,N.F4, N.G3,N.B3,N.D4,N.B3, N.C4,N.E4,N.G4,N.E4, N.C4,N.E4,N.G4,N._
+        ],
+        bass: [
+          N.C3,N._, N._, N.G3, N.A3,N._, N._, N.E3, N.F3,N._, N._, N.C3, N.G3,N._, N._, N.D3,
+          N.D3,N._, N._, N.A3, N.G3,N._, N._, N.D3, N.C3,N._, N.G3,N._, N.C3,N._, N._, N._
+        ]
+      },
+      // Cozy Track 3: Sunny Bakery (bright gentle morning loop)
+      morning: {
+        bpm: 98, wave: 'triangle', vol: 0.028, drums: false,
+        mel: [
+          N.C5,N._, N.E5,N.G5, N.A5,N._, N.G5,N._,  N.F5,N._, N.E5,N.D5, N.E5,N._, N._, N._,
+          N.G5,N._, N.A5,N.B5, N.C6,N._, N.G5,N._,  N.F5,N.E5,N.D5,N.C5, N.C5,N._, N._, N._
+        ],
+        arp: [
+          N.C4,N.E4,N.G4,N.C5, N.F4,N.A4,N.C5,N.F4, N.G4,N.B4,N.D5,N.G4, N.E4,N.G4,N.B4,N.E4,
+          N.A3,N.C4,N.E4,N.A4, N.F3,N.A3,N.C4,N.F4, N.G3,N.B3,N.D4,N.G4, N.C4,N.E4,N.G4,N._
+        ],
+        bass: [
+          N.C3,N._, N.G3,N._, N.F3,N._, N.C3,N._, N.G3,N._, N.D3,N._, N.E3,N._, N.B3,N._,
+          N.A3,N._, N.E3,N._, N.F3,N._, N.C3,N._, N.G3,N._, N.D3,N._, N.C3,N._, N.G3,N._
+        ]
       }
+    };
+
+    const COZY_TRACKS = ['home', 'rainy', 'lullaby', 'morning'];
+    const COZY_TRACK_LABELS = { home: 'CAFÉ', rainy: 'RAINY', lullaby: 'LULLABY', morning: 'BAKERY' };
+    window.cycleCozyTrack = function() {
+      const idx = COZY_TRACKS.indexOf(ost.track);
+      const next = COZY_TRACKS[(idx + 1) % COZY_TRACKS.length];
+      ost.track = next;
+      ost.step = 0;
+      ost.enabled = true;
+      ost.unlocked = true;
+      localStorage.removeItem('expired_ost_off');
+      localStorage.setItem('expired_cozy_track', next);
+      if (typeof startOstLoop === 'function') startOstLoop();
+      const ctb = document.getElementById('cozyTrackBtn'); if (ctb) ctb.textContent = COZY_TRACK_LABELS[next];
+      if (typeof showToast === 'function') showToast(`♫ COZY VIBE: ${COZY_TRACK_LABELS[next]}`);
     };
 
     const ost = {
       enabled: localStorage.getItem('expired_ost_off') !== '1',
-      track: 'home',
+      track: localStorage.getItem('expired_cozy_track') || 'home',
       step: 0,
       timer: null,
       unlocked: false,
