@@ -5917,7 +5917,7 @@
     document.getElementById('closeCodesBtn').addEventListener('click', () => document.getElementById('codesModal').classList.add('hidden'));
     document.getElementById('codesModal').addEventListener('click', e => { if (e.target.id === 'codesModal') document.getElementById('codesModal').classList.add('hidden'); });
 
-    document.getElementById('createCodeForm').addEventListener('submit', e => {
+    document.getElementById('createCodeForm').addEventListener('submit', async e => {
       e.preventDefault();
       if (!isPromoOwner()) { showToast('OWNER ONLY'); return; }
       const code = document.getElementById('newCodeName').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
@@ -5930,7 +5930,25 @@
       saveState();
       document.getElementById('newCodeName').value = '';
       renderCodesModal();
-      showToast(`CREATED ${code}!`);
+
+      // V40: Push created promo code directly to Supabase (server checks owner email!)
+      const supa = (typeof getSupaClient === 'function') ? getSupaClient() : null;
+      if (supa && _supaUser) {
+        try {
+          const { error } = await supa.rpc('owner_upsert_promo_code', {
+            p_code: code,
+            p_credits: credits,
+            p_skin: skin || ''
+          });
+          if (!error) {
+            showToast(`LIVE IN SUPABASE: ${code}!`);
+            return;
+          }
+          showToast(`SAVED LOCALLY (Supabase: sign in as owner)`);
+          return;
+        } catch (err) {}
+      }
+      showToast(`CREATED ${code}! (Sign in to Cloud Sync to push live)`);
     });
 
     document.getElementById('copyCodesJsonBtn').addEventListener('click', () => {
@@ -5962,8 +5980,28 @@
 
       status.className = 'font-silk text-[11px] text-sky-300 pt-1';
       status.textContent = 'Checking code...';
-      const remote = await fetchRemotePromoCodes();
-      const found = getAllKnownCodes(remote).find(c => String(c.code).trim().toUpperCase() === code);
+      // V40: Check private Supabase promo_codes table first via RPC (never exposes unreleased codes!)
+      let supaMatch = null;
+      if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+        try {
+          const sRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/redeem_promo_code`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY
+            },
+            body: JSON.stringify({ input_code: code })
+          });
+          if (sRes.ok) {
+            const sData = await sRes.json();
+            if (sData && sData.valid) {
+              supaMatch = { code, credits: Number(sData.reward_credits || 0), skin: sData.reward_skin || '' };
+            }
+          }
+        } catch (e) {}
+      }
+      const remote = supaMatch ? [] : await fetchRemotePromoCodes();
+      const found = supaMatch || getAllKnownCodes(remote).find(c => String(c.code).trim().toUpperCase() === code);
       if (!found) {
         status.className = 'font-silk text-[11px] text-rose-300 pt-1';
         status.textContent = `Invalid code "${code}".`;
