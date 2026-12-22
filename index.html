@@ -1232,6 +1232,14 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto scroll-thin space-y-4">
+        <!-- Supabase Cloud Save Sync (mirrors Leaderboards button) -->
+        <div class="pixel-box-soft p-3.5 border-sky-300 space-y-2 text-center">
+          <div class="font-silk text-[10px] text-sky-300 font-bold">☁ CLOUD SAVE &amp; CROSS-DEVICE SYNC</div>
+          <p class="text-[11px] text-slate-300 leading-snug">Sync credits, skins, streak, best score, equipped skin &amp; pity across phone &amp; iPad.</p>
+          <button id="acctCloudSyncBtn" type="button" class="pixel-btn w-full bg-sky-300 text-[#13111c] font-silk text-xs font-bold py-2.5">☁ SIGN IN &amp; SYNC</button>
+          <div id="acctCloudSyncStatus" class="hidden font-silk text-[10px] text-center text-emerald-300"></div>
+        </div>
+
         <!-- Signed OUT state -->
         <div id="signedOutPanel" class="pixel-box-soft p-4 space-y-3 text-center">
           <div class="font-silk text-xs text-amber-200">SIGN IN WITH GMAIL / GOOGLE</div>
@@ -2290,7 +2298,7 @@
       pack("space-object", "nature", "Science", "Name a type of space object or celestial body", [["Planet", 10], ["Star", 10], ["Moon", 10], ["Sun", 10], ["Asteroid", 10], ["Comet", 10], ["Meteor", 10], ["Meteorite", 15], ["Black Hole", 10], ["Galaxy", 10], ["Nebula", 15], ["Dwarf Planet", 15], ["Supernova", 15], ["Neutron Star", 30], ["Pulsar", 60], ["Quasar", 60], ["White Dwarf", 30], ["Red Giant", 30], ["Red Dwarf", 30], ["Brown Dwarf", 60], ["Exoplanet", 30], ["Gas Giant", 15], ["Ice Giant", 30], ["Magnetar", 85], ["Blazar", 100], ["Protostar", 85], ["Hypergiant", 85], ["Binary Star", 30], ["Star Cluster", 30], ["Globular Cluster", 60], ["Kuiper Belt Object", 60], ["Oort Cloud", 60], ["Accretion Disk", 85], ["Planetary Nebula", 60], ["Rogue Planet", 60], ["Trojan Asteroid", 85], ["Wormhole", 60], ["Event Horizon", 30], ["Dark Matter Halo", 85], ["Herbig-Haro Object", 100], ["Wolf-Rayet Star", 100], ["Thorne-Zytkow Object", 100], ["Centaur", 100]]),
       pack("fast-food-chain", "food", "Food", "Name a fast-food or coffee chain", [["McDonald's", 10, ["mcdonalds", "maccas"]], ["KFC", 10], ["Burger King", 10], ["Subway", 10], ["Starbucks", 10], ["Wendy's", 10], ["Taco Bell", 10], ["Domino's", 10], ["Pizza Hut", 10], ["Popeyes", 15], ["Chick-fil-A", 15], ["Dunkin'", 15, ["dunkin donuts"]], ["Five Guys", 15], ["In-N-Out", 15], ["Chipotle", 15], ["Panda Express", 15], ["Shake Shack", 15], ["Sonic", 15], ["Arby's", 30], ["Dairy Queen", 15, ["dq"]], ["Krispy Kreme", 15], ["Tim Hortons", 30], ["Nando's", 15], ["Jollibee", 15], ["Marrybrown", 60], ["Tealive", 60], ["Mixue", 60], ["Chagee", 60], ["Luckin Coffee", 60], ["Costa Coffee", 30], ["Pret a Manger", 60], ["Greggs", 60], ["Culver's", 60], ["Raising Cane's", 30], ["Wingstop", 15], ["Zaxby's", 60], ["Bojangles", 60], ["White Castle", 30], ["Jack in the Box", 30], ["Carl's Jr.", 30], ["Hardee's", 60], ["Whataburger", 30], ["Del Taco", 60], ["El Pollo Loco", 60], ["A&W", 15], ["Lotteria", 85], ["MOS Burger", 85], ["Yoshinoya", 60], ["Sukiya", 85], ["CoCo Ichibanya", 85], ["Supermac's", 100], ["Hesburger", 100], ["Quick", 100]]),
       pack("movie-genre", "culture", "Culture", "Name a movie genre or subgenre", [["Action", 10], ["Comedy", 10], ["Horror", 10], ["Drama", 10], ["Sci-Fi", 10, ["science fiction"]], ["Romance", 10], ["Thriller", 10], ["Fantasy", 10], ["Mystery", 10], ["Animation", 10], ["Documentary", 10], ["Musical", 10], ["Western", 10], ["Rom-Com", 10, ["romantic comedy"]], ["Superhero", 10], ["Noir", 15, ["film noir"]], ["Slasher", 15], ["Cyberpunk", 15], ["Heist", 15], ["Disaster", 15], ["Psychological Thriller", 15], ["Mockumentary", 30], ["Found Footage", 30], ["Biopic", 15], ["Dark Comedy", 15], ["Space Opera", 30], ["Steampunk", 30], ["Dystopian", 15], ["Sports", 15], ["War", 10], ["Spy", 15, ["espionage"]], ["Martial Arts", 15], ["Kaiju", 30], ["Body Horror", 30], ["Folk Horror", 60], ["Neo-Noir", 60], ["Spaghetti Western", 60], ["Giallo", 85], ["Mumblecore", 100], ["Wuxia", 60], ["Mecha", 30], ["Isekai", 30], ["Screwball Comedy", 85], ["Tech Noir", 100]]),
-      pack("supervillain", "culture", "Culture", "Name a comic book or movie supervillain", [["Joker", 10, ["the joker"]], ["Thanos", 10], ["Darth Vader", 10], ["Voldemort", 10], ["Loki", 10], ["Magneto", 10], ["Green Goblin", 10], ["Venom", 10], ["Lex Luthor", 10], ["Doctor Octopus", 15, ["doc ock"]], ["Harley Quinn", 10], ["Bane", 15], ["Ultron", 15], ["Doctor Doom", 15], ["Red Skull", 15], ["Penguin", 15], ["Riddler", 15], ["Two-Face", 15], ["Scarecrow", 15], ["Catwoman", 15], ["Poison Ivy", 15], ["Kingpin", 15], ["Sandman", 15], ["Mysterio", 15], ["Carnage", 15], ["Galactus", 30], ["Darkseid", 30], ["Brainiac", 30], ["Deathstroke", 30], ["General Zod", 30], ["Reverse-Flash", 30], ["Kang", 30], ["Apocalypse", 30], ["Hela", 30], ["Killmonger", 15], ["Mister Sinister", 60], ["Modok", 60], ["Taskmaster", 30], ["Dormammu", 60], ["Mandarin", 60], ["Kite Man", 85], ["Polka-Dot Man", 85], ["Annihilus", 100], ["Mephisto", 60]]),
+      pack("supervillain", "culture", "Culture", "Name a comic book or movie supervillain", [["Joker", 10, ["the joker"]], ["Thanos", 10], ["Darth Vader", 10], ["Voldemort", 10], ["Loki", 10], ["Magneto", 10], ["Green Goblin", 10], ["Venom", 10], ["Lex Luthor", 10], ["Doctor Octopus", 15, ["doc ock"]], ["Harley Quinn", 10], ["Bane", 15], ["Ultron", 15], ["Doctor Doom", 15, ["dr doom", "dr. doom", "victor von doom", "doom"]], ["Red Skull", 15], ["Penguin", 15], ["Riddler", 15], ["Two-Face", 15], ["Scarecrow", 15], ["Catwoman", 15], ["Poison Ivy", 15], ["Kingpin", 15], ["Sandman", 15], ["Mysterio", 15], ["Carnage", 15], ["Galactus", 30], ["Darkseid", 30], ["Brainiac", 30], ["Deathstroke", 30], ["General Zod", 30], ["Reverse-Flash", 30], ["Kang", 30], ["Apocalypse", 30], ["Hela", 30], ["Killmonger", 15], ["Mister Sinister", 60], ["Modok", 60], ["Taskmaster", 30], ["Dormammu", 60], ["Mandarin", 60], ["Kite Man", 85], ["Polka-Dot Man", 85], ["Annihilus", 100], ["Mephisto", 60]]),
       pack("camping-gear", "misc", "Everyday", "Name an item you pack for camping", [["Tent", 10], ["Sleeping Bag", 10], ["Flashlight", 10, ["torch"]], ["Backpack", 10], ["Water Bottle", 10], ["Matches", 10], ["Lighter", 10], ["Compass", 10], ["Map", 10], ["First Aid Kit", 10], ["Cooler", 10], ["Lantern", 10], ["Camp Chair", 10, ["folding chair"]], ["Sunscreen", 10], ["Bug Spray", 10, ["insect repellent"]], ["Rope", 10, ["paracord"]], ["Pocket Knife", 10, ["swiss army knife"]], ["Hammock", 15], ["Sleeping Pad", 15], ["Pillow", 10], ["Tarp", 15], ["Camp Stove", 15], ["Cooler Box", 15], ["Headlamp", 15], ["Whistle", 15], ["Thermos", 15], ["Mess Kit", 30], ["Canteen", 30], ["Fire Starter", 15], ["Hatchet", 30, ["axe"]], ["Multi-Tool", 15], ["Duct Tape", 15], ["Dry Bag", 30], ["Bear Spray", 60], ["Water Filter", 30], ["Stakes", 30, ["tent pegs"]], ["Carabiner", 30], ["Bivy Sack", 85], ["Trekking Poles", 30], ["Mallet", 30], ["Spork", 30], ["Jetboil", 60], ["Tinderbox", 85], ["Dutch Oven", 60]]),
       pack("bathroom-item", "misc", "Everyday", "Name an item you find in a bathroom", [["Toothbrush", 10], ["Toothpaste", 10], ["Soap", 10], ["Shampoo", 10], ["Conditioner", 10], ["Towel", 10], ["Toilet Paper", 10], ["Mirror", 10], ["Sink", 10], ["Shower", 10], ["Bathtub", 10, ["tub"]], ["Toilet", 10], ["Comb", 10], ["Brush", 10, ["hairbrush"]], ["Razor", 10], ["Shaving Cream", 10], ["Deodorant", 10], ["Perfume", 10], ["Lotion", 10], ["Moisturizer", 15], ["Mouthwash", 10], ["Floss", 10], ["Plunger", 10], ["Bath Mat", 10], ["Scale", 15], ["Hair Dryer", 10], ["Loofah", 15], ["Sponge", 10], ["Cotton Swabs", 15, ["q-tips"]], ["Nail Clippers", 15], ["Tweezers", 15], ["Tissue Box", 10], ["Hand Wash", 10], ["Body Wash", 10], ["Shower Curtain", 10], ["Toilet Brush", 15], ["Bidet", 15], ["Bath Bomb", 15], ["Pumice Stone", 60], ["Tongue Scraper", 60], ["Robe", 15, ["bathrobe"]], ["Shower Cap", 30], ["Epsom Salt", 60], ["Washcloth", 30]]),
       pack("ocean-creature", "nature", "Nature", "Name a creature that lives in the ocean", [["Shark", 10], ["Whale", 10], ["Dolphin", 10], ["Octopus", 10], ["Squid", 10], ["Jellyfish", 10], ["Crab", 10], ["Lobster", 10], ["Shrimp", 10, ["prawn"]], ["Starfish", 10, ["sea star"]], ["Sea Turtle", 10, ["turtle"]], ["Seahorse", 10], ["Clownfish", 10], ["Eel", 10, ["moray eel"]], ["Stingray", 10], ["Manta Ray", 15], ["Seal", 10], ["Sea Lion", 10], ["Walrus", 15], ["Narwhal", 15], ["Orca", 10, ["killer whale"]], ["Manatee", 30], ["Swordfish", 15], ["Tuna", 10], ["Salmon", 10], ["Pufferfish", 15], ["Anglerfish", 15], ["Hammerhead", 15], ["Barracuda", 30], ["Coral", 15], ["Sea Urchin", 30], ["Clam", 15], ["Oyster", 15], ["Mussel", 30], ["Scallop", 30], ["Anemone", 30], ["Barnacle", 60], ["Krill", 30], ["Plankton", 15], ["Nautilus", 60], ["Coelacanth", 85], ["Giant Squid", 30], ["Blobfish", 30], ["Dugong", 60], ["Sea Cucumber", 60], ["Vampire Squid", 85], ["Oarfish", 85], ["Axolotl", 15]]),
@@ -3901,8 +3909,7 @@
     function updateRetryBadge() {
       const el = document.getElementById('retryBadge');
       if (!settings.forgiving) { el.textContent = 'STRICT MODE'; el.className = 'font-silk text-[11px] text-rose-300'; }
-      else if (game.retriesLeft > 0) { el.textContent = `${game.retriesLeft} FREE RETRY LEFT`; el.className = 'font-silk text-[11px] text-lime-300'; }
-      else { el.textContent = '0 RETRIES LEFT'; el.className = 'font-silk text-[11px] text-amber-300/75'; }
+      else { el.textContent = '∞ UNLIMITED GUESSES'; el.className = 'font-silk text-[11px] text-lime-300'; }
     }
 
     function renderRound() {
@@ -4102,12 +4109,12 @@
         }
       }
 
-      if (game.retriesLeft > 0) {
-        game.retriesLeft--; updateRetryBadge();
+      if (settings.forgiving) {
+        updateRetryBadge();
         chipTone(240, 0.08, 'square', 0.03);
         const card = document.getElementById('promptCard');
         card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
-        document.getElementById('retryNoticeText').textContent = window._lastWikiReject ? `${window._lastWikiReject} (Free retry!)` : `"${raw}" wasn't found — free retry! Try another spelling or answer.`;
+        document.getElementById('retryNoticeText').textContent = window._lastWikiReject ? `${window._lastWikiReject} (Try again!)` : `"${raw}" wasn't found — keep guessing!`;
         document.getElementById('retryNotice').classList.remove('hidden');
         inputEl.select(); inputEl.focus(); return;
       }
@@ -7361,8 +7368,16 @@
     });
 
     function pickSwellPrompt() {
-      const pool = getAllPrompts().filter(p => (p.answers || []).length >= 12);
-      return pool[Math.floor(Math.random() * pool.length)] || getAllPrompts()[0];
+      const HARD_SWELL_RX = /\b(subatomic|elementary particle|theorem|paradox|treaty|constellation|landlocked|fossil|geological|protocol|acronym|file extension|bone in the human|architect|knot|battle|bioluminesc|echolocat|marsupial|amphibian|sub-species|microorganism)\b/i;
+      const all = getAllPrompts();
+      // Prefer broader, party-friendly prompts with plenty of easy/common answers!
+      const easyPool = all.filter(p => {
+        const ans = p.answers || [];
+        const commonCount = ans.filter(a => a && a.score > 0 && a.score <= 15).length;
+        return ans.length >= 18 && commonCount >= 6 && !HARD_SWELL_RX.test(p.prompt || '');
+      });
+      const fallbackPool = easyPool.length ? easyPool : all.filter(p => (p.answers || []).length >= 12);
+      return fallbackPool[Math.floor(Math.random() * fallbackPool.length)] || all[0];
     }
 
     function startSwellGame() {
@@ -7447,7 +7462,7 @@
         banner.className = 'font-silk text-xs font-bold text-amber-300';
         input.disabled = true; btn.disabled = true;
       } else if (cur) {
-        banner.textContent = `${cur.name.toUpperCase()}'S TURN — PASS THE CAN!`;
+        banner.textContent = (cur.isYou || cur.name.toLowerCase() === 'you') ? 'YOUR TURN — PASS THE CAN!' : `${cur.name.toUpperCase()}'S TURN — PASS THE CAN!`;
         banner.className = 'font-silk text-xs font-bold text-lime-300';
         input.disabled = false; btn.disabled = false;
         input.focus();
@@ -9304,7 +9319,7 @@
       const entries = [{
         name: myName,
         isYou: true,
-        dailyScore: stats.dailyDate === todayKey() ? (stats.dailyScore || 0) : 0,
+        dailyScore: (stats.lastDailyDate === todayKey() || stats.dailyDate === todayKey()) ? (stats.lastDailyScore || stats.dailyScore || 0) : 0,
         bestScore: stats.bestScore || 0,
         credits: stats.credits || 0,
         skinsCount: mySkins,
@@ -9396,11 +9411,13 @@
     let _supaUser = null;
 
     function setCloudStatus(msg, colClass = 'text-emerald-300') {
-      const el = document.getElementById('lbCloudSyncStatus');
-      if (!el) return;
-      el.className = `font-silk text-[10px] text-center ${colClass}`;
-      el.textContent = msg;
-      el.classList.remove('hidden');
+      ['lbCloudSyncStatus', 'acctCloudSyncStatus'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = `font-silk text-[10px] text-center ${colClass}`;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      });
     }
 
     function getSupaClient() {
@@ -9416,9 +9433,10 @@
     }
 
     function updateCloudSyncButtonLabel() {
-      const btn = document.getElementById('lbCloudSyncBtn');
-      if (!btn) return;
-      btn.textContent = _supaUser ? '☁ SYNC NOW' : '☁ SIGN IN & SYNC';
+      ['lbCloudSyncBtn', 'acctCloudSyncBtn'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.textContent = _supaUser ? '☁ SYNC NOW' : '☁ SIGN IN & SYNC';
+      });
     }
 
     async function pullCloudSaveAndMerge() {
@@ -9445,6 +9463,14 @@
           data.owned_skins.forEach(sk => { if (!cur.has(sk)) { cur.add(sk); changed = true; } });
           stats.ownedSkins = Array.from(cur);
         }
+        if (data.equipped_skin && Array.isArray(stats.ownedSkins) && stats.ownedSkins.includes(data.equipped_skin) && (!stats.equippedSkin || stats.equippedSkin === 'milk')) {
+          stats.equippedSkin = data.equipped_skin;
+          changed = true;
+        }
+        const cloudPityLeg = Number(data.pity_leg || 0);
+        if (cloudPityLeg > (stats.pityLeg || 0)) { stats.pityLeg = cloudPityLeg; changed = true; }
+        const cloudPityMyth = Number(data.pity_mythic || 0);
+        if (cloudPityMyth > (stats.pityMythic || 0)) { stats.pityMythic = cloudPityMyth; changed = true; }
         if (data.display_name && (!stats.profile || !stats.profile.name)) {
           stats.profile = Object.assign({}, stats.profile || {}, { name: data.display_name });
           changed = true;
@@ -9453,7 +9479,11 @@
           saveState();
           if (typeof refreshGlobalUI === 'function') refreshGlobalUI();
         }
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        try { console.warn('[EXPIRED Cloud Pull]', e); } catch (_) {}
+        return false;
+      }
     }
 
     async function syncSaveToCloud(manual = false) {
@@ -9478,6 +9508,12 @@
       }
 
       try {
+        // ALWAYS pull & merge from cloud BEFORE uploading on manual sync so a fresh device (e.g. iPad)
+        // inherits your phone's higher credits, skins, best score & streak instead of overwriting them!
+        if (manual) {
+          setCloudStatus('☁ Pulling latest cloud save...', 'text-sky-300');
+          await pullCloudSaveAndMerge();
+        }
         const displayName = (stats.profile && stats.profile.name)
           ? stats.profile.name
           : (_supaUser.user_metadata?.full_name || _supaUser.email?.split('@')[0] || 'Player');
@@ -9499,7 +9535,7 @@
 
         // 2) Post latest leaderboard scores (deduped in localStorage so no spam rows!)
         const dk = todayKey();
-        const dailyScore = stats.dailyDate === dk ? Math.floor(stats.dailyScore || 0) : 0;
+        const dailyScore = (stats.lastDailyDate === dk || stats.dailyDate === dk) ? Math.floor(stats.lastDailyScore || stats.dailyScore || 0) : 0;
         const bestScore = Math.floor(stats.bestScore || 0);
         const credits = Math.floor(stats.credits || 0);
         const lastKey = 'expired_supa_posted_v40';
@@ -9530,7 +9566,9 @@
           if (typeof renderGlobalLeaderboards === 'function') renderGlobalLeaderboards(window._globalLbMode || 'daily');
         }
       } catch (e) {
-        if (manual) setCloudStatus('Cloud sync failed — your local save is untouched.', 'text-rose-300');
+        const detail = (e && (e.message || e.error_description)) ? `: ${String(e.message || e.error_description).slice(0, 70)}` : '';
+        try { console.warn('[EXPIRED Cloud Sync]', e); } catch (_) {}
+        if (manual) setCloudStatus(`Cloud sync failed${detail} — local save safe.`, 'text-rose-300');
       }
     }
 
@@ -9557,6 +9595,7 @@
     }
 
     document.getElementById('lbCloudSyncBtn')?.addEventListener('click', () => syncSaveToCloud(true));
+    document.getElementById('acctCloudSyncBtn')?.addEventListener('click', () => syncSaveToCloud(true));
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initSupabaseCloudSync);
     } else {
