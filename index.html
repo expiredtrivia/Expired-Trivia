@@ -651,18 +651,25 @@
             <div class="font-pixel text-[11px] sm:text-xs">🥫 PUFFED PANIC</div>
             <div class="text-[10px] font-semibold text-[#2d0a12] mt-0.5">Pass the bulging can before it pops!</div>
           </div>
-
-      <!-- My Pantry Customization CTA -->
-      <div class="w-full max-w-xl">
-        <button id="homePantryBtn" type="button" class="pixel-btn w-full bg-amber-300 text-[#13111c] px-4 py-3 flex items-center justify-between gap-2 text-left">
-          <div>
-            <div class="font-pixel text-[11px] sm:text-xs">🧊 MY PANTRY</div>
-            <div class="font-silk text-[10px] font-bold text-[#3b2202] mt-1">Decorate your shelf with rare pixel props!</div>
-          </div>
-          <span class="font-silk text-xs font-bold bg-[#13111c] text-amber-300 px-2.5 py-1">OPEN →</span>
+          <span class="font-silk text-[10px] font-bold bg-[#13111c] text-rose-300 px-2 py-1 whitespace-nowrap">PARTY →</span>
         </button>
       </div>
-          <span class="font-silk text-[10px] font-bold bg-[#13111c] text-rose-300 px-2 py-1 whitespace-nowrap">PARTY →</span>
+
+      <!-- Row 3: My Pantry (5th) & Leaderboards (6th) -->
+      <div class="w-full max-w-xl grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="homePantryBtn" type="button" class="pixel-btn bg-amber-300 text-[#13111c] px-4 py-3 flex items-center justify-between gap-2 text-left">
+          <div>
+            <div class="font-pixel text-[11px] sm:text-xs">🧊 MY PANTRY</div>
+            <div class="text-[10px] font-semibold text-[#3b2202] mt-0.5">Decorate your shelf with rare props!</div>
+          </div>
+          <span class="font-silk text-[10px] font-bold bg-[#13111c] text-amber-300 px-2 py-1 whitespace-nowrap">OPEN →</span>
+        </button>
+        <button id="homeLeaderboardsBtn" type="button" class="pixel-btn bg-violet-400 text-[#13111c] px-4 py-3 flex items-center justify-between gap-2 text-left">
+          <div>
+            <div class="font-pixel text-[11px] sm:text-xs">🏆 LEADERBOARDS</div>
+            <div class="text-[10px] font-semibold text-[#1e0b3a] mt-0.5">Daily, Credits, Skins, Streak &amp; Best!</div>
+          </div>
+          <span class="font-silk text-[10px] font-bold bg-[#13111c] text-violet-300 px-2 py-1 whitespace-nowrap">RANK →</span>
         </button>
       </div>
 
@@ -754,6 +761,17 @@
 
         <div id="retryNotice" class="hidden pixel-box-soft px-3 py-2 border-amber-400 text-xs text-amber-200">
           <span id="retryNoticeText">Not found — free retry!</span>
+        </div>
+
+        <!-- V40 Krillion-style "Did You Mean?" Autocorrect Nudge -->
+        <div id="didYouMeanBox" class="hidden pixel-box-soft px-3.5 py-3 border-sky-400 bg-[#0f172a] space-y-2.5">
+          <div class="font-silk text-[11px] sm:text-xs text-sky-200 leading-snug">
+            DID YOU MEAN TO PUT <strong id="didYouMeanText" class="text-amber-300">"..."</strong>?
+          </div>
+          <div class="flex gap-2">
+            <button id="didYouMeanYesBtn" type="button" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-3.5 py-2 flex-1">YES, USE IT</button>
+            <button id="didYouMeanNoBtn" type="button" class="pixel-btn bg-[#342e4f] text-slate-100 font-silk text-[10px] font-bold px-3.5 py-2 flex-1">NO, KEEP MINE</button>
+          </div>
         </div>
 
         <form id="answerForm" class="flex flex-col sm:flex-row gap-2.5" autocomplete="off">
@@ -1684,6 +1702,46 @@
   </div>
 
 
+  <!-- ==================== UNIFIED LEADERBOARDS MODAL (V40) ==================== -->
+  <div id="leaderboardsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/88 safe-modal">
+    <div class="pixel-box w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden border-violet-300">
+      <div class="px-5 py-3.5 border-b-4 border-[#3f3959] flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-pixel text-sm sm:text-base text-violet-300">🏆 LEADERBOARDS</h2>
+          <p class="text-[11px] text-slate-300 mt-1">Switch boards below · <span id="lbCloudBadge" class="font-silk text-[10px] text-amber-300 font-bold">LOCAL + FRIENDS</span></p>
+        </div>
+        <button id="closeLeaderboardsBtn" type="button" class="pixel-btn bg-rose-400 text-[#13111c] font-silk text-xs font-bold px-2.5 py-1">X</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto scroll-thin space-y-3.5">
+        <!-- Category Switcher Tabs -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5" id="globalLbTabs">
+          <button type="button" data-glb="daily" class="glb-tab-btn pixel-btn bg-lime-400 text-[#13111c] font-silk text-[9px] font-bold py-2">DAILY</button>
+          <button type="button" data-glb="best" class="glb-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[9px] font-bold py-2">BEST RUN</button>
+          <button type="button" data-glb="credits" class="glb-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[9px] font-bold py-2">CREDITS</button>
+          <button type="button" data-glb="skins" class="glb-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[9px] font-bold py-2">SKINS</button>
+          <button type="button" data-glb="streak" class="glb-tab-btn pixel-btn bg-[#342e4f] text-slate-200 font-silk text-[9px] font-bold py-2">STREAK</button>
+        </div>
+
+        <div id="globalLbMeta" class="font-silk text-[10px] text-sky-300 text-center"></div>
+
+        <!-- Leaderboard Rows -->
+        <div id="globalLbRows" class="space-y-2"></div>
+
+        <!-- Cloud Sync Note -->
+        <div class="pixel-box-soft p-3 border-violet-400/60 bg-[#120e20] text-[11px] text-slate-300 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>Already signed in? Your existing credits, skins, streak &amp; Pantry stay saved safely in your browser and merge automatically when cloud sync is enabled.</span>
+          <div class="flex flex-wrap gap-2">
+            <button id="lbCloudSyncBtn" type="button" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[9px] font-bold px-3 py-1.5 whitespace-nowrap">☁ CLOUD SYNC</button>
+            <button id="lbOpenAccountBtn" type="button" class="pixel-btn bg-sky-300 text-[#13111c] font-silk text-[9px] font-bold px-3 py-1.5 whitespace-nowrap">ACCOUNT / FRIENDS</button>
+          </div>
+        </div>
+        <div id="lbCloudSyncStatus" class="hidden font-silk text-[10px] text-center text-emerald-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     // =========================================================================
     // GOOGLE OAUTH CONFIG HOOK (paste your Client ID when hosting live!)
@@ -1693,6 +1751,7 @@
     // Format: [{ "code": "MYCODE", "credits": 500, "skin": "radmilk" }]
     const PROMO_CODES_URL = "https://gist.githubusercontent.com/jeandacoder/0312556d3514f2516ca1c730ab1d0688/raw";
     const OWNER_EMAIL = "bighaydeman@gmail.com";
+    const SUPABASE_URL = "https://dqvuiaczanulnlzubyus.supabase.co";
     function isPromoOwner() {
       return Boolean(stats.profile && stats.profile.isGoogle && String(stats.profile.email || "").trim().toLowerCase() === OWNER_EMAIL.toLowerCase());
     }
@@ -1703,7 +1762,7 @@
     const TIERS = {
       0:   { label: 'TOSSED',   emoji: '⬛', cls: 'tier-0',   credits: 0,   msg: 'Tossed in the bin — didn\'t match this aisle.' },
       10:  { label: 'FRESH',    emoji: '🟦', cls: 'tier-10',  credits: 10,  msg: 'Still front-of-the-shelf fresh! Everyone grabs this first.' },
-      15:  { label: 'TRYHARD',  emoji: '🟧', cls: 'tier-15',  credits: 15,  msg: 'Fake-expired! The "quirky" pick everyone checks first.' },
+      15:  { label: 'FAKE EXP', emoji: '🟧', cls: 'tier-15',  credits: 15,  msg: 'FAKE EXPIRED! Looked rare, acted rare… still way too famous!' },
       30:  { label: 'STALE',    emoji: '🟩', cls: 'tier-30',  credits: 35,  msg: 'Lost its crunch — sitting behind the milk cartons.' },
       60:  { label: 'VINTAGE',  emoji: '🟪', cls: 'tier-60',  credits: 75,  msg: 'Properly dusty! Way past the best-by sticker.' },
       85:  { label: 'FOSSIL',   emoji: '🩷', cls: 'tier-85',  credits: 130, msg: 'Buried under freezer frost! A forgotten relic.' },
@@ -2770,11 +2829,35 @@
 
           const rawExpired = Math.min(100, obscurityPts + dustPts + relicPts);
           let score = 10;
+          // Elusive FAKE EXPIRED (15d): capped at ONLY 3-4 answers per prompt!
+          // Everything else in the mid-band bumps cleanly up to 30 (300 pts / STALE).
+          if (!prompt._fakeExpiredSet) {
+            const picked = new Set();
+            const cands = (Array.isArray(prompt.answers) ? prompt.answers : [])
+              .filter(a => a && a.score <= 30)
+              .map(a => norm(a.name));
+            // Deterministically pick up to 3 curated candidates (plus room for 1 wiki surprise = 3-4 total max)
+            cands.sort((a, b) => {
+              const ha = ((prompt.id || '').length * 17 + a.charCodeAt(0) * 31 + a.length * 7) % 97;
+              const hb = ((prompt.id || '').length * 17 + b.charCodeAt(0) * 31 + b.length * 7) % 97;
+              return ha - hb;
+            });
+            for (const c of cands.slice(0, 3)) picked.add(c);
+            prompt._fakeExpiredSet = picked;
+          }
+          const candKey = norm(cleanTitle(hit.title));
+          let nameHash = 0;
+          const hKey = (prompt.id || '') + '|' + candKey;
+          for (let hi = 0; hi < hKey.length; hi++) nameHash = (nameHash * 31 + hKey.charCodeAt(hi)) | 0;
+          const inCuratedFake = prompt._fakeExpiredSet.has(candKey);
+          const isRareWikiFake = (!inCuratedFake && prompt._fakeExpiredSet.size < 4 && Math.abs(nameHash) % 16 === 0 && obscurityPts <= 14 && (hasRelicWord || Boolean(yearMatch)) && rawExpired >= 28 && rawExpired <= 47);
+          const isElusiveFakeExpired = inCuratedFake || isRareWikiFake;
+          if (isRareWikiFake) prompt._fakeExpiredSet.add(candKey);
           if (rawExpired >= 84) score = 100;
           else if (rawExpired >= 66) score = 85;
           else if (rawExpired >= 48) score = 60;
-          else if (rawExpired >= 30) score = 30;
-          else if (rawExpired >= 20) score = 15;
+          else if (isElusiveFakeExpired) score = 15;
+          else if (rawExpired >= 24) score = 30;
           else score = 10;
 
           return {
@@ -2817,7 +2900,7 @@
                 const okTok = promptTokens.some(tok => hasWholePhrase(hComb, tok));
                 if (okAllow && !hitDeny && okTok) {
                   const artLen = hp.length || hExtract.length * 4;
-                  const autoScore = artLen < 6000 ? 85 : artLen < 18000 ? 60 : artLen < 45000 ? 30 : 15;
+                  const autoScore = artLen < 6000 ? 85 : artLen < 18000 ? 60 : artLen < 45000 ? 30 : 10;
                   return {
                     name: hh.title.replace(/\s*\([^)]*\)\s*$/, ''),
                     score: autoScore,
@@ -2830,9 +2913,98 @@
           }
         } catch (e) {}
       }
+      // V40 Step 2.5: Live Supabase AI Judge Edge Function (keeps Gemini API key safely server-side!)
+      const SUPABASE_AI_JUDGE_URL = 'https://dqvuiaczanulnlzubyus.supabase.co/functions/v1/ai-judge';
+      try {
+        const aiRes = await fetch(SUPABASE_AI_JUDGE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt: prompt.prompt,
+            category: prompt.category || 'General',
+            answer: rawInput
+          })
+        });
+        if (aiRes.ok) {
+          const ai = await aiRes.json();
+          if (ai && ai.valid) {
+            const validScores = [10, 30, 60, 85, 100];
+            const aiScore = validScores.includes(Number(ai.score)) ? Number(ai.score) : 30;
+            return {
+              name: String(ai.name || rawInput),
+              score: aiScore,
+              note: `${translatedNote}VERIFIED BY AI JUDGE`,
+              extract: String(ai.reason || '').slice(0, 140)
+            };
+          }
+          if (ai && !ai.valid && ai.didYouMean) {
+            return {
+              rejected: true,
+              reason: String(ai.reason || bestReject || `"${rawInput}" didn't clearly match "${prompt.prompt}".`),
+              suggestion: String(ai.didYouMean)
+            };
+          }
+          if (ai && !ai.valid && ai.reason) {
+            bestReject = String(ai.reason);
+          }
+        }
+      } catch (e) {}
+
+      // V40 Step 3: Smart Wikidata entity/description fallback when Wikipedia's strict category check misses
+      try {
+        const wdUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(queryInput)}&language=en&limit=10&format=json&origin=*`;
+        const wdRes = await fetch(wdUrl);
+        if (wdRes.ok) {
+          const wdData = await wdRes.json();
+          const wdItems = wdData?.search || [];
+          const qWords = q.split(' ').filter(w => w.length > 2);
+          const TOO_GENERAL = new Set(['thing','things','stuff','item','object','food','drink','beverage','fruit','vegetable','snack','meal','dish','meat','sweet','dessert','animal','bird','fish','bug','insect','plant','tree','flower','movie','film','show','series','song','music','band','singer','artist','actor','actress','director','person','people','human','game','sport','team','player','athlete','city','town','country','place','planet','star','color','colour','car','vehicle','brand','company','app','website','book','word','name','number','tool','toy','cloth','clothes','shoe','shoes','music genre','movie genre']);
+          const qNormWords = q.split(' ').filter(Boolean);
+          const isTooGeneral = TOO_GENERAL.has(q) || (qNormWords.length === 1 && promptTokens.includes(q));
+          const isGibberish = isTooGeneral || rawInput.trim().length < 2 || /^(.)\1{2,}$/.test(q.replace(/\s+/g, '')) || !/[a-z]/i.test(q);
+          for (const item of wdItems) {
+            if (isGibberish) break;
+            const label = String(item.label || '');
+            const desc = String(item.description || '');
+            const wdComb = (label + ' | ' + desc).toLowerCase();
+            if (!desc || desc.length < 4) continue;
+            const titleMatch = cleanTitle(label).includes(q) || (qWords.length > 0 && qWords.every(w => norm(label).includes(w)));
+            if (!titleMatch) continue;
+            const allowOk = rule
+              ? rule.allow.some(k => hasWholePhrase(wdComb, k) || (k.length >= 5 && wdComb.includes(k)))
+              : promptTokens.some(tok => hasWholePhrase(wdComb, tok) || (tok.length >= 5 && wdComb.includes(tok.slice(0, -1))));
+            const denyHit = rule && rule.deny.some(k => hasWholePhrase(desc.toLowerCase(), k));
+            if (allowOk && !denyHit) {
+              // Estimate rarity conservatively from description/obscurity cues
+              const descLen = desc.length;
+              const autoScore = /ancient|extinct|discontinued|obscure|defunct|historical/i.test(desc) ? 60 : (descLen > 38 ? 30 : 10);
+              return {
+                name: label,
+                score: autoScore,
+                note: `${translatedNote}VERIFIED VIA SMART FALLBACK (WIKIDATA)`,
+                extract: desc.slice(0, 120)
+              };
+            }
+          }
+        }
+      } catch (e) {}
+
+      // Return Wikipedia's spelling suggestion (if available) to power "Did You Mean?"
+      let wikiSuggest = '';
+      try {
+        const sg = sData?.query?.searchinfo?.suggestion || '';
+        if (sg && norm(sg) !== q) wikiSuggest = sg;
+        else if (sData?.query?.search?.[0]?.title && norm(cleanTitle(sData.query.search[0].title)) !== q) {
+          const t0 = cleanTitle(sData.query.search[0].title);
+          if (t0.length >= 2 && norm(t0) !== q && typeof levenshtein === 'function' && levenshtein(q, norm(t0)) <= Math.max(2, Math.floor(q.length * 0.35))) {
+            wikiSuggest = sData.query.search[0].title.replace(/\s*\([^)]*\)\s*$/, '');
+          }
+        }
+      } catch (e) {}
       return {
         rejected: true,
-        reason: bestReject || `"${rawInput}" didn't clearly match "${prompt.prompt}".`
+        reason: bestReject || `"${rawInput}" didn't clearly match "${prompt.prompt}".`,
+        suggestion: wikiSuggest
       };
     }
 
@@ -3054,7 +3226,7 @@
       document.getElementById('promptText').textContent = prompt.prompt;
       if (typeof resetInlineScannerIdle === 'function') resetInlineScannerIdle();
       const _pc = document.getElementById('promptCard'); if (_pc) { _pc.classList.remove('prompt-pop', 'card-shake', 'card-glow-rare'); void _pc.offsetWidth; _pc.classList.add('prompt-pop'); }
-      document.getElementById('retryNotice').classList.add('hidden');
+      document.getElementById('retryNotice').classList.add('hidden'); if (typeof hideDidYouMean === 'function') hideDidYouMean(); _dymDismissed = new Set();
       document.getElementById('verifyHint').classList.add('hidden');
       document.getElementById('feedbackPanel').classList.add('hidden');
       document.getElementById('skipBtn').classList.remove('hidden');
@@ -3092,16 +3264,119 @@
       }, 90);
     }
 
+    // V40 Krillion-style "Did You Mean?" nudge helpers
+    let _dymPending = null;
+    let _dymDismissed = new Set();
+
+    function hideDidYouMean() {
+      const box = document.getElementById('didYouMeanBox');
+      if (box) box.classList.add('hidden');
+      _dymPending = null;
+    }
+
+    function showDidYouMean(suggestion, originalRaw) {
+      const box = document.getElementById('didYouMeanBox');
+      const txt = document.getElementById('didYouMeanText');
+      if (!box || !txt || !suggestion) return false;
+      const key = norm(originalRaw) + '|' + norm(suggestion);
+      if (_dymDismissed.has(key)) return false;
+      _dymPending = { suggestion, originalRaw, key };
+      txt.textContent = `"${suggestion}"`;
+      document.getElementById('retryNotice')?.classList.add('hidden');
+      box.classList.remove('hidden');
+      chipTone(540, 0.07, 'sine', 0.035);
+      return true;
+    }
+
+    function findCloseLocalSuggestion(prompt, raw) {
+      const q = norm(raw);
+      if (!q || q.length < 2 || !prompt || !Array.isArray(prompt.answers)) return null;
+      const qCompact = q.replace(/\s+/g, '');
+      const STOP_INIT = new Set(['of','the','and','a','an','in','to','for','on']);
+      let best = null, bestScore = 0;
+      for (const ans of prompt.answers) {
+        const cand = norm(ans.name);
+        if (!cand || cand === q) continue;
+        const words = cand.split(' ').filter(Boolean);
+        let matchScore = 0;
+        // 1) Initials / abbreviation match (e.g., "lotr" -> "Lord of the Rings", "mj" -> "Michael Jackson")
+        const initAll = words.map(w => w[0]).join('');
+        const initCore = words.filter(w => !STOP_INIT.has(w)).map(w => w[0]).join('');
+        if ((qCompact.length >= 2 && (qCompact === initAll || qCompact === initCore))) {
+          matchScore = 0.96;
+        }
+        // 2) Prefix / nickname / partial token overlap (e.g., "spidey", "russo", "potter")
+        else if (q.length >= 3 && (cand.startsWith(q) || words.some(w => w.length >= 3 && (w === q || w.startsWith(q) || q.startsWith(w))))) {
+          matchScore = Math.max(matchScore, 0.86);
+        }
+        // 3) Check aliases if provided on answer object
+        else if (Array.isArray(ans.aliases) && ans.aliases.some(al => {
+          const na = norm(al);
+          return na && (na === q || (q.length >= 3 && na.includes(q)));
+        })) {
+          matchScore = 0.92;
+        }
+        // 4) Typo / letters-off Levenshtein similarity
+        if (typeof levenshtein === 'function') {
+          const maxD = Math.max(2, Math.floor(Math.max(q.length, cand.length) * 0.42));
+          const d = levenshtein(q, cand);
+          if (d <= maxD) {
+            const sim = 1 - (d / Math.max(q.length, cand.length));
+            if (sim > matchScore) matchScore = sim;
+          }
+        }
+        if (matchScore > bestScore && matchScore >= 0.56) {
+          bestScore = matchScore;
+          best = ans.name;
+        }
+      }
+      return best;
+    }
+
+    document.getElementById('didYouMeanYesBtn')?.addEventListener('click', () => {
+      if (!_dymPending) return;
+      const pick = _dymPending.suggestion;
+      hideDidYouMean();
+      const inputEl = document.getElementById('answerInput');
+      if (inputEl) inputEl.value = pick;
+      window._skipDymOnce = true;
+      handleSubmit({ preventDefault() {} });
+    });
+
+    document.getElementById('didYouMeanNoBtn')?.addEventListener('click', () => {
+      if (!_dymPending) return;
+      const { originalRaw, key } = _dymPending;
+      _dymDismissed.add(key);
+      hideDidYouMean();
+      const inputEl = document.getElementById('answerInput');
+      if (inputEl) { inputEl.value = originalRaw; inputEl.focus(); }
+      if (game.retriesLeft > 0) {
+        game.retriesLeft--; updateRetryBadge();
+        document.getElementById('retryNoticeText').textContent = window._lastWikiReject ? `${window._lastWikiReject} (Free retry!)` : `Kept "${originalRaw}" — try another answer!`;
+        document.getElementById('retryNotice')?.classList.remove('hidden');
+      } else {
+        clearTimer();
+        finalizeAnswer(originalRaw, 0, null, window._lastWikiReject || `"${originalRaw}" wasn't matched this round.`, 'miss');
+      }
+    });
+
     async function handleSubmit(e) {
       e.preventDefault();
       if (game.locked || !game.active) return;
       const inputEl = document.getElementById('answerInput');
       const raw = inputEl.value.trim();
       if (!raw) { inputEl.focus(); return; }
+      const skipDym = Boolean(window._skipDymOnce);
+      window._skipDymOnce = false;
+      hideDidYouMean();
 
       const prompt = game.prompts[game.index];
       const match = matchLocalAnswer(prompt, raw);
       if (match) {
+        // Fuzzy match? Nudge the user Krillion-style before locking it in!
+        if (!match.exact && !skipDym && norm(raw) !== norm(match.answer.name)) {
+          if (showDidYouMean(match.answer.name, raw)) return;
+        }
         clearTimer();
         finalizeAnswer(raw, match.answer.score, match.answer.name, match.exact ? '' : `AUTOCORRECT → ${match.answer.name.toUpperCase()}`, 'db');
         return;
@@ -3121,6 +3396,11 @@
           }
           if (wiki && wiki.rejected) {
             window._lastWikiReject = wiki.reason;
+            if (!skipDym) {
+              const localSug = findCloseLocalSuggestion(prompt, raw);
+              const sug = localSug || wiki.suggestion || '';
+              if (sug && showDidYouMean(sug, raw)) return;
+            }
           } else {
             window._lastWikiReject = '';
           }
@@ -3228,7 +3508,7 @@
     const SCAN_TIERS = {
       0:   { dur: 5200, label: 'SPOILED!',  sub: 'SHORT-CIRCUIT',  col: '#fb7185', accent: '#4ade80', bg1: '#2a0b14', bg2: '#12060a', siren: '#ef4444' },
       10:  { dur: 5000, label: 'FRESH',     sub: 'CHECKOUT OK',    col: '#e2e8f0', accent: '#a3e635', bg1: '#1e293b', bg2: '#0f172a', siren: '#cbd5e1' },
-      15:  { dur: 5400, label: 'CHILLED',   sub: 'FRIDGE BREEZE',  col: '#7dd3fc', accent: '#e0f2fe', bg1: '#102840', bg2: '#081624', siren: '#38bdf8' },
+      15:  { dur: 8600, label: 'FAKE EXP!', sub: 'GOTCHA! FAKE',   col: '#fb923c', accent: '#ef4444', bg1: '#2a0f08', bg2: '#120604', siren: '#f97316' },
       30:  { dur: 5800, label: 'AGED',      sub: 'CELLAR DUST',    col: '#fcd34d', accent: '#d97706', bg1: '#2b1e10', bg2: '#140d06', siren: '#f59e0b' },
       60:  { dur: 6500, label: 'VINTAGE!',  sub: 'DEEP FREEZE',    col: '#38bdf8', accent: '#a5f3fc', bg1: '#0a2544', bg2: '#041126', siren: '#38bdf8' },
       85:  { dur: 7500, label: 'FOSSIL!!',  sub: 'RELIC VAULT',    col: '#facc15', accent: '#fb923c', bg1: '#3a2406', bg2: '#160d02', siren: '#f59e0b' },
@@ -3381,13 +3661,20 @@
         const t = isIdle ? 0 : isHold ? 1 : Math.min(1, elapsed / realTier.dur);
 
         const revealed = isHold || (!isIdle && t >= act3Start + 0.08);
-        const visual = (isIdle || !revealed) ? NEUTRAL_THEME : realTier;
+        const fakePhase = (_scanState.score === 15 && !isHold && revealed && t < 0.85);
+        const fakeGlitch = (_scanState.score === 15 && !isHold && t >= 0.85 && t < 0.91);
+        const displayTier = fakePhase ? SCAN_TIERS[100] : realTier;
+        const displayScore = fakePhase ? 100 : _scanState.score;
+        const visual = (isIdle || !revealed) ? NEUTRAL_THEME : displayTier;
 
         // Shake only during mystery suspense rumble OR after reveal slam!
         let shX = 0, shY = 0;
         if (_scanState.mode === 'scanning') {
-          if (revealed && t < act3Start + 0.26) {
-            const mag = _scanState.score >= 85 ? 9 : _scanState.score === 0 ? 7 : _scanState.score === 60 ? 5 : 2;
+          if (fakeGlitch) {
+            shX = Math.round((Math.random() - 0.5) * 18);
+            shY = Math.round((Math.random() - 0.5) * 14);
+          } else if (revealed && t < act3Start + 0.26) {
+            const mag = displayScore >= 85 ? 9 : displayScore === 0 ? 7 : displayScore === 60 ? 5 : 2;
             shX = Math.round((Math.random() - 0.5) * mag * 2);
             shY = Math.round((Math.random() - 0.5) * mag * 2);
           } else if (t > act1End && t < act3Start) {
@@ -3453,22 +3740,35 @@
             if (Math.random() < 0.25) {
               _scanState.particles.push({ x: 130 + Math.random()*110, y: 140, vx: (Math.random()-0.5)*1.2, vy: -1.6, life: 1, decay: 0.025, col: '#a7f3d0', sz: 4 });
             }
-          } else if (_scanState.score === 15) {
-            // 15d CHILLED — Frost Cyan & Glacier Blue WALK-IN COOLER
-            const cg = g.createLinearGradient(0, 0, 0, 210);
-            cg.addColorStop(0, '#0c4a6e'); cg.addColorStop(1, '#082f49');
-            g.fillStyle = cg; g.fillRect(0, 0, 480, 210);
-            // Metal cooler wire rack bars
-            g.fillStyle = 'rgba(186,230,253,0.14)';
-            for (let wy = 44; wy < 160; wy += 24) g.fillRect(0, wy, 480, 2);
-            // Gusty cold air streaks + gentle snow
-            for (let w = 0; w < 6; w++) {
-              const wx = ((now / 3.2 + w * 86) % 520) - 40;
-              g.fillStyle = 'rgba(224,242,254,0.42)';
-              g.fillRect(wx, 40 + w * 20, 56, 3);
+          } else if (displayScore === 15) {
+            // 15d FAKE EXPIRED!! — Shattered crimson/orange glitch aftermath!
+            const fg = g.createLinearGradient(0, 0, 480, 210);
+            fg.addColorStop(0, '#451a03'); fg.addColorStop(0.55, '#4c0519'); fg.addColorStop(1, '#09090b');
+            g.fillStyle = fg; g.fillRect(0, 0, 480, 210);
+            // Warning hazard stripes
+            g.fillStyle = 'rgba(251,146,60,0.14)';
+            for (let hx = -40; hx < 520; hx += 40) {
+              g.beginPath(); g.moveTo(hx, 24); g.lineTo(hx + 20, 24); g.lineTo(hx - 20, 162); g.lineTo(hx - 40, 162); g.closePath(); g.fill();
             }
-            if (Math.random() < 0.42) {
-              _scanState.particles.push({ x: Math.random()*300, y: 24, vx: 0.7, vy: 1.5 + Math.random(), life: 1, decay: 0.012, col: '#e0f2fe', sz: 3 });
+            // Shattered glass crack lines radiating from center
+            g.strokeStyle = 'rgba(254,202,202,0.55)'; g.lineWidth = 2;
+            g.beginPath();
+            g.moveTo(185, 112); g.lineTo(80, 32); g.moveTo(185, 112); g.lineTo(140, 160);
+            g.moveTo(185, 112); g.lineTo(295, 42); g.moveTo(185, 112); g.lineTo(270, 158);
+            g.moveTo(185, 112); g.lineTo(40, 128);
+            g.stroke();
+            if (fakeGlitch) {
+              g.fillStyle = 'rgba(239,68,68,0.45)'; g.fillRect(0, 0, 480, 210);
+              g.fillStyle = 'rgba(255,255,255,0.28)'; g.fillRect(0, Math.random()*160, 480, 18);
+            }
+            if (!_scanState.sfx.fakeBuzz && _scanState.mode === 'scanning') {
+              _scanState.sfx.fakeBuzz = true;
+              chipTone(180, 0.16, 'sawtooth', 0.06);
+              setTimeout(() => chipTone(115, 0.28, 'square', 0.06), 120);
+              spawnScanBurst(185, 112, 34, ['#ef4444', '#fb923c', '#facc15', '#ffffff'], 4.2, 5);
+            }
+            if (Math.random() < 0.48) {
+              _scanState.particles.push({ x: 60 + Math.random()*250, y: 26, vx: (Math.random()-0.5)*2.0, vy: 1.8+Math.random()*2.2, life: 1, decay: 0.018, col: Math.random() > 0.5 ? '#fb923c' : '#ef4444', sz: 4 });
             }
           } else if (_scanState.score === 30) {
             // 30d AGED — Warm Sepia & Terracotta WINE CELLAR
@@ -3525,7 +3825,7 @@
             if (Math.random() < 0.55) {
               _scanState.particles.push({ x: 60 + Math.random()*240, y: 158, vx: (Math.random()-0.5)*2.0, vy: -2.2-Math.random()*2.2, life: 1, decay: 0.018, col: Math.random() > 0.5 ? '#facc15' : '#fb923c', sz: 4 });
             }
-          } else if (_scanState.score === 100) {
+          } else if (displayScore === 100) {
             // 100d EXPIRED — Radioactive Lime, Magenta & Gold COSMIC VAULT BREACH!
             const eg = g.createLinearGradient(0, 0, 480, 210);
             eg.addColorStop(0, '#1a2e05'); eg.addColorStop(0.5, '#3b0764'); eg.addColorStop(1, '#09090b');
@@ -3570,16 +3870,16 @@
         g.fillStyle = `rgba(248,250,252,${0.25 * flicker})`;
         g.fillRect(110, 6, 150, 8);
         const blink = Math.sin(now / (revealed && _scanState.score >= 85 ? 85 : 190)) > 0;
-        const sCol = (!isIdle && blink) ? (revealed ? realTier.siren : '#38bdf8') : '#475569';
+        const sCol = (!isIdle && blink) ? (revealed ? displayTier.siren : '#38bdf8') : '#475569';
         g.fillStyle = sCol;
         g.fillRect(12, 6, 18, 12); g.fillRect(450, 6, 18, 12);
 
-        g.fillStyle = revealed ? realTier.col : '#cbd5e1';
+        g.fillStyle = revealed ? displayTier.col : '#cbd5e1';
         g.font = 'bold 8px "Silkscreen", monospace';
         g.textAlign = 'center';
         g.fillText(
           isIdle ? 'AISLE 7 · STANDBY'
-            : revealed ? `VERDICT: ${realTier.label}`
+            : revealed ? `VERDICT: ${displayTier.label}`
             : (t < act1End ? 'SCANNING BARCODE...' : 'ANALYZING AGE...'),
           185, 16
         );
@@ -3593,13 +3893,13 @@
         g.fillStyle = '#334155';
         for (let bx = -24 + beltOff; bx < 500; bx += 24) g.fillRect(bx, 165, 10, 26);
 
-        g.fillStyle = isIdle ? '#38bdf8' : revealed ? realTier.col : (t < act1End ? '#ef4444' : '#38bdf8');
+        g.fillStyle = isIdle ? '#38bdf8' : revealed ? displayTier.col : (t < act1End ? '#ef4444' : '#38bdf8');
         g.fillRect(128, 160, 114, 5);
 
         // Item draw
         const itemX = isIdle ? 185 : (t < act1End ? -40 + 225 * (1 - Math.pow(1 - Math.min(1, t / (act1End * 0.72)), 3)) : 185);
         const wobble = isIdle ? Math.sin(now / 380) * 2.5 : (!revealed && t > act1End) ? Math.sin(now / 52) * 2.2 : 0;
-        drawScanCarton(g, itemX, 118, visual, revealed, _scanState.score, wobble, now);
+        drawScanCarton(g, itemX, 118, visual, revealed, displayScore, wobble, now);
 
         // Act 1 laser scan
         if (!isIdle && !revealed && t < act1End) {
@@ -3627,7 +3927,7 @@
           g.fillStyle = '#64748b'; g.fillRect(171, 0, 28, Math.max(0, armY - 10));
           g.fillStyle = '#cbd5e1'; g.fillRect(176, 0, 7, Math.max(0, armY - 10));
           g.fillStyle = '#13111c'; g.fillRect(130, armY - 10, 110, 20);
-          g.fillStyle = revealed ? realTier.col : '#94a3b8';
+          g.fillStyle = revealed ? displayTier.col : '#94a3b8';
           g.fillRect(134, armY - 6, 102, 12);
 
           if (_scanState.mode === 'scanning' && !_scanState.sfx.slam && st >= 0.95) {
@@ -3644,21 +3944,21 @@
         g.fillText('EXPIRY MONITOR', 386, 52);
 
         const flickerDays = Math.floor(100 + ((now * 1.7) % 899));
-        g.fillStyle = revealed ? realTier.col : '#e2e8f0';
+        g.fillStyle = revealed ? displayTier.col : '#e2e8f0';
         g.font = 'bold 20px "Press Start 2P", monospace';
         g.fillText(
           isIdle ? '---'
-            : revealed ? (_scanState.score === 0 ? 'ERR!' : `${_scanState.daysGain}d`)
+            : revealed ? (fakePhase ? '100d' : (_scanState.score === 0 ? 'ERR!' : `${_scanState.daysGain}d`))
             : (t < act1End ? 'SCAN' : `${flickerDays}d`),
           386, 86
         );
 
         g.fillStyle = revealed ? '#fef08a' : '#38bdf8';
         g.font = 'bold 10px "Silkscreen", monospace';
-        g.fillText(isIdle ? 'WAITING...' : revealed ? realTier.label : 'ANALYZING...', 386, 112);
+        g.fillText(isIdle ? 'WAITING...' : revealed ? displayTier.label : 'ANALYZING...', 386, 112);
 
         g.fillStyle = '#cbd5e1'; g.font = 'bold 9px "Silkscreen", monospace';
-        g.fillText(isIdle ? 'SUBMIT TO SCAN' : revealed ? `+${_scanState.credGain} CR` : '+??? CR', 386, 134);
+        g.fillText(isIdle ? 'SUBMIT TO SCAN' : revealed ? (fakePhase ? '+220 CR' : `+${_scanState.credGain} CR`) : '+??? CR', 386, 134);
 
         // Update & draw particles
         for (let i = _scanState.particles.length - 1; i >= 0; i--) {
@@ -4065,6 +4365,7 @@
         stats.lastDailyScore = Math.max(stats.lastDailyScore || 0, total);
       }
       saveState();
+      if (typeof syncSaveToCloud === 'function') syncSaveToCloud(false);
       refreshGlobalUI();
 
       document.getElementById('summaryScore').textContent = total.toLocaleString();
@@ -7748,6 +8049,315 @@
         setTimeout(() => openTutorialModal(), 500);
       }
     });
+
+  
+    // =========================================================================
+    // V40 UNIFIED LEADERBOARDS MODAL (6TH HOME BUTTON NEXT TO MY PANTRY)
+    // =========================================================================
+    window._globalLbMode = 'daily';
+    const SUPABASE_ANON_KEY = 'sb_publishable_5uAjSXvsw09SyQFjT7mqmw_aacQPwIE';
+
+    function getGlobalLbValue(entry, mode) {
+      if (mode === 'daily') return entry.dailyScore || 0;
+      if (mode === 'best') return entry.bestScore || 0;
+      if (mode === 'credits') return entry.credits || 0;
+      if (mode === 'skins') return entry.skinsCount || 1;
+      if (mode === 'streak') return entry.streak || 0;
+      return 0;
+    }
+
+    function formatGlobalLbValue(val, mode) {
+      if (mode === 'credits') return `${formatCR(val)} CR`;
+      if (mode === 'skins') return `${val} / ${SKINS.length}`;
+      if (mode === 'streak') return `${val} 🔥`;
+      return `${Number(val).toLocaleString()}d`;
+    }
+
+    async function renderGlobalLeaderboards(mode = window._globalLbMode || 'daily') {
+      window._globalLbMode = mode;
+      const rowsEl = document.getElementById('globalLbRows');
+      const metaEl = document.getElementById('globalLbMeta');
+      const badgeEl = document.getElementById('lbCloudBadge');
+      if (!rowsEl) return;
+
+      document.querySelectorAll('.glb-tab-btn').forEach(btn => {
+        const active = btn.dataset.glb === mode;
+        btn.className = `glb-tab-btn pixel-btn font-silk text-[9px] font-bold py-2 ${active ? 'bg-lime-400 text-[#13111c]' : 'bg-[#342e4f] text-slate-200'}`;
+      });
+
+      const labels = {
+        daily: "TODAY'S DAILY SCORE",
+        best: 'ALL-TIME BEST RUN',
+        credits: 'TOTAL CREDITS (CR)',
+        skins: 'SKINS COLLECTED',
+        streak: 'DAILY STREAK'
+      };
+      if (metaEl) metaEl.textContent = `RANKING BY: ${labels[mode] || mode.toUpperCase()}`;
+
+      // Build base list from You + Friends (always works offline / signed out!)
+      const myName = (stats.profile && stats.profile.name) ? stats.profile.name : 'You';
+      const mySkins = Array.isArray(stats.ownedSkins) ? stats.ownedSkins.length : 1;
+      const entries = [{
+        name: myName,
+        isYou: true,
+        dailyScore: stats.dailyDate === todayKey() ? (stats.dailyScore || 0) : 0,
+        bestScore: stats.bestScore || 0,
+        credits: stats.credits || 0,
+        skinsCount: mySkins,
+        streak: stats.streak || 0
+      }];
+
+      if (Array.isArray(stats.friends)) {
+        stats.friends.forEach(fr => {
+          entries.push({
+            name: fr.name || 'Friend',
+            isYou: false,
+            dailyScore: fr.dailyScore || 0,
+            bestScore: fr.bestScore || fr.dailyScore || 0,
+            credits: fr.credits || 0,
+            skinsCount: fr.skinsCount || 1,
+            streak: fr.streak || 0
+          });
+        });
+      }
+
+      // Optional live Supabase global fetch when SUPABASE_ANON_KEY is provided
+      let isGlobal = false;
+      if (SUPABASE_ANON_KEY && typeof SUPABASE_URL === 'string' && SUPABASE_URL.startsWith('https://')) {
+        try {
+          const modeMap = { daily: 'daily', best: 'unlimited', credits: 'credits' };
+          if (modeMap[mode]) {
+            const url = `${SUPABASE_URL}/rest/v1/leaderboard_scores?select=display_name,score,day_key&mode=eq.${modeMap[mode]}&order=score.desc&limit=25`;
+            const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY } });
+            if (res.ok) {
+              const cloud = await res.json();
+              if (Array.isArray(cloud) && cloud.length > 0) {
+                isGlobal = true;
+                cloud.forEach(r => {
+                  const e = { name: r.display_name || 'Player', isYou: false, dailyScore: 0, bestScore: 0, credits: 0, skinsCount: 1, streak: 0 };
+                  if (mode === 'daily') e.dailyScore = Number(r.score || 0);
+                  else if (mode === 'best') e.bestScore = Number(r.score || 0);
+                  else if (mode === 'credits') e.credits = Number(r.score || 0);
+                  entries.push(e);
+                });
+              }
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (badgeEl) {
+        badgeEl.textContent = isGlobal ? 'GLOBAL LIVE (SUPABASE)' : 'LOCAL + FRIENDS';
+        badgeEl.className = `font-silk text-[10px] font-bold ${isGlobal ? 'text-lime-300' : 'text-amber-300'}`;
+      }
+
+      entries.sort((a, b) => getGlobalLbValue(b, mode) - getGlobalLbValue(a, mode));
+      rowsEl.innerHTML = entries.slice(0, 25).map((e, i) => {
+        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+        const valStr = formatGlobalLbValue(getGlobalLbValue(e, mode), mode);
+        const hi = e.isYou ? 'border-lime-400 bg-[#182614]' : 'border-[#4d4669] bg-[#141122]';
+        return `<div class="flex items-center justify-between gap-2 px-3.5 py-2.5 border-2 ${hi}">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-silk text-xs font-bold w-8 text-center text-amber-300">${medal}</span>
+            <span class="font-silk text-xs font-bold truncate ${e.isYou ? 'text-lime-300' : 'text-white'}">${escapeHtml(e.name)}${e.isYou ? ' (YOU)' : ''}</span>
+          </div>
+          <span class="font-silk text-xs font-bold text-amber-300 whitespace-nowrap">${valStr}</span>
+        </div>`;
+      }).join('');
+    }
+
+    document.getElementById('homeLeaderboardsBtn')?.addEventListener('click', () => {
+      document.getElementById('leaderboardsModal')?.classList.remove('hidden');
+      renderGlobalLeaderboards(window._globalLbMode || 'daily');
+    });
+    document.getElementById('closeLeaderboardsBtn')?.addEventListener('click', () => {
+      document.getElementById('leaderboardsModal')?.classList.add('hidden');
+    });
+    document.getElementById('leaderboardsModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'leaderboardsModal') document.getElementById('leaderboardsModal').classList.add('hidden');
+    });
+    document.querySelectorAll('.glb-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderGlobalLeaderboards(btn.dataset.glb));
+    });
+    document.getElementById('lbOpenAccountBtn')?.addEventListener('click', () => {
+      document.getElementById('leaderboardsModal')?.classList.add('hidden');
+      document.getElementById('accountBtn')?.click();
+    });
+
+  
+    // =========================================================================
+    // V40 SUPABASE CLOUD SAVE, SAFE MERGE & GLOBAL SCORE SUBMISSION
+    // =========================================================================
+    let _supaClient = null;
+    let _supaUser = null;
+
+    function setCloudStatus(msg, colClass = 'text-emerald-300') {
+      const el = document.getElementById('lbCloudSyncStatus');
+      if (!el) return;
+      el.className = `font-silk text-[10px] text-center ${colClass}`;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function getSupaClient() {
+      if (_supaClient) return _supaClient;
+      if (typeof window.supabase === 'undefined' || !window.supabase.createClient) return null;
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
+      try {
+        _supaClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } catch (e) {
+        return null;
+      }
+      return _supaClient;
+    }
+
+    function updateCloudSyncButtonLabel() {
+      const btn = document.getElementById('lbCloudSyncBtn');
+      if (!btn) return;
+      btn.textContent = _supaUser ? '☁ SYNC NOW' : '☁ SIGN IN & SYNC';
+    }
+
+    async function pullCloudSaveAndMerge() {
+      const supa = getSupaClient();
+      if (!supa || !_supaUser) return;
+      try {
+        const { data, error } = await supa
+          .from('players')
+          .select('*')
+          .eq('id', _supaUser.id)
+          .maybeSingle();
+        if (error || !data) return;
+
+        // Safe non-destructive merge: NEVER wipes higher local credits/scores or owned skins!
+        let changed = false;
+        const cloudCr = Number(data.credits || 0);
+        if (cloudCr > (stats.credits || 0)) { stats.credits = cloudCr; changed = true; }
+        const cloudBest = Number(data.best_score || 0);
+        if (cloudBest > (stats.bestScore || 0)) { stats.bestScore = cloudBest; changed = true; }
+        const cloudStreak = Number(data.streak || 0);
+        if (cloudStreak > (stats.streak || 0)) { stats.streak = cloudStreak; changed = true; }
+        if (Array.isArray(data.owned_skins)) {
+          const cur = new Set(Array.isArray(stats.ownedSkins) ? stats.ownedSkins : ['milk']);
+          data.owned_skins.forEach(sk => { if (!cur.has(sk)) { cur.add(sk); changed = true; } });
+          stats.ownedSkins = Array.from(cur);
+        }
+        if (data.display_name && (!stats.profile || !stats.profile.name)) {
+          stats.profile = Object.assign({}, stats.profile || {}, { name: data.display_name });
+          changed = true;
+        }
+        if (changed) {
+          saveState();
+          if (typeof refreshGlobalUI === 'function') refreshGlobalUI();
+        }
+      } catch (e) {}
+    }
+
+    async function syncSaveToCloud(manual = false) {
+      const supa = getSupaClient();
+      if (!supa) {
+        if (manual) setCloudStatus('Cloud SDK unavailable offline — local save is safe.', 'text-amber-300');
+        return;
+      }
+      if (!_supaUser) {
+        if (manual) {
+          setCloudStatus('Redirecting to Google sign-in for cloud sync...', 'text-sky-300');
+          try {
+            await supa.auth.signInWithOAuth({
+              provider: 'google',
+              options: { redirectTo: window.location.origin + window.location.pathname }
+            });
+          } catch (e) {
+            setCloudStatus('Could not start Google sign-in. Check Supabase URL settings.', 'text-rose-300');
+          }
+        }
+        return;
+      }
+
+      try {
+        const displayName = (stats.profile && stats.profile.name)
+          ? stats.profile.name
+          : (_supaUser.user_metadata?.full_name || _supaUser.email?.split('@')[0] || 'Player');
+
+        // 1) Upsert player save snapshot
+        const { error: upErr } = await supa.from('players').upsert({
+          id: _supaUser.id,
+          display_name: displayName,
+          credits: Math.floor(stats.credits || 0),
+          best_score: Math.floor(stats.bestScore || 0),
+          streak: Math.floor(stats.streak || 0),
+          owned_skins: Array.isArray(stats.ownedSkins) ? stats.ownedSkins : ['milk'],
+          equipped_skin: stats.equippedSkin || 'milk',
+          pity_leg: Math.floor(stats.pityLeg || 0),
+          pity_mythic: Math.floor(stats.pityMythic || 0),
+          updated_at: new Date().toISOString()
+        });
+        if (upErr) throw upErr;
+
+        // 2) Post latest leaderboard scores (deduped in localStorage so no spam rows!)
+        const dk = todayKey();
+        const dailyScore = stats.dailyDate === dk ? Math.floor(stats.dailyScore || 0) : 0;
+        const bestScore = Math.floor(stats.bestScore || 0);
+        const credits = Math.floor(stats.credits || 0);
+        const lastKey = 'expired_supa_posted_v40';
+        let posted = {};
+        try { posted = JSON.parse(localStorage.getItem(lastKey) || '{}'); } catch (e) {}
+
+        const inserts = [];
+        if (dailyScore > 0 && posted[`daily_${dk}`] !== dailyScore) {
+          inserts.push({ player_id: _supaUser.id, display_name: displayName, mode: 'daily', score: dailyScore, day_key: dk });
+          posted[`daily_${dk}`] = dailyScore;
+        }
+        if (bestScore > 0 && posted.best !== bestScore) {
+          inserts.push({ player_id: _supaUser.id, display_name: displayName, mode: 'unlimited', score: bestScore, day_key: dk });
+          posted.best = bestScore;
+        }
+        if (credits > 0 && (manual || posted.credits !== credits)) {
+          inserts.push({ player_id: _supaUser.id, display_name: displayName, mode: 'credits', score: credits, day_key: dk });
+          posted.credits = credits;
+        }
+
+        if (inserts.length > 0) {
+          await supa.from('leaderboard_scores').insert(inserts);
+          try { localStorage.setItem(lastKey, JSON.stringify(posted)); } catch (e) {}
+        }
+
+        if (manual) {
+          setCloudStatus(`☁ Synced save & global ranks for ${displayName}!`, 'text-lime-300');
+          if (typeof renderGlobalLeaderboards === 'function') renderGlobalLeaderboards(window._globalLbMode || 'daily');
+        }
+      } catch (e) {
+        if (manual) setCloudStatus('Cloud sync failed — your local save is untouched.', 'text-rose-300');
+      }
+    }
+
+    async function initSupabaseCloudSync() {
+      const supa = getSupaClient();
+      if (!supa) return;
+      try {
+        const { data } = await supa.auth.getSession();
+        _supaUser = data?.session?.user || null;
+        updateCloudSyncButtonLabel();
+        if (_supaUser) {
+          await pullCloudSaveAndMerge();
+          await syncSaveToCloud(false);
+        }
+        supa.auth.onAuthStateChange(async (_evt, session) => {
+          _supaUser = session?.user || null;
+          updateCloudSyncButtonLabel();
+          if (_supaUser) {
+            await pullCloudSaveAndMerge();
+            await syncSaveToCloud(false);
+          }
+        });
+      } catch (e) {}
+    }
+
+    document.getElementById('lbCloudSyncBtn')?.addEventListener('click', () => syncSaveToCloud(true));
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initSupabaseCloudSync);
+    } else {
+      setTimeout(initSupabaseCloudSync, 300);
+    }
 
   </script>
 
