@@ -3199,11 +3199,19 @@
                 source: 'gemini'
               };
             }
-            return {
-              rejected: true,
-              reason: String(ai.reason || `"${rawInput}" doesn't fit "${prompt.prompt}".`),
-              suggestion: String(ai.didYouMean || '')
-            };
+            // CRITICAL FIX: If Gemini Edge Function returned valid:false with NO real reason
+            // (e.g. empty "{}" parse when Gemini API errored/rate-limited with HTTP 200),
+            // do NOT auto-reject valid answers — fall through to Wikipedia verification!
+            const aiReason = String(ai.reason || '').trim();
+            const isFakeEmptyReject = !aiReason || /^(judge error|gemini_api_key missing|invalid answer)\.?$/i.test(aiReason);
+            if (!isFakeEmptyReject) {
+              return {
+                rejected: true,
+                reason: aiReason,
+                suggestion: String(ai.didYouMean || '')
+              };
+            }
+            try { console.warn('[EXPIRED AI Judge] Empty/error response, falling back to Wikipedia:', ai); } catch (_) {}
           }
         } else {
           try { console.warn('[EXPIRED AI Judge] HTTP', aiRes.status, await aiRes.text()); } catch (_) {}
