@@ -171,7 +171,7 @@
       will-change: transform;
     }
 
-    /* === V31: KRILLION-STYLE EXPIRED TRIVIA ANIMATIONS === */
+    /* === V31: EXPIRED TRIVIA ANIMATIONS === */
     #promptCard { position: relative; overflow: visible; }
     .trivia-fx-layer {
       position: absolute; inset: 0; pointer-events: none; overflow: visible; z-index: 30;
@@ -250,7 +250,7 @@
       }
     }
 
-    /* === V32: KRILLION-STYLE EXPIRY SHAFT DIVE === */
+    /* === V32: EXPIRY SHAFT DIVE === */
     .dive-overlay {
       position: fixed; inset: 0; z-index: 65;
       background: rgba(8, 7, 16, 0.88);
@@ -540,7 +540,7 @@
       <span id="headerSkinIcon" class="w-10 h-10 shrink-0 flex items-center justify-center"></span>
       <div class="text-left leading-none">
         <div class="font-pixel text-sm sm:text-base text-lime-300 tracking-tight">EXPIRED</div>
-        <div class="font-silk text-[9px] text-amber-200/90 mt-1">132+ PROMPTS · v40</div>
+        <div class="font-silk text-[9px] text-amber-200/90 mt-1">500+ PROMPTS · v40</div>
       </div>
     </button>
 
@@ -702,7 +702,7 @@
       <div class="pixel-box p-3.5 w-full max-w-2xl space-y-2.5">
         <div class="flex flex-wrap items-center justify-center gap-1.5 font-silk text-[9px] font-bold">
           <span class="px-1.5 py-0.5 border-2 tier-10">FRESH 100d · +10CR</span>
-          <span class="px-1.5 py-0.5 border-2 tier-15">TRYHARD 150d · +15CR</span>
+          <span class="px-1.5 py-0.5 border-2 tier-15">FAKE EXP 150d · +15CR</span>
           <span class="px-1.5 py-0.5 border-2 tier-30">STALE 300d · +35CR</span>
           <span class="px-1.5 py-0.5 border-2 tier-60">VINTAGE 600d · +75CR</span>
           <span class="px-1.5 py-0.5 border-2 tier-85">FOSSIL 850d · +130CR</span>
@@ -763,7 +763,7 @@
           <span id="retryNoticeText">Not found — free retry!</span>
         </div>
 
-        <!-- V40 Krillion-style "Did You Mean?" Autocorrect Nudge -->
+        <!-- V40 "Did You Mean?" Autocorrect Nudge -->
         <div id="didYouMeanBox" class="hidden pixel-box-soft px-3.5 py-3 border-sky-400 bg-[#0f172a] space-y-2.5">
           <div class="font-silk text-[11px] sm:text-xs text-sky-200 leading-snug">
             DID YOU MEAN TO PUT <strong id="didYouMeanText" class="text-amber-300">"..."</strong>?
@@ -823,9 +823,11 @@
           EARNED <strong id="summaryCreditsEarned" class="text-amber-300">+0 CR</strong>
           <span id="summaryBonusTag" class="hidden ml-2 bg-lime-400 text-[#13111c] px-2 py-0.5 text-[10px] font-bold">DAILY BONUS +150</span>
         </div>
+        <div id="summaryPercentileBadge" class="hidden inline-block font-silk text-[11px] font-bold uppercase px-3 py-1 border-2 border-sky-300 bg-sky-950/70 text-sky-200 tracking-wide">TOP —% TODAY</div>
         <div id="summaryEmojiGrid" class="text-2xl tracking-widest py-1 select-all"></div>
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
           <button id="summaryOpenCratesBtn" class="pixel-btn bg-amber-300 text-[#13111c] font-silk text-xs font-bold px-4 py-2.5">🪙 SPEND CREDITS</button>
+          <button id="storyCardBtn" class="pixel-btn bg-sky-400 text-[#13111c] font-silk text-xs font-bold px-4 py-2.5">📸 STORY CARD</button>
           <button id="shareBtn" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-xs font-bold px-4 py-2.5">COPY CARD</button>
           <button id="playAgainBtn" class="pixel-btn bg-fuchsia-400 text-[#13111c] font-silk text-xs font-bold px-4 py-2.5">PLAY AGAIN</button>
           <button id="summaryHomeBtn" class="pixel-btn bg-[#342e4f] text-white font-silk text-xs font-bold px-3.5 py-2.5">HOME</button>
@@ -838,10 +840,10 @@
         <div id="summaryList" class="space-y-2.5"></div>
       </div>
 
-      <!-- Full Searchable Answer Database (Krillion-style + Live Web Lookup) -->
+      <!-- Full Searchable Answer Database (+ Live Web Lookup) -->
       <div class="pixel-box p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-silk text-xs font-bold uppercase text-lime-300">SEARCH ALL ANSWERS (KRILLION-STYLE)</h3>
+          <h3 class="font-silk text-xs font-bold uppercase text-lime-300">SEARCH ALL ANSWERS</h3>
           <div class="flex gap-1.5">
             <button id="scopeRoundBtn" class="pixel-btn bg-lime-400 text-[#13111c] font-silk text-[10px] font-bold px-2.5 py-1">THIS RUN (7)</button>
             <button id="scopeAllBtn" class="pixel-btn bg-[#342e4f] text-white font-silk text-[10px] font-bold px-2.5 py-1">ALL (132)</button>
@@ -2373,8 +2375,413 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ settings, stats })); } catch (e) {}
     }
 
+
+    // =========================================================================
+    // V40 EXPANDED 500+ PROMPT DATABASE (NO FORCED LETTER RULES!)
+    // =========================================================================
+    const EXTRA_PROMPT_SPECS = [
+      // GEOGRAPHY (64)
+      ['geo-island-nation','geography','Geography','Name an island nation'],
+      ['geo-landlocked','geography','Geography','Name a landlocked country'],
+      ['geo-capital-a','geography','Geography','Name a capital city in Asia'],
+      ['geo-capital-eu','geography','Geography','Name a capital city in Europe'],
+      ['geo-capital-af','geography','Geography','Name a capital city in Africa'],
+      ['geo-capital-sa','geography','Geography','Name a capital city in South America'],
+      ['geo-mountain-peak','geography','Geography','Name a famous mountain peak'],
+      ['geo-volcano','geography','Geography','Name an active or dormant volcano'],
+      ['geo-desert','geography','Geography','Name a desert somewhere on Earth'],
+      ['geo-river-asia','geography','Geography','Name a river in Asia'],
+      ['geo-river-eu','geography','Geography','Name a river in Europe'],
+      ['geo-river-af','geography','Geography','Name a river in Africa'],
+      ['geo-river-am','geography','Geography','Name a river in the Americas'],
+      ['geo-sea-strait','geography','Geography','Name a sea, bay, or strait'],
+      ['geo-lake','geography','Geography','Name a famous lake'],
+      ['geo-waterfall','geography','Geography','Name a famous waterfall'],
+      ['geo-national-park','geography','Geography','Name a national park'],
+      ['geo-us-state','geography','Geography','Name a U.S. state'],
+      ['geo-canadian-prov','geography','Geography','Name a Canadian province or territory'],
+      ['geo-malaysia-state','geography','Geography','Name a state or territory of Malaysia'],
+      ['geo-japan-city','geography','Geography','Name a city in Japan'],
+      ['geo-china-city','geography','Geography','Name a city in China'],
+      ['geo-india-city','geography','Geography','Name a city in India'],
+      ['geo-uk-city','geography','Geography','Name a city in the United Kingdom'],
+      ['geo-france-city','geography','Geography','Name a city in France'],
+      ['geo-italy-city','geography','Geography','Name a city in Italy'],
+      ['geo-spain-city','geography','Geography','Name a city in Spain'],
+      ['geo-germany-city','geography','Geography','Name a city in Germany'],
+      ['geo-brazil-city','geography','Geography','Name a city in Brazil'],
+      ['geo-australia-city','geography','Geography','Name a city in Australia'],
+      ['geo-currency','geography','Geography','Name a national currency'],
+      ['geo-ancient-city','geography','Geography','Name an ancient ruined city'],
+      ['geo-bridge','geography','Geography','Name a famous bridge'],
+      ['geo-canal','geography','Geography','Name a famous canal or waterway'],
+      ['geo-island-med','geography','Geography','Name an island in the Mediterranean'],
+      ['geo-island-carib','geography','Geography','Name a Caribbean island'],
+      ['geo-island-pac','geography','Geography','Name a Pacific island'],
+      ['geo-mountain-range','geography','Geography','Name a mountain range'],
+      ['geo-canyon','geography','Geography','Name a famous canyon or gorge'],
+      ['geo-peninsula','geography','Geography','Name a peninsula'],
+      ['geo-airport','geography','Geography','Name a major international airport'],
+      ['geo-skyscraper','geography','Geography','Name a famous skyscraper or tower'],
+      ['geo-unesco','geography','Geography','Name a UNESCO World Heritage Site'],
+      ['geo-beach','geography','Geography','Name a famous beach'],
+      ['geo-forest','geography','Geography','Name a famous forest or jungle'],
+      ['geo-microstate','geography','Geography','Name a tiny country or microstate'],
+      ['geo-nordic-city','geography','Geography','Name a city in Scandinavia or the Nordics'],
+      ['geo-korea-city','geography','Geography','Name a city in South Korea'],
+      ['geo-sea-city','geography','Geography','Name a city in Southeast Asia'],
+      ['geo-me-city','geography','Geography','Name a city in the Middle East'],
+      ['geo-mexico-city','geography','Geography','Name a city in Mexico'],
+      ['geo-africa-park','geography','Geography','Name a wildlife reserve or safari park'],
+      ['geo-glacier','geography','Geography','Name a glacier or ice sheet'],
+      ['geo-cave','geography','Geography','Name a famous cave system'],
+      ['geo-palace','geography','Geography','Name a royal palace or castle'],
+      ['geo-museum','geography','Geography','Name a famous museum'],
+      ['geo-square','geography','Geography','Name a famous city square or plaza'],
+      ['geo-street','geography','Geography','Name a famous street or avenue'],
+      ['geo-island-eu','geography','Geography','Name an island in Europe'],
+      ['geo-border-pair','geography','Geography','Name a country that borders China'],
+      ['geo-border-fr','geography','Geography','Name a country that borders France'],
+      ['geo-border-br','geography','Geography','Name a country that borders Brazil'],
+      ['geo-equator','geography','Geography','Name a country on the Equator'],
+      ['geo-polar','geography','Geography','Name a place or research station in the Arctic or Antarctica'],
+
+      // NATURE (64)
+      ['nat-big-cat','nature','Nature','Name a wild big cat or wild feline'],
+      ['nat-shark','nature','Nature','Name a species of shark'],
+      ['nat-whale','nature','Nature','Name a species of whale or dolphin'],
+      ['nat-snake','nature','Nature','Name a species of snake'],
+      ['nat-lizard','nature','Nature','Name a species of lizard or gecko'],
+      ['nat-frog','nature','Nature','Name a species of frog or toad'],
+      ['nat-turtle','nature','Nature','Name a species of turtle or tortoise'],
+      ['nat-raptor','nature','Nature','Name a bird of prey'],
+      ['nat-penguin','nature','Nature','Name a species of penguin'],
+      ['nat-parrot','nature','Nature','Name a species of parrot'],
+      ['nat-owl','nature','Nature','Name a species of owl'],
+      ['nat-duck','nature','Nature','Name a waterfowl or duck species'],
+      ['nat-bear','nature','Nature','Name a species of bear'],
+      ['nat-deer','nature','Nature','Name a species of deer or antelope'],
+      ['nat-monkey','nature','Nature','Name a species of monkey or ape'],
+      ['nat-bat','nature','Nature','Name a species of bat'],
+      ['nat-rodent','nature','Nature','Name a rodent species'],
+      ['nat-marsupial','nature','Nature','Name a marsupial'],
+      ['nat-canid','nature','Nature','Name a wild dog, wolf, or fox species'],
+      ['nat-horse-rel','nature','Nature','Name a horse, zebra, or donkey species'],
+      ['nat-butterfly','nature','Nature','Name a butterfly or moth species'],
+      ['nat-beetle','nature','Nature','Name a type of beetle'],
+      ['nat-spider','nature','Nature','Name a species of spider'],
+      ['nat-ant-bee','nature','Nature','Name a type of ant, bee, or wasp'],
+      ['nat-crab','nature','Nature','Name a crab, lobster, or shrimp species'],
+      ['nat-squid','nature','Nature','Name an octopus, squid, or cuttlefish species'],
+      ['nat-jellyfish','nature','Nature','Name a type of jellyfish or coral'],
+      ['nat-fresh-fish','nature','Nature','Name a freshwater fish'],
+      ['nat-reef-fish','nature','Nature','Name a coral reef fish'],
+      ['nat-dinosaur-carn','nature','Nature','Name a carnivorous dinosaur'],
+      ['nat-dinosaur-herb','nature','Nature','Name a herbivorous dinosaur'],
+      ['nat-prehistoric','nature','Nature','Name a prehistoric mammal'],
+      ['nat-extinct-bird','nature','Nature','Name an extinct bird'],
+      ['nat-tree-fruit','nature','Nature','Name a fruit-bearing tree'],
+      ['nat-tree-shade','nature','Nature','Name a hardwood or forest tree'],
+      ['nat-flower','nature','Nature','Name a flowering plant'],
+      ['nat-houseplant','nature','Nature','Name a common houseplant'],
+      ['nat-cactus','nature','Nature','Name a cactus or succulent'],
+      ['nat-mushroom','nature','Nature','Name a species of mushroom or fungus'],
+      ['nat-herb-med','nature','Nature','Name a medicinal plant or herb'],
+      ['nat-gemstone','nature','Nature','Name a gemstone or precious stone'],
+      ['nat-mineral','nature','Nature','Name a mineral or crystal'],
+      ['nat-rock-type','nature','Nature','Name a type of rock'],
+      ['nat-cloud','nature','Nature','Name a type of cloud'],
+      ['nat-weather','nature','Nature','Name a weather phenomenon'],
+      ['nat-storm','nature','Nature','Name a type of storm or cyclone'],
+      ['nat-biome','nature','Nature','Name an Earth biome or ecosystem'],
+      ['nat-dog-breed','nature','Nature','Name a dog breed'],
+      ['nat-cat-breed','nature','Nature','Name a cat breed'],
+      ['nat-horse-breed','nature','Nature','Name a horse breed'],
+      ['nat-farm-animal','nature','Nature','Name a farm animal'],
+      ['nat-deep-sea','nature','Nature','Name a deep-sea creature'],
+      ['nat-desert-animal','nature','Nature','Name a desert animal'],
+      ['nat-arctic-animal','nature','Nature','Name an Arctic or tundra animal'],
+      ['nat-rainforest','nature','Nature','Name a rainforest animal'],
+      ['nat-nocturnal','nature','Nature','Name a nocturnal animal'],
+      ['nat-venomous','nature','Nature','Name a venomous creature'],
+      ['nat-migratory','nature','Nature','Name a migratory animal'],
+      ['nat-camo','nature','Nature','Name an animal known for camouflage'],
+      ['nat-herbivore','nature','Nature','Name a large herbivore'],
+      ['nat-carnivore','nature','Nature','Name a land predator'],
+      ['nat-scavenger','nature','Nature','Name a scavenger animal'],
+      ['nat-fossil-site','nature','Nature','Name a fossil or prehistoric species'],
+      ['nat-sea-plant','nature','Nature','Name a seaweed or aquatic plant'],
+
+      // SCIENCE & TECH (64)
+      ['sci-element-metal','science','Science','Name a metallic chemical element'],
+      ['sci-element-gas','science','Science','Name a gas or noble gas on the periodic table'],
+      ['sci-molecule','science','Science','Name a chemical compound or molecule'],
+      ['sci-acid','science','Science','Name an acid or base'],
+      ['sci-organ','science','Science','Name an organ in the human body'],
+      ['sci-bone','science','Science','Name a bone in the human body'],
+      ['sci-muscle','science','Science','Name a muscle in the human body'],
+      ['sci-brain-part','science','Science','Name a part of the brain'],
+      ['sci-cell-part','science','Science','Name a part of a biological cell'],
+      ['sci-vitamin','science','Science','Name a vitamin or mineral nutrient'],
+      ['sci-hormone','science','Science','Name a hormone'],
+      ['sci-disease','science','Science','Name a medical condition or disease'],
+      ['sci-vaccine','science','Science','Name a vaccine or antibiotic'],
+      ['sci-constellation','science','Science','Name a constellation'],
+      ['sci-star','science','Science','Name a named star'],
+      ['sci-galaxy','science','Science','Name a galaxy or nebula'],
+      ['sci-exoplanet','science','Science','Name a dwarf planet, asteroid, or exoplanet'],
+      ['sci-spacecraft','science','Science','Name a space probe, rover, or telescope'],
+      ['sci-astronaut','science','Science','Name an astronaut or cosmonaut'],
+      ['sci-space-agency','science','Science','Name a space agency or rocket company'],
+      ['sci-scientist','science','Science','Name a famous scientist'],
+      ['sci-physicist','science','Science','Name a physicist'],
+      ['sci-chemist','science','Science','Name a chemist'],
+      ['sci-biologist','science','Science','Name a biologist'],
+      ['sci-math','science','Science','Name a mathematician'],
+      ['sci-math-concept','science','Science','Name a mathematical theorem or concept'],
+      ['sci-geometry','science','Science','Name a 2D or 3D geometric shape'],
+      ['sci-unit','science','Science','Name a scientific unit of measurement'],
+      ['sci-physics-law','science','Science','Name a physics law, force, or particle'],
+      ['sci-particle','science','Science','Name a subatomic particle'],
+      ['sci-wave','science','Science','Name a type of electromagnetic wave'],
+      ['sci-prog-lang','science','Tech','Name a programming language'],
+      ['sci-os','science','Tech','Name an operating system'],
+      ['sci-browser','science','Tech','Name a web browser'],
+      ['sci-social-app','science','Tech','Name a social media platform'],
+      ['sci-software','science','Tech','Name a productivity or creative software app'],
+      ['sci-hardware','science','Tech','Name a computer hardware component'],
+      ['sci-protocol','science','Tech','Name an internet protocol or file format'],
+      ['sci-database','science','Tech','Name a database or cloud platform'],
+      ['sci-robot','science','Tech','Name a famous robot or AI system'],
+      ['sci-phone-brand','science','Tech','Name a smartphone brand'],
+      ['sci-console','science','Tech','Name a video game console'],
+      ['sci-camera-brand','science','Tech','Name a camera or lens brand'],
+      ['sci-audio-brand','science','Tech','Name a headphone or speaker brand'],
+      ['sci-lab-tool','science','Science','Name a piece of laboratory equipment'],
+      ['sci-energy','science','Science','Name a renewable energy source'],
+      ['sci-battery','science','Tech','Name a battery or charging standard'],
+      ['sci-sensor','science','Tech','Name a type of electronic sensor'],
+      ['sci-invention','science','Science','Name a 20th-century invention'],
+      ['sci-invention-old','science','Science','Name an invention before 1900'],
+      ['sci-medical-tool','science','Science','Name a medical device or diagnostic tool'],
+      ['sci-genetics','science','Science','Name a genetics or DNA term'],
+      ['sci-ecology','science','Science','Name an ecology or climate term'],
+      ['sci-geology','science','Science','Name a geological era or epoch'],
+      ['sci-astronomy-term','science','Science','Name an astronomy phenomenon'],
+      ['sci-aircraft','science','Tech','Name a famous aircraft or plane model'],
+      ['sci-car-part','science','Tech','Name a part of a car engine or chassis'],
+      ['sci-bridge-type','science','Science','Name a type of engineering structure'],
+      ['sci-circuit','science','Tech','Name an electronic circuit component'],
+      ['sci-cipher','science','Tech','Name a cryptography or security term'],
+      ['sci-open-source','science','Tech','Name an open-source project or tool'],
+      ['sci-storage','science','Tech','Name a data storage medium'],
+      ['sci-display','science','Tech','Name a screen or display technology'],
+      ['sci-satellite','science','Science','Name a satellite or orbital station'],
+
+      // POP CULTURE, GAMES, ANIME, SPORTS (64)
+      ['cul-movie-90s','culture','Pop Culture','Name a movie released in the 1990s'],
+      ['cul-movie-00s','culture','Pop Culture','Name a movie released in the 2000s'],
+      ['cul-movie-10s','culture','Pop Culture','Name a movie released in the 2010s'],
+      ['cul-movie-20s','culture','Pop Culture','Name a movie released in the 2020s'],
+      ['cul-oscar-pic','culture','Pop Culture','Name an Academy Award Best Picture winner'],
+      ['cul-animated-film','culture','Pop Culture','Name an animated movie'],
+      ['cul-horror-film','culture','Pop Culture','Name a horror movie'],
+      ['cul-scifi-film','culture','Pop Culture','Name a sci-fi movie'],
+      ['cul-comedy-film','culture','Pop Culture','Name a comedy movie'],
+      ['cul-tv-sitcom','culture','Pop Culture','Name a TV sitcom'],
+      ['cul-tv-drama','culture','Pop Culture','Name a TV drama series'],
+      ['cul-tv-reality','culture','Pop Culture','Name a reality TV show'],
+      ['cul-cartoon','culture','Pop Culture','Name a classic cartoon show'],
+      ['cul-anime-shonen','culture','Anime','Name a shonen anime series'],
+      ['cul-anime-film','culture','Anime','Name an anime movie'],
+      ['cul-anime-studio','culture','Anime','Name an anime studio'],
+      ['cul-manga','culture','Anime','Name a manga series'],
+      ['cul-superhero','culture','Pop Culture','Name a superhero'],
+      ['cul-comic-book','culture','Pop Culture','Name a comic book title or imprint'],
+      ['cul-kpop-group','culture','Music','Name a K-pop group'],
+      ['cul-kpop-solo','culture','Music','Name a K-pop soloist'],
+      ['cul-rapper','culture','Music','Name a hip-hop or rap artist'],
+      ['cul-pop-star','culture','Music','Name a pop singer'],
+      ['cul-rock-band','culture','Music','Name a rock band'],
+      ['cul-dj-edm','culture','Music','Name an electronic music artist or DJ'],
+      ['cul-composer','culture','Music','Name a classical composer'],
+      ['cul-music-genre','culture','Music','Name a music genre'],
+      ['cul-instrument-str','culture','Music','Name a stringed musical instrument'],
+      ['cul-instrument-wnd','culture','Music','Name a wind or brass instrument'],
+      ['cul-instrument-prc','culture','Music','Name a percussion instrument'],
+      ['cul-video-game-rpg','culture','Gaming','Name a role-playing video game (RPG)'],
+      ['cul-video-game-fps','culture','Gaming','Name a shooter video game'],
+      ['cul-video-game-ind','culture','Gaming','Name an indie video game'],
+      ['cul-nintendo-char','culture','Gaming','Name a Nintendo character'],
+      ['cul-pokemon-gen1','culture','Gaming','Name a Generation 1 Pokémon'],
+      ['cul-pokemon-leg','culture','Gaming','Name a Legendary or Mythical Pokémon'],
+      ['cul-pokemon-move','culture','Gaming','Name a Pokémon move'],
+      ['cul-minecraft-mob','culture','Gaming','Name a Minecraft mob'],
+      ['cul-minecraft-bio','culture','Gaming','Name a Minecraft biome'],
+      ['cul-board-game','culture','Gaming','Name a board game'],
+      ['cul-card-game','culture','Gaming','Name a card game'],
+      ['cul-chess-piece','culture','Gaming','Name a chess opening or piece'],
+      ['cul-sport-olympic','culture','Sports','Name an Olympic sport'],
+      ['cul-sport-ball','culture','Sports','Name a sport played with a ball'],
+      ['cul-football-club','culture','Sports','Name a Premier League or European football club'],
+      ['cul-footballer','culture','Sports','Name a famous football (soccer) player'],
+      ['cul-nba-team','culture','Sports','Name an NBA team'],
+      ['cul-nba-player','culture','Sports','Name a famous basketball player'],
+      ['cul-f1-team','culture','Sports','Name a Formula 1 team or circuit'],
+      ['cul-f1-driver','culture','Sports','Name a Formula 1 driver'],
+      ['cul-tennis-player','culture','Sports','Name a tennis player'],
+      ['cul-martial-art','culture','Sports','Name a martial art'],
+      ['cul-book-classic','culture','Literature','Name a classic novel'],
+      ['cul-book-fantasy','culture','Literature','Name a fantasy novel or series'],
+      ['cul-author','culture','Literature','Name a famous author'],
+      ['cul-myth-greek','culture','Mythology','Name a Greek god or mythological figure'],
+      ['cul-myth-norse','culture','Mythology','Name a Norse god or mythological figure'],
+      ['cul-myth-egypt','culture','Mythology','Name an Egyptian god or mythological figure'],
+      ['cul-painter','culture','Art','Name a famous painter'],
+      ['cul-painting','culture','Art','Name a famous painting'],
+      ['cul-dance-style','culture','Culture','Name a dance style'],
+      ['cul-fashion-brand','culture','Fashion','Name a fashion or streetwear brand'],
+      ['cul-sneaker','culture','Fashion','Name a famous sneaker model'],
+      ['cul-meme','culture','Internet','Name a classic internet meme'],
+
+      // FOOD & DRINK (60)
+      ['fd-malay-dish','food','Food','Name a Malaysian dish'],
+      ['fd-jp-dish','food','Food','Name a Japanese dish'],
+      ['fd-kr-dish','food','Food','Name a Korean dish'],
+      ['fd-th-dish','food','Food','Name a Thai dish'],
+      ['fd-cn-dish','food','Food','Name a Chinese dish'],
+      ['fd-in-dish','food','Food','Name an Indian dish'],
+      ['fd-it-dish','food','Food','Name an Italian dish'],
+      ['fd-mx-dish','food','Food','Name a Mexican dish'],
+      ['fd-fr-dish','food','Food','Name a French dish'],
+      ['fd-gr-dish','food','Food','Name a Greek or Mediterranean dish'],
+      ['fd-me-dish','food','Food','Name a Middle Eastern dish'],
+      ['fd-us-dish','food','Food','Name an American comfort food'],
+      ['fd-breakfast','food','Food','Name a breakfast food'],
+      ['fd-street-food','food','Food','Name a street food'],
+      ['fd-soup','food','Food','Name a soup or stew'],
+      ['fd-noodle','food','Food','Name a type of noodle or pasta'],
+      ['fd-bread','food','Food','Name a type of bread'],
+      ['fd-cheese','food','Food','Name a type of cheese'],
+      ['fd-spice','food','Food','Name a cooking spice or seasoning'],
+      ['fd-herb','food','Food','Name a culinary herb'],
+      ['fd-sauce','food','Food','Name a sauce or condiment'],
+      ['fd-dip','food','Food','Name a dip or spread'],
+      ['fd-salad','food','Food','Name a salad variety'],
+      ['fd-sandwich','food','Food','Name a famous sandwich'],
+      ['fd-pizza-top','food','Food','Name a pizza topping'],
+      ['fd-burger-top','food','Food','Name a burger topping or style'],
+      ['fd-sushi','food','Food','Name a type of sushi'],
+      ['fd-dumpling','food','Food','Name a type of dumpling'],
+      ['fd-rice-dish','food','Food','Name a rice dish'],
+      ['fd-seafood','food','Food','Name a seafood dish or shellfish'],
+      ['fd-tropical-fruit','food','Food','Name a tropical fruit'],
+      ['fd-berry','food','Food','Name a type of berry'],
+      ['fd-citrus','food','Food','Name a citrus fruit'],
+      ['fd-root-veg','food','Food','Name a root vegetable'],
+      ['fd-leafy-green','food','Food','Name a leafy green vegetable'],
+      ['fd-nut','food','Food','Name a nut or seed'],
+      ['fd-bean','food','Food','Name a bean or legume'],
+      ['fd-cake','food','Food','Name a type of cake'],
+      ['fd-cookie','food','Food','Name a type of cookie or biscuit'],
+      ['fd-pie','food','Food','Name a pie or tart'],
+      ['fd-ice-cream','food','Food','Name an ice cream flavor'],
+      ['fd-candy','food','Food','Name a candy or chocolate bar'],
+      ['fd-chip-snack','food','Food','Name a packaged snack or chip'],
+      ['fd-cereal','food','Food','Name a breakfast cereal'],
+      ['fd-soda','food','Drink','Name a soda or soft drink'],
+      ['fd-tea','food','Drink','Name a type of tea'],
+      ['fd-coffee','food','Drink','Name a coffee drink'],
+      ['fd-juice','food','Drink','Name a fruit juice or smoothie'],
+      ['fd-mocktail','food','Drink','Name a drink or cocktail'],
+      ['fd-fermented','food','Food','Name a fermented food or drink'],
+      ['fd-pickle','food','Food','Name a pickled food'],
+      ['fd-jam','food','Food','Name a jam, jelly, or syrup'],
+      ['fd-oil','food','Food','Name a cooking oil'],
+      ['fd-grain','food','Food','Name a grain or flour'],
+      ['fd-chocolate','food','Food','Name a chocolate brand'],
+      ['fd-fast-food','food','Food','Name a fast food chain'],
+      ['fd-coffee-chain','food','Drink','Name a coffee or bubble tea chain'],
+      ['fd-kitchen-utensil','food','Food','Name a kitchen tool or utensil'],
+      ['fd-cooking-method','food','Food','Name a cooking method'],
+      ['fd-spicy-pepper','food','Food','Name a chili pepper'],
+
+      // MISC, HISTORY, EVERYDAY LIFE (64)
+      ['msc-history-event','misc','History','Name a major historical event'],
+      ['msc-empire','misc','History','Name an ancient empire or civilization'],
+      ['msc-ruler','misc','History','Name a historical king, queen, or emperor'],
+      ['msc-explorer','misc','History','Name a famous explorer'],
+      ['msc-philosopher','misc','History','Name a philosopher'],
+      ['msc-battle','misc','History','Name a famous historical battle'],
+      ['msc-treaty','misc','History','Name a famous treaty or declaration'],
+      ['msc-wonder','misc','History','Name a Wonder of the World'],
+      ['msc-holiday','misc','Culture','Name a public holiday or festival'],
+      ['msc-language','misc','Culture','Name a spoken language'],
+      ['msc-alphabet','misc','Culture','Name a writing system or alphabet'],
+      ['msc-zodiac','misc','Culture','Name a zodiac sign'],
+      ['msc-profession','misc','Everyday','Name a job or profession'],
+      ['msc-school-sub','misc','Everyday','Name a school or university subject'],
+      ['msc-uni','misc','Everyday','Name a famous university'],
+      ['msc-tool-hw','misc','Everyday','Name a hand tool or power tool'],
+      ['msc-furniture','misc','Everyday','Name a piece of furniture'],
+      ['msc-bedding','misc','Everyday','Name something found in a bedroom'],
+      ['msc-office-item','misc','Everyday','Name an office or desk supply'],
+      ['msc-stationery','misc','Everyday','Name a stationery item'],
+      ['msc-clothing-top','misc','Fashion','Name a type of shirt, jacket, or top'],
+      ['msc-clothing-bot','misc','Fashion','Name a type of pants, shorts, or skirt'],
+      ['msc-footwear','misc','Fashion','Name a type of shoe or footwear'],
+      ['msc-accessory','misc','Fashion','Name a wearable accessory'],
+      ['msc-fabric','misc','Fashion','Name a fabric or textile'],
+      ['msc-color-shade','misc','Art','Name a specific shade of blue, green, or red'],
+      ['msc-toy-classic','misc','Everyday','Name a classic toy'],
+      ['msc-hobby','misc','Everyday','Name a hobby or craft'],
+      ['msc-vehicle-land','misc','Transport','Name a land vehicle'],
+      ['msc-vehicle-sea','misc','Transport','Name a boat or ship type'],
+      ['msc-vehicle-air','misc','Transport','Name an aircraft type'],
+      ['msc-airline','misc','Transport','Name an airline'],
+      ['msc-car-brand','misc','Transport','Name a car brand'],
+      ['msc-car-model','misc','Transport','Name a specific car model'],
+      ['msc-train','misc','Transport','Name a famous train or metro system'],
+      ['msc-sport-gear','misc','Sports','Name a piece of sports equipment'],
+      ['msc-gym-move','misc','Sports','Name a gym exercise'],
+      ['msc-hospital-item','misc','Everyday','Name something found in a hospital'],
+      ['msc-beach-item','misc','Everyday','Name something you bring to the beach'],
+      ['msc-travel-item','misc','Everyday','Name something you pack for a trip'],
+      ['msc-party-item','misc','Everyday','Name something at a birthday party'],
+      ['msc-weather-gear','misc','Everyday','Name something used in rainy or cold weather'],
+      ['msc-cleaning','misc','Everyday','Name a household cleaning item'],
+      ['msc-garden-item','misc','Everyday','Name a gardening tool or item'],
+      ['msc-pet-item','misc','Everyday','Name a pet care item'],
+      ['msc-store-type','misc','Everyday','Name a type of retail shop'],
+      ['msc-building-type','misc','Everyday','Name a type of building'],
+      ['msc-material','misc','Everyday','Name a building material'],
+      ['msc-shape-sym','misc','Everyday','Name a common symbol or punctuation mark'],
+      ['msc-phobia','misc','Science','Name a phobia'],
+      ['msc-emotion','misc','Everyday','Name an emotion or mood'],
+      ['msc-genre-book','misc','Literature','Name a book genre'],
+      ['msc-award','misc','Culture','Name a prestigious award or prize'],
+      ['msc-charity','misc','World','Name an international organization'],
+      ['msc-company-tech','misc','Business','Name a major tech company'],
+      ['msc-company-food','misc','Business','Name a global food or drink company'],
+      ['msc-brand-watch','misc','Fashion','Name a watch brand'],
+      ['msc-brand-toy','misc','Everyday','Name a toy brand'],
+      ['msc-knot','misc','Everyday','Name a type of knot'],
+      ['msc-card-suit','misc','Everyday','Name a tabletop or parlor game'],
+      ['msc-sound-effect','misc','Everyday','Name a natural sound'],
+      ['msc-smell','misc','Everyday','Name a distinctive scent or perfume note'],
+      ['msc-time-period','misc','History','Name a historical era or art movement'],
+      ['msc-architect','misc','Art','Name a famous architect']
+    ];
+    const EXTRA_PROMPTS = EXTRA_PROMPT_SPECS.map(([id, pk, cat, text]) => ({
+      id,
+      pack: pk,
+      category: cat,
+      prompt: text,
+      answers: []
+    }));
+
     function getAllPrompts() {
-      return [...BASE_PROMPTS, ...(Array.isArray(stats.customPrompts) ? stats.customPrompts : [])];
+      return [...BASE_PROMPTS, ...EXTRA_PROMPTS, ...(Array.isArray(stats.customPrompts) ? stats.customPrompts : [])];
     }
 
     // Procedural Infinite Question Generator (creates thousands of real, accurately-scored prompts!)
@@ -2671,16 +3078,59 @@
       return new RegExp(`(?:^|[^a-z0-9])${esc}(?:$|[^a-z0-9])`, 'i').test(text);
     }
 
-    // Resolve foreign-language answers (Malay, Spanish, French, Japanese, Chinese, Korean, Arabic, etc.) via Wikidata
+    // Resolve & autocorrect foreign-language answers (Malay, Spanish, French, German, Japanese, Chinese, Korean, Arabic, etc.) via Wikidata
     async function translateViaWikidata(rawInput) {
+      const clean = String(rawInput || '').trim();
+      if (clean.length < 2) return null;
+
+      // Pick smart language priority based on script
+      let langs = ['en', 'es', 'ms', 'id', 'fr', 'de', 'pt', 'it', 'nl', 'tl'];
+      if (/[\u3040-\u30FF]/.test(clean)) langs = ['ja', 'en'];
+      else if (/[\uAC00-\uD7AF]/.test(clean)) langs = ['ko', 'en'];
+      else if (/[\u4E00-\u9FFF]/.test(clean)) langs = ['zh', 'ja', 'en'];
+      else if (/[\u0600-\u06FF]/.test(clean)) langs = ['ar', 'fa', 'ur', 'en'];
+      else if (/[\u0400-\u04FF]/.test(clean)) langs = ['ru', 'uk', 'en'];
+      else if (/[\u0E00-\u0E7F]/.test(clean)) langs = ['th', 'en'];
+      else if (/[\u0900-\u097F]/.test(clean)) langs = ['hi', 'en'];
+      else if (/[\u0370-\u03FF]/.test(clean)) langs = ['el', 'en'];
+      else if (/[\u0590-\u05FF]/.test(clean)) langs = ['he', 'en'];
+
+      // 1) Try Wikidata multilingual wbsearchentities with language-aware search & uselang=en
+      for (const lang of langs.slice(0, 6)) {
+        try {
+          const wdUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(clean)}&language=${lang}&uselang=en&type=item&limit=3&format=json&origin=*`;
+          const res = await fetch(wdUrl);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const hit = (data?.search || []).find(item => item.label);
+          if (hit) {
+            const matchText = norm(hit.match && hit.match.text || '');
+            const qNorm = norm(clean);
+            // Skip unrelated fuzzy hits for Latin words (prevents "El Niño" -> "El Nido")
+            const exactOrClose = (lang !== 'en' && matchText === qNorm) || (matchText && levenshtein(matchText, qNorm) <= 1) || !/^[a-z0-9\s'-]+$/i.test(clean);
+            if (exactOrClose) {
+              return { enLabel: hit.label, desc: hit.description || '', lang };
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2) Fallback: Wikidata full-text multilingual search (matches labels/aliases in ANY language)
       try {
-        const wdUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(rawInput)}&language=en&uselang=en&type=item&limit=3&format=json&origin=*`;
-        const res = await fetch(wdUrl);
-        if (!res.ok) return null;
-        const data = await res.json();
-        const hit = (data?.search || []).find(item => item.label);
-        if (!hit) return null;
-        return { enLabel: hit.label, desc: hit.description || '' };
+        const srUrl = `https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(clean)}&srlimit=3&format=json&origin=*`;
+        const srRes = await fetch(srUrl);
+        if (!srRes.ok) return null;
+        const srData = await srRes.json();
+        const qid = srData?.query?.search?.[0]?.title;
+        if (!qid || !/^Q\d+$/.test(qid)) return null;
+        const entUrl = `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${qid}&props=labels|descriptions&languages=en&format=json&origin=*`;
+        const entRes = await fetch(entUrl);
+        if (!entRes.ok) return null;
+        const entData = await entRes.json();
+        const ent = entData?.entities?.[qid];
+        const enLabel = ent?.labels?.en?.value;
+        if (!enLabel) return null;
+        return { enLabel, desc: ent?.descriptions?.en?.value || '', lang: 'multi' };
       } catch (e) {
         return null;
       }
@@ -2689,7 +3139,8 @@
     async function checkWikipediaFallback(prompt, rawInput) {
       let queryInput = rawInput;
       let translatedNote = '';
-      const hasNonAscii = /[^\x00-\x7F]/.test(rawInput);
+      // Only trigger Wikidata translation for non-Latin scripts (not accented Latin letters like ñ, é, ü, ç!)
+      const hasNonAscii = /[\u0370-\u03FF\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u0900-\u097F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(rawInput);
 
       // Step 0: If non-ASCII (e.g. Japanese, Chinese, Korean, Arabic, Cyrillic) try Wikidata first!
       if (hasNonAscii) {
@@ -2715,6 +3166,50 @@
       const rule = detectRuleForPrompt(prompt.prompt);
       if (rule && rule.extra && !rule.extra(q)) {
         return { rejected: true, reason: `"${rawInput}" doesn't satisfy the rule in "${prompt.prompt}".` };
+      }
+
+      // Step 0.5: Call live Supabase Gemini AI Judge FIRST (strict Google-Search grounded verdict & rarity score!)
+      // Only falls back to Wikipedia/Wikidata below if the Edge Function is unreachable or errors.
+      const SUPABASE_AI_JUDGE_URL = 'https://dqvuiaczanulnlzubyus.supabase.co/functions/v1/ai-judge';
+      try {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 9000) : null;
+        const aiRes = await fetch(SUPABASE_AI_JUDGE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...(SUPABASE_ANON_KEY ? { apikey: SUPABASE_ANON_KEY } : {}) },
+          body: JSON.stringify({
+            prompt: prompt.prompt,
+            category: prompt.category || 'General',
+            answer: queryInput
+          }),
+          ...(ctrl ? { signal: ctrl.signal } : {})
+        });
+        if (timer) clearTimeout(timer);
+        if (aiRes.ok) {
+          const ai = await aiRes.json();
+          if (ai && typeof ai.valid === 'boolean') {
+            if (ai.valid) {
+              const validScores = [10, 30, 60, 85, 100];
+              const aiScore = validScores.includes(Number(ai.score)) ? Number(ai.score) : 30;
+              return {
+                name: String(ai.name || rawInput),
+                score: aiScore,
+                note: `${translatedNote}VERIFIED BY AI JUDGE`,
+                extract: String(ai.reason || '').slice(0, 160),
+                source: 'gemini'
+              };
+            }
+            return {
+              rejected: true,
+              reason: String(ai.reason || `"${rawInput}" doesn't fit "${prompt.prompt}".`),
+              suggestion: String(ai.didYouMean || '')
+            };
+          }
+        } else {
+          try { console.warn('[EXPIRED AI Judge] HTTP', aiRes.status, await aiRes.text()); } catch (_) {}
+        }
+      } catch (e) {
+        try { console.warn('[EXPIRED AI Judge] fallback to Wikipedia:', e && e.message || e); } catch (_) {}
       }
 
       // Step 1: Search Wikipedia for the exact entity typed (strictly disambiguated!)
@@ -2787,21 +3282,45 @@
         const combined = (hit.title + ' | ' + extract + ' | ' + cats).toLowerCase();
         const lowerTitle = hit.title.toLowerCase();
 
-        if (!extract || /may refer to:?$/i.test(extract.trim())) {
+        if (!extract || /\(disambiguation\)/i.test(hit.title) || /may refer to:?$/i.test(extract.trim())) {
           bestReject = `"${rawInput}" is ambiguous — try a more specific name.`;
           continue;
         }
 
-        // Check category/extract keyword match (fairer for valid synonyms while rejecting off-topic articles)
-        const promptHits = promptTokens.filter(tok => hasWholePhrase(combined, tok) || (tok.length >= 5 && combined.includes(tok.slice(0, -1))));
-        const allowMatch = rule
-          ? (rule.allow.some(k => hasWholePhrase(combined, k)) || (rule.allow.some(k => k.length >= 5 && combined.includes(k)) && promptHits.length >= 1))
-          : (promptHits.length >= 1 && (cats.length > 0 || extract.length >= 40));
-        const denyMatch = rule
-          ? rule.deny.some(k => hasWholePhrase(extract.toLowerCase(), k) || hasWholePhrase(lowerTitle, k))
-          : false;
+        // Strict lead-sentence + category match (prevents off-topic bios like "Richard Nixon" passing for "river")
+        const firstSent = (extract.split(/(?<=[.!?])\s+/)[0] || extract).toLowerCase();
+        const leadPlusTitle = (hit.title + ' | ' + firstSent).toLowerCase();
+        const catsLower = cats.toLowerCase();
+        const promptLower = prompt.prompt.toLowerCase();
+        const asksForPerson = /\b(person|people|president|politician|actor|actress|singer|artist|director|author|writer|scientist|inventor|athlete|player|musician|composer|philosopher|monarch|king|queen|emperor|explorer|coach|chef|comedian|rapper|band|member|character|wizard|witch|sorcerer)\b/.test(promptLower);
+        const isBioLead = /\b(was|is) (?:an? |the )?(?:[a-z-]+ ){0,3}(politician|president|vice president|senator|actor|actress|singer|songwriter|rapper|musician|footballer|basketball player|athlete|businessman|entrepreneur|lawyer|attorney|journalist|writer|author|novelist|poet|painter|composer|comedian|director|producer|coach|monarch|king|queen|prince|princess)\b/.test(firstSent);
+        const bioBlocked = !asksForPerson && isBioLead;
 
-        if (allowMatch && !denyMatch) {
+        const promptHits = promptTokens.filter(tok => hasWholePhrase(combined, tok) || (tok.length >= 5 && combined.includes(tok.slice(0, -1))));
+        const allowMatch = !bioBlocked && (rule
+          ? rule.allow.some(k => hasWholePhrase(leadPlusTitle, k) || hasWholePhrase(catsLower, k))
+          : (promptHits.length >= 1 && (hasWholePhrase(leadPlusTitle, promptTokens[0] || '') || (cats.length > 0 && promptHits.length >= Math.min(2, promptTokens.length)))));
+        const denyMatch = bioBlocked || (rule
+          ? rule.deny.some(k => hasWholePhrase(firstSent, k) || hasWholePhrase(lowerTitle, k))
+          : false);
+
+        // Geographic qualifier guard (e.g., "in Europe", "in Asia", "in Africa")
+        const regionMatch = (() => {
+          const regionChecks = [
+            [/\bin europe\b|\beuropean\b/, /(europe|albania|andorra|austria|belarus|belgium|bosnia|bulgaria|croatia|cyprus|czech|denmark|estonia|finland|france|french|germany|german|greece|greek|hungary|iceland|ireland|irish|italy|italian|kosovo|latvia|lithuania|luxembourg|malta|moldova|monaco|montenegro|netherlands|dutch|north macedonia|norway|norwegian|poland|polish|portugal|portuguese|romania|russia|serbia|slovakia|slovenia|spain|spanish|sweden|swedish|switzerland|swiss|ukraine|united kingdom|england|scotland|wales|british)/i],
+            [/\bin africa\b|\bafrican\b/, /(africa|egypt|morocco|algeria|tunisia|libya|nigeria|kenya|ethiopia|ghana|south africa|tanzania|uganda|sudan|congo|angola|senegal|zambia|zimbabwe|madagascar|cameroon|nile|zambezi|niger)/i],
+            [/\bin asia\b|\basian\b/, /(asia|china|chinese|japan|japanese|korea|korean|india|indian|thailand|vietnam|indonesia|malaysia|philippines|pakistan|bangladesh|iran|iraq|turkey|saudi|kazakhstan|uzbekistan|myanmar|nepal|sri lanka|cambodia|laos|mongolia|taiwan|mekong|yangtze|ganges)/i],
+            [/\bin south america\b/, /(south america|brazil|argentina|chile|peru|colombia|venezuela|ecuador|bolivia|paraguay|uruguay|guyana|suriname|amazon|andes)/i],
+            [/\bin north america\b/, /(north america|united states|american|canada|canadian|mexico|mexican|cuba|jamaica|mississippi|colorado|st\. lawrence|yukon|rio grande)/i],
+            [/\bin oceania\b|\bin australia\b/, /(oceania|australia|australian|new zealand|papua new guinea|fiji|samoa|tonga|murray|darling)/i]
+          ];
+          for (const [rx, allowRx] of regionChecks) {
+            if (rx.test(promptLower) && !allowRx.test(combined)) return false;
+          }
+          return true;
+        })();
+
+        if (allowMatch && !denyMatch && regionMatch) {
           // EXPIRED 3-PARAMETER SCORING RUBRIC:
           // 1) Shelf Popularity (obscurity via Wikipedia search hits) -> 0..50
           // 2) Dustiness (smaller article footprint = tucked deeper) -> 0..30
@@ -2809,18 +3328,19 @@
           const totalHits = sData?.query?.searchinfo?.totalhits || 1500;
           const articleLen = page?.length || 4000;
 
-          let obscurityPts = 8;
-          if (totalHits < 60) obscurityPts = 50;
-          else if (totalHits < 250) obscurityPts = 42;
-          else if (totalHits < 1000) obscurityPts = 34;
-          else if (totalHits < 4500) obscurityPts = 24;
-          else if (totalHits < 18000) obscurityPts = 14;
+          let obscurityPts = 5;
+          if (totalHits < 200) obscurityPts = 50;
+          else if (totalHits < 1000) obscurityPts = 40;
+          else if (totalHits < 3500) obscurityPts = 30;
+          else if (totalHits < 12000) obscurityPts = 20;
+          else if (totalHits < 40000) obscurityPts = 12;
 
-          let dustPts = 4;
-          if (articleLen < 2500) dustPts = 30;
-          else if (articleLen < 6000) dustPts = 24;
-          else if (articleLen < 12000) dustPts = 16;
-          else if (articleLen < 25000) dustPts = 10;
+          let dustPts = 2;
+          if (articleLen < 4000) dustPts = 30;
+          else if (articleLen < 10000) dustPts = 24;
+          else if (articleLen < 22000) dustPts = 18;
+          else if (articleLen < 45000) dustPts = 12;
+          else if (articleLen < 80000) dustPts = 6;
 
           const relicWords = ['extinct', 'defunct', 'discontinued', 'ancient', 'archaic', 'obsolete', 'rare', 'critically endangered', 'forgotten', 'formerly', 'historical', 'prehistoric', 'century bc', 'bce'];
           const hasRelicWord = relicWords.some(w => hasWholePhrase(combined, w));
@@ -2853,9 +3373,9 @@
           const isRareWikiFake = (!inCuratedFake && prompt._fakeExpiredSet.size < 4 && Math.abs(nameHash) % 16 === 0 && obscurityPts <= 14 && (hasRelicWord || Boolean(yearMatch)) && rawExpired >= 28 && rawExpired <= 47);
           const isElusiveFakeExpired = inCuratedFake || isRareWikiFake;
           if (isRareWikiFake) prompt._fakeExpiredSet.add(candKey);
-          if (rawExpired >= 84) score = 100;
-          else if (rawExpired >= 66) score = 85;
-          else if (rawExpired >= 48) score = 60;
+          if (rawExpired >= 78) score = 100;
+          else if (rawExpired >= 60) score = 85;
+          else if (rawExpired >= 44) score = 60;
           else if (isElusiveFakeExpired) score = 15;
           else if (rawExpired >= 24) score = 30;
           else score = 10;
@@ -2881,9 +3401,14 @@
           if (hRes.ok) {
             const hData = await hRes.json();
             const qWords = q.split(' ').filter(w => w.length > 2);
-            const hHits = (hData?.query?.search || []).filter(h =>
-              cleanTitle(h.title).includes(q) || (qWords.length > 0 && qWords.every(w => norm(h.title + ' ' + (h.snippet || '')).includes(w)))
-            );
+            // STRICT TITLE-ONLY MATCH: never substitute a broad overview article that merely mentions the answer in its snippet!
+            const hHits = (hData?.query?.search || []).filter(h => {
+              const ct = cleanTitle(h.title);
+              if (ct === q || norm(h.title) === q) return true;
+              if (ct.replace(/\s+/g, '') === q.replace(/\s+/g, '')) return true;
+              if (q.length >= 4 && hasWholePhrase(ct, q) && Math.min(ct.length, q.length) / Math.max(ct.length, q.length) >= 0.55) return true;
+              return false;
+            });
             if (hHits.length > 0) {
               const hpids = hHits.slice(0, 10).map(h => h.pageid).join('|');
               const heRes = await fetch(`https://en.wikipedia.org/w/api.php?action=query&pageids=${hpids}&prop=extracts|categories|info&exintro=1&explaintext=1&exsentences=4&cllimit=40&format=json&origin=*`);
@@ -2895,12 +3420,15 @@
                 const hExtract = (hp.extract || '').replace(/<[^>]+>/g, '').trim();
                 const hCats = (hp.categories || []).map(c => c.title.replace(/^Category:/i, '')).join(' | ');
                 const hComb = (hh.title + ' | ' + hExtract + ' | ' + hCats).toLowerCase();
-                const okAllow = !rule || rule.allow.some(k => hasWholePhrase(hComb, k) || (k.length >= 5 && hComb.includes(k)));
-                const hitDeny = rule && rule.deny.some(k => hasWholePhrase(hExtract.toLowerCase(), k));
+                const hFirstSent = (hExtract.split(/(?<=[.!?])\s+/)[0] || hExtract).toLowerCase();
+                const hLead = (hh.title + ' | ' + hFirstSent).toLowerCase();
+                const hCatsLow = hCats.toLowerCase();
+                const okAllow = !rule || rule.allow.some(k => hasWholePhrase(hLead, k) || hasWholePhrase(hCatsLow, k));
+                const hitDeny = rule && rule.deny.some(k => hasWholePhrase(hFirstSent, k));
                 const okTok = promptTokens.some(tok => hasWholePhrase(hComb, tok));
                 if (okAllow && !hitDeny && okTok) {
                   const artLen = hp.length || hExtract.length * 4;
-                  const autoScore = artLen < 6000 ? 85 : artLen < 18000 ? 60 : artLen < 45000 ? 30 : 10;
+                  const autoScore = artLen < 8000 ? 85 : artLen < 25000 ? 60 : artLen < 65000 ? 30 : 10;
                   return {
                     name: hh.title.replace(/\s*\([^)]*\)\s*$/, ''),
                     score: autoScore,
@@ -2913,43 +3441,6 @@
           }
         } catch (e) {}
       }
-      // V40 Step 2.5: Live Supabase AI Judge Edge Function (keeps Gemini API key safely server-side!)
-      const SUPABASE_AI_JUDGE_URL = 'https://dqvuiaczanulnlzubyus.supabase.co/functions/v1/ai-judge';
-      try {
-        const aiRes = await fetch(SUPABASE_AI_JUDGE_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt: prompt.prompt,
-            category: prompt.category || 'General',
-            answer: rawInput
-          })
-        });
-        if (aiRes.ok) {
-          const ai = await aiRes.json();
-          if (ai && ai.valid) {
-            const validScores = [10, 30, 60, 85, 100];
-            const aiScore = validScores.includes(Number(ai.score)) ? Number(ai.score) : 30;
-            return {
-              name: String(ai.name || rawInput),
-              score: aiScore,
-              note: `${translatedNote}VERIFIED BY AI JUDGE`,
-              extract: String(ai.reason || '').slice(0, 140)
-            };
-          }
-          if (ai && !ai.valid && ai.didYouMean) {
-            return {
-              rejected: true,
-              reason: String(ai.reason || bestReject || `"${rawInput}" didn't clearly match "${prompt.prompt}".`),
-              suggestion: String(ai.didYouMean)
-            };
-          }
-          if (ai && !ai.valid && ai.reason) {
-            bestReject = String(ai.reason);
-          }
-        }
-      } catch (e) {}
-
       // V40 Step 3: Smart Wikidata entity/description fallback when Wikipedia's strict category check misses
       try {
         const wdUrl = `https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(queryInput)}&language=en&limit=10&format=json&origin=*`;
@@ -2977,7 +3468,7 @@
             if (allowOk && !denyHit) {
               // Estimate rarity conservatively from description/obscurity cues
               const descLen = desc.length;
-              const autoScore = /ancient|extinct|discontinued|obscure|defunct|historical/i.test(desc) ? 60 : (descLen > 38 ? 30 : 10);
+              const autoScore = /ancient|extinct|discontinued|obscure|defunct|historical|rare/i.test(desc) ? 85 : (descLen > 24 ? 60 : 30);
               return {
                 name: label,
                 score: autoScore,
@@ -3165,7 +3656,17 @@
           chipTone(210, 0.12, 'sawtooth', 0.03);
           return;
         }
-        pool = seededShuffle(all, hashSeed('expired-daily-' + todayKey())).slice(0, 7);
+        if (!Array.isArray(stats.usedDailyPromptIds)) stats.usedDailyPromptIds = [];
+        const usedSet = new Set(stats.usedDailyPromptIds);
+        let unused = all.filter(p => !usedSet.has(p.id));
+        if (unused.length < 7) {
+          // Only resets after ALL 500+ prompts have been played in Daily!
+          stats.usedDailyPromptIds = [];
+          unused = [...all];
+        }
+        pool = seededShuffle(unused, hashSeed('expired-daily-' + todayKey())).slice(0, 7);
+        pool.forEach(p => { if (!stats.usedDailyPromptIds.includes(p.id)) stats.usedDailyPromptIds.push(p.id); });
+        saveState();
         label = `DAILY · ${todayKey()} MYT`;
       } else if (mode === 'pack' && packKey) {
         const sub = all.filter(p => p.pack === packKey);
@@ -3264,7 +3765,7 @@
       }, 90);
     }
 
-    // V40 Krillion-style "Did You Mean?" nudge helpers
+    // V40 "Did You Mean?" nudge helpers
     let _dymPending = null;
     let _dymDismissed = new Set();
 
@@ -3373,7 +3874,7 @@
       const prompt = game.prompts[game.index];
       const match = matchLocalAnswer(prompt, raw);
       if (match) {
-        // Fuzzy match? Nudge the user Krillion-style before locking it in!
+        // Fuzzy match? Nudge the user before locking it in!
         if (!match.exact && !skipDym && norm(raw) !== norm(match.answer.name)) {
           if (showDidYouMean(match.answer.name, raw)) return;
         }
@@ -3391,7 +3892,7 @@
           document.getElementById('submitBtn').disabled = false;
           if (wiki && !wiki.rejected) {
             clearTimer();
-            finalizeAnswer(raw, wiki.score, wiki.name, wiki.note, 'wiki', wiki.extract);
+            finalizeAnswer(raw, wiki.score, wiki.name, wiki.note, wiki.source || 'wiki', wiki.extract);
             return;
           }
           if (wiki && wiki.rejected) {
@@ -3948,7 +4449,7 @@
         g.font = 'bold 20px "Press Start 2P", monospace';
         g.fillText(
           isIdle ? '---'
-            : revealed ? (fakePhase ? '100d' : (_scanState.score === 0 ? 'ERR!' : `${_scanState.daysGain}d`))
+            : revealed ? (fakePhase ? '1000d' : (_scanState.score === 0 ? 'ERR!' : `${_scanState.daysGain}d`))
             : (t < act1End ? 'SCAN' : `${flickerDays}d`),
           386, 86
         );
@@ -4314,10 +4815,37 @@
       tierEl.className = `stamp-slam font-silk text-xs font-bold uppercase px-2.5 py-1 border-2 ${tier.cls}`;
       document.getElementById('feedbackPoints').textContent = `+${daysGain.toLocaleString()}d`;
       document.getElementById('feedbackCredits').textContent = `+${credGain} CR`;
-      document.getElementById('feedbackMatchNote').textContent = note || '';
-      document.getElementById('feedbackMessage').textContent = wikiExtract ? `${tier.msg} — Wiki: "${wikiExtract}..."` : tier.msg;
+      const isGemini = String(note || '').toUpperCase().includes('AI JUDGE') || String(note || '').toUpperCase().includes('GEMINI') || source === 'gemini';
+      const noteEl = document.getElementById('feedbackMatchNote');
+      if (isGemini) {
+        noteEl.innerHTML = `<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-sky-900/70 border border-sky-300 text-sky-200 font-silk text-[9px] font-bold">✦ ANSWERED BY GEMINI</span>`;
+      } else {
+        noteEl.textContent = note || '';
+      }
 
-      const gems = seededShuffle(prompt.answers.filter(a => a.score >= 85 && a.name !== matchedName), hashSeed(prompt.id + (matchedName || ''))).slice(0, 4);
+      // Brief explanation of HOW it relates to the prompt + WHY it scored this tier for EVERY answer
+      const scoreWhyMap = {
+        0:   'Score 0d: did not fit this prompt or was too general.',
+        10:  'Scored 100d (FRESH): super popular, widely known pick everyone thinks of first.',
+        15:  'Scored 150d (FAKE EXPIRED): elusive bait pick—sounded rare or old, yet still very well-known!',
+        30:  'Scored 300d (STALE): solid mid-tier answer—recognizable, but deeper than the obvious picks.',
+        60:  'Scored 600d (VINTAGE): uncommon pick that most players overlook.',
+        85:  'Scored 850d (FOSSIL): rare deep-cut answer tucked far back on the shelf.',
+        100: 'Scored 1000d (EXPIRED): ultra-rare relic—virtually forgotten shelf-life!'
+      };
+      const cleanName = matchedName || rawInput || 'This answer';
+      let relationLine = '';
+      if (wikiExtract) {
+        relationLine = `${cleanName} — ${wikiExtract.replace(/\.+$/, '')}.`;
+      } else if (score > 0) {
+        relationLine = `"${cleanName}" directly fits "${prompt.prompt}" (${prompt.category.replace(' · ∞', '')}).`;
+      } else {
+        relationLine = note || `"${cleanName}" didn't match "${prompt.prompt}".`;
+      }
+      const breakdown = (note && /OBSCURITY/i.test(note)) ? ` [${note}]` : '';
+      document.getElementById('feedbackMessage').textContent = `${relationLine} ${scoreWhyMap[score] || tier.msg}${breakdown}`;
+
+      const gems = seededShuffle((prompt.answers || []).filter(a => a.score >= 85 && a.name !== matchedName), hashSeed(prompt.id + (matchedName || ''))).slice(0, 4);
       document.getElementById('feedbackGemsList').innerHTML = gems.map(g => {
         const cls = g.score === 100 ? 'tier-100' : 'tier-85';
         return `<span class="px-2 py-0.5 border-2 ${cls}">${escapeHtml(g.name)} (${g.score * 10}d)</span>`;
@@ -4346,6 +4874,137 @@
       else finishGame();
     }
 
+
+    // Custom 8x8 Pixel-Art Rarity Icons (zero emojis!)
+    const PIXEL_TIER_ICONS = {
+      0: {
+        bg: '#2a0b14', border: '#fb7185',
+        pal: { R: '#fb7185', D: '#881337', G: '#4ade80' },
+        grid: [
+          '........',
+          '.R....R.',
+          '..R..R..',
+          '...RR...',
+          '...RR...',
+          '..R..R..',
+          '.G...DR.',
+          '........'
+        ]
+      },
+      10: {
+        bg: '#1e293b', border: '#cbd5e1',
+        pal: { W: '#f8fafc', G: '#86efac', S: '#94a3b8' },
+        grid: [
+          '...GG...',
+          '..GGGG..',
+          '.GGWWGG.',
+          '.GWWWWG.',
+          '.SWWWWS.',
+          '..SWWS..',
+          '...SS...',
+          '........'
+        ]
+      },
+      15: {
+        bg: '#2a0f08', border: '#fb923c',
+        pal: { O: '#fb923c', R: '#ef4444', Y: '#fde047' },
+        grid: [
+          '...OO...',
+          '..OYYO..',
+          '..O.YO..',
+          '.OO..OO.',
+          '.O.R..O.',
+          '.O..R.O.',
+          '..OYYO..',
+          '...OO...'
+        ]
+      },
+      30: {
+        bg: '#2b1e10', border: '#fcd34d',
+        pal: { A: '#fcd34d', B: '#b45309', D: '#fef3c7' },
+        grid: [
+          '..BBBB..',
+          '.BAAAAB.',
+          '.BADAA..',
+          '.BAAABB.',
+          '.BAABAB.',
+          '.BAAAAB.',
+          '.BBBBBB.',
+          '........'
+        ]
+      },
+      60: {
+        bg: '#0a2544', border: '#38bdf8',
+        pal: { C: '#38bdf8', L: '#bae6fd', W: '#ffffff' },
+        grid: [
+          '...CC...',
+          '..CLWC..',
+          '.CLWWLC.',
+          'CLWWWWLC',
+          '.CLLLLC.',
+          '..CLLC..',
+          '...CC...',
+          '........'
+        ]
+      },
+      85: {
+        bg: '#3a2406', border: '#facc15',
+        pal: { Y: '#facc15', O: '#ea580c', W: '#fef08a' },
+        grid: [
+          '..YYYY..',
+          '.YWWWWY.',
+          'YWOOOOYY',
+          'YWOYWOYY',
+          'YWOOOWYY',
+          '.YWWWWY.',
+          '..YYYY..',
+          '........'
+        ]
+      },
+      100: {
+        bg: '#1b2e08', border: '#a3e635',
+        pal: { L: '#a3e635', Y: '#facc15', W: '#fef9c3', D: '#4d7c0f' },
+        grid: [
+          'Y..YY..Y',
+          'LY.WW.YL',
+          'LLWWWWLL',
+          'LYYYYYYL',
+          '.LWWWWL.',
+          '.LDDDDL.',
+          '..LLLL..',
+          '........'
+        ]
+      }
+    };
+
+    function getPixelTierIconSvg(score, size = 34) {
+      const def = PIXEL_TIER_ICONS[score] || PIXEL_TIER_ICONS[0];
+      let rects = '';
+      def.grid.forEach((row, y) => {
+        for (let x = 0; x < row.length; x++) {
+          const ch = row[x];
+          if (ch !== '.' && def.pal[ch]) {
+            rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${def.pal[ch]}"/>`;
+          }
+        }
+      });
+      return `<svg width="${size}" height="${size}" viewBox="0 0 8 8" shape-rendering="crispEdges" style="display:inline-block;vertical-align:middle;">${rects}</svg>`;
+    }
+
+    function drawPixelTierIcon(g, score, x, y, size) {
+      const def = PIXEL_TIER_ICONS[score] || PIXEL_TIER_ICONS[0];
+      const cell = size / 8;
+      def.grid.forEach((row, r) => {
+        for (let c = 0; c < row.length; c++) {
+          const ch = row[c];
+          if (ch !== '.' && def.pal[ch]) {
+            g.fillStyle = def.pal[ch];
+            g.fillRect(Math.round(x + c * cell), Math.round(y + r * cell), Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      });
+    }
+
     function finishGame() {
       clearTimer();
       game.active = false;
@@ -4372,7 +5031,21 @@
       document.getElementById('summaryRankBadge').textContent = getRankLabel(total);
       document.getElementById('summaryCreditsEarned').textContent = `+${game.runCredits} CR`;
       document.getElementById('summaryBonusTag').classList.toggle('hidden', !dailyBonus);
-      document.getElementById('summaryEmojiGrid').textContent = game.results.map(r => (TIERS[r.score] || TIERS[0]).emoji).join(' ');
+      document.getElementById('summaryEmojiGrid').innerHTML = `<div class="inline-flex flex-wrap items-center justify-center gap-2">${game.results.map((r, i) => {
+        const tier = TIERS[r.score] || TIERS[0];
+        const def = PIXEL_TIER_ICONS[r.score] || PIXEL_TIER_ICONS[0];
+        return `<span title="R${i+1}: ${escapeHtml(tier.label)} (${r.score > 0 ? r.score * 10 + 'd' : '0d'})" class="inline-flex flex-col items-center justify-center w-10 h-11 border-2" style="background:${def.bg};border-color:${def.border};">${getPixelTierIconSvg(r.score, 22)}<span class="font-silk text-[8px] leading-none mt-0.5 text-white">${r.score > 0 ? r.score * 10 + 'd' : '0d'}</span></span>`;
+      }).join('')}</div>`;
+      const pctBadgeEl = document.getElementById('summaryPercentileBadge');
+      window._lastDailyPercentile = null;
+      if (pctBadgeEl) {
+        pctBadgeEl.classList.remove('hidden');
+        pctBadgeEl.textContent = game.mode === 'daily' ? 'CALCULATING DAILY RANK...' : 'EST. PERCENTILE...';
+        computeDailyPercentile(total, game.mode === 'daily').then(info => {
+          window._lastDailyPercentile = info;
+          pctBadgeEl.textContent = info.label;
+        }).catch(() => {});
+      }
 
       document.getElementById('summaryList').innerHTML = game.results.map((r, i) => {
         const tier = TIERS[r.score] || TIERS[0];
@@ -4448,7 +5121,7 @@
     const TIER_FILTER_OPTIONS = [
       { key: 'all', label: 'ALL' }, { key: '100', label: 'EXPIRED 1000d' },
       { key: '85', label: 'FOSSIL 850d' }, { key: '60', label: 'VINTAGE 600d' },
-      { key: '30', label: 'STALE 300d' }, { key: '15', label: 'TRYHARD 150d' },
+      { key: '30', label: 'STALE 300d' }, { key: '15', label: 'FAKE EXP 150d' },
       { key: '10', label: 'FRESH 100d' },
     ];
 
@@ -5189,9 +5862,247 @@
     });
     document.getElementById('nextBtn').addEventListener('click', nextRound);
 
+    async function computeDailyPercentile(score, isDaily) {
+      // Try live Supabase daily leaderboard scores first when playing Daily
+      if (isDaily && typeof SUPABASE_URL !== 'undefined' && typeof SUPABASE_ANON_KEY !== 'undefined') {
+        try {
+          const day = todayKey();
+          const url = `${SUPABASE_URL}/rest/v1/leaderboard_scores?select=score&mode=eq.daily&day_key=eq.${encodeURIComponent(day)}&limit=500`;
+          const res = await fetch(url, { headers: { apikey: SUPABASE_ANON_KEY } });
+          if (res.ok) {
+            const rows = await res.json();
+            const scores = (Array.isArray(rows) ? rows : []).map(r => Number(r.score) || 0).filter(n => n >= 0);
+            if (scores.length >= 2) {
+              const beaten = scores.filter(s => s < score).length;
+              const pctBeaten = Math.max(1, Math.min(99, Math.round((beaten / scores.length) * 100)));
+              const topPct = Math.max(1, 100 - pctBeaten);
+              return {
+                isLive: true,
+                topPct,
+                pctBeaten,
+                players: scores.length,
+                label: `TOP ${topPct}% TODAY · BEAT ${pctBeaten}% (${scores.length} PLAYERS)`
+              };
+            }
+          }
+        } catch (_) {}
+      }
+      // Honest score-based fallback estimate (mean ~2650, sd ~1150) when <2 live daily players
+      const z = (score - 2650) / 1150;
+      const t = 1 / (1 + 0.2316419 * Math.abs(z));
+      const d = 0.3989423 * Math.exp(-z * z / 2);
+      const pVal = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      const cdf = z > 0 ? 1 - pVal : pVal;
+      const pctBeaten = Math.max(1, Math.min(99, Math.round(cdf * 100)));
+      const topPct = Math.max(1, 100 - pctBeaten);
+      return {
+        isLive: false,
+        topPct,
+        pctBeaten,
+        players: 0,
+        label: isDaily ? `EST. TOP ${topPct}% TODAY · BEAT ~${pctBeaten}%` : `EST. TOP ${topPct}% · BEAT ~${pctBeaten}%`
+      };
+    }
+
+    function generateStoryCardCanvas(total, pctInfo) {
+      const c = document.createElement('canvas');
+      c.width = 1080;
+      c.height = 1920;
+      const g = c.getContext('2d');
+
+      // Retro pixel background gradient
+      const bg = g.createLinearGradient(0, 0, 0, 1920);
+      bg.addColorStop(0, '#120f1f');
+      bg.addColorStop(0.5, '#1d1833');
+      bg.addColorStop(1, '#0e0c18');
+      g.fillStyle = bg;
+      g.fillRect(0, 0, 1080, 1920);
+
+      // Subtle CRT scanlines
+      g.fillStyle = 'rgba(255,255,255,0.025)';
+      for (let y = 0; y < 1920; y += 8) g.fillRect(0, y, 1080, 2);
+
+      // Pixel double frame
+      g.strokeStyle = '#a3e635';
+      g.lineWidth = 10;
+      g.strokeRect(48, 48, 984, 1824);
+      g.strokeStyle = '#3f3959';
+      g.lineWidth = 4;
+      g.strokeRect(68, 68, 944, 1784);
+
+      g.textAlign = 'center';
+
+      // Header tag
+      g.fillStyle = '#facc15';
+      g.font = 'bold 34px "Silkscreen", monospace';
+      const dateStr = game.mode === 'daily' ? `DAILY · ${todayKey()}` : game.packLabel.toUpperCase();
+      g.fillText(dateStr, 540, 175);
+
+      // Brand wordmark
+      g.fillStyle = '#a3e635';
+      g.font = 'bold 116px "Press Start 2P", monospace';
+      g.fillText('EXPIRED', 540, 325);
+      g.fillStyle = '#94a3b8';
+      g.font = 'bold 28px "Silkscreen", monospace';
+      g.fillText('RARITY TRIVIA · v40', 540, 385);
+
+      // Main score box
+      g.fillStyle = '#18142b';
+      g.fillRect(108, 455, 864, 420);
+      g.strokeStyle = '#a3e635';
+      g.lineWidth = 8;
+      g.strokeRect(108, 455, 864, 420);
+
+      g.fillStyle = '#cbd5e1';
+      g.font = 'bold 30px "Silkscreen", monospace';
+      g.fillText(getRankLabel(total).toUpperCase(), 540, 535);
+
+      g.fillStyle = '#ffffff';
+      g.font = 'bold 124px "Press Start 2P", monospace';
+      g.fillText(total.toLocaleString(), 540, 690);
+
+      g.fillStyle = '#a3e635';
+      g.font = 'bold 38px "Silkscreen", monospace';
+      g.fillText('/ 7,000 DAYS', 540, 760);
+
+      // Daily percentile pill
+      const pillLabel = pctInfo ? pctInfo.label : 'EST. TOP 50%';
+      g.fillStyle = '#0c4a6e';
+      g.fillRect(160, 800, 760, 56);
+      g.strokeStyle = '#38bdf8';
+      g.lineWidth = 4;
+      g.strokeRect(160, 800, 760, 56);
+      g.fillStyle = '#bae6fd';
+      g.font = 'bold 24px "Silkscreen", monospace';
+      g.fillText(pillLabel, 540, 837);
+
+      // 7-round visual block grid with custom pixel-art rarity icons
+      g.fillStyle = '#facc15';
+      g.font = 'bold 28px "Silkscreen", monospace';
+      g.fillText('7-ROUND SHELF SCAN', 540, 938);
+
+      const tierColors = {
+        0: '#fb7185', 10: '#cbd5e1', 15: '#fb923c',
+        30: '#fcd34d', 60: '#38bdf8', 85: '#facc15', 100: '#a3e635'
+      };
+      const blockW = 104, gap = 22, totalW = 7 * blockW + 6 * gap;
+      const startX = (1080 - totalW) / 2;
+      game.results.forEach((r, i) => {
+        const bx = startX + i * (blockW + gap);
+        const by = 964;
+        const def = PIXEL_TIER_ICONS[r.score] || PIXEL_TIER_ICONS[0];
+        const col = tierColors[r.score] || '#64748b';
+        g.fillStyle = def.bg;
+        g.fillRect(bx, by, blockW, 114);
+        g.strokeStyle = col;
+        g.lineWidth = 6;
+        g.strokeRect(bx, by, blockW, 114);
+        drawPixelTierIcon(g, r.score, bx + 20, by + 12, 64);
+        g.fillStyle = col;
+        g.font = 'bold 22px "Silkscreen", monospace';
+        g.fillText(r.score > 0 ? `${r.score * 10}d` : '0d', bx + blockW / 2, by + 102);
+      });
+
+      // Round-by-round recap WITH PROMPTS + custom pixel icon + answer + tier
+      g.textAlign = 'left';
+      const listY = 1106;
+      game.results.slice(0, 7).forEach((r, i) => {
+        const ry = listY + i * 90;
+        const tier = TIERS[r.score] || TIERS[0];
+        const col = tierColors[r.score] || '#94a3b8';
+        g.fillStyle = '#18142b';
+        g.fillRect(92, ry, 896, 80);
+        g.strokeStyle = '#3f3959';
+        g.lineWidth = 3;
+        g.strokeRect(92, ry, 896, 80);
+
+        g.fillStyle = col;
+        g.fillRect(92, ry, 12, 80);
+
+        drawPixelTierIcon(g, r.score, 118, ry + 18, 44);
+
+        // Prompt line (top)
+        const promptTxt = String((r.prompt && r.prompt.prompt) || '').slice(0, 44);
+        g.fillStyle = '#94a3b8';
+        g.font = 'bold 17px "Silkscreen", monospace';
+        g.fillText(`${i + 1}. ${promptTxt}`, 178, ry + 31);
+
+        // Answer line (bottom)
+        g.fillStyle = '#ffffff';
+        g.font = 'bold 24px "Silkscreen", monospace';
+        const ans = String(r.matchedName || r.input || '—').slice(0, 22).toUpperCase();
+        g.fillText(ans, 178, ry + 64);
+
+        g.textAlign = 'right';
+        g.fillStyle = col;
+        g.font = 'bold 21px "Silkscreen", monospace';
+        g.fillText(`${tier.label} · ${r.score > 0 ? r.score * 10 + 'd' : '0d'}`, 966, ry + 62);
+        g.textAlign = 'left';
+      });
+
+      // Percentile bar footer
+      g.textAlign = 'center';
+      if (pctInfo) {
+        const barX = 148, barY = 1752, barW = 784, barH = 26;
+        g.fillStyle = '#0f172a';
+        g.fillRect(barX, barY, barW, barH);
+        g.fillStyle = '#38bdf8';
+        g.fillRect(barX, barY, Math.round(barW * (pctInfo.pctBeaten / 100)), barH);
+        g.strokeStyle = '#bae6fd';
+        g.lineWidth = 3;
+        g.strokeRect(barX, barY, barW, barH);
+      }
+
+      // Footer URL
+      g.fillStyle = '#a3e635';
+      g.font = 'bold 30px "Silkscreen", monospace';
+      g.fillText('expiredtrivia.github.io', 540, 1826);
+
+      return c;
+    }
+
+    document.getElementById('storyCardBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('storyCardBtn');
+      const prev = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'BUILDING...';
+      try {
+        const pctInfo = window._lastDailyPercentile || await computeDailyPercentile(game.totalScore, game.mode === 'daily');
+        window._lastDailyPercentile = pctInfo;
+        const canvas = generateStoryCardCanvas(game.totalScore, pctInfo);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        const fileName = `expired-${game.mode === 'daily' ? todayKey() : 'run'}.png`;
+        if (blob && navigator.canShare) {
+          const file = new File([blob], fileName, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: 'EXPIRED Trivia',
+              text: `EXPIRED · ${game.totalScore.toLocaleString()} / 7,000 DAYS (${pctInfo.label})`
+            });
+            showToast('STORY CARD READY!');
+            return;
+          }
+        }
+        const link = document.createElement('a');
+        link.href = blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png');
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showToast('STORY CARD SAVED!');
+      } catch (e) {
+        if (!e || e.name !== 'AbortError') showToast('COULD NOT EXPORT CARD');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = prev;
+      }
+    });
+
     document.getElementById('shareBtn').addEventListener('click', () => {
       const grid = game.results.map(r => (TIERS[r.score] || TIERS[0]).emoji).join('');
-      copyText(`EXPIRED · ${game.packLabel}\n${game.totalScore.toLocaleString()} / 7,000 DAYS (${getRankLabel(game.totalScore)})\n${grid}`, 'COPIED SCORECARD!');
+      const pctLine = window._lastDailyPercentile ? `\n${window._lastDailyPercentile.label}` : '';
+      copyText(`EXPIRED · ${game.packLabel}\n${game.totalScore.toLocaleString()} / 7,000 DAYS (${getRankLabel(game.totalScore)})${pctLine}\n${grid}`, 'COPIED SCORECARD!');
     });
 
     document.getElementById('muteBtn').addEventListener('click', () => {
